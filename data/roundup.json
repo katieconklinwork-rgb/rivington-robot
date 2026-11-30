@@ -1,120 +1,184 @@
 {
- "edition": "2026-11-24",
+ "edition": "2026-11-29",
  "new_count": 0,
  "gone_count": 0,
  "new": [],
  "gone": [],
  "events": [
   {
-   "name": "Laughing Buddha Open Mic",
-   "start": "2026-11-24T16:30:00-05:00",
+   "name": "The Lost Stop (A Musical starring Kaitlin Becker)",
+   "start": "2026-11-29T14:00:00-05:00",
+   "end": null,
+   "venue": "Joe's Pub",
+   "address": "",
+   "url": "https://donyc.com/events/2026/11/29/the-lost-stop-a-musical-starring-kaitlin-becker-tickets",
+   "source": "DoNYC",
+   "near": "NoHo",
+   "category": "Performing Arts"
+  },
+  {
+   "name": "The Afternoon Tease: Burlesque Brunch",
+   "start": "2026-11-29T14:00:00-05:00",
+   "end": null,
+   "venue": "Duane Park",
+   "address": "",
+   "url": "https://donyc.com/events/2026/11/29/the-afternoon-tease-burlesque-brunch-tickets",
+   "source": "DoNYC",
+   "near": "NoHo",
+   "category": "Burlesque"
+  },
+  {
+   "name": "Impossible New York Stories",
+   "start": "2026-11-29T14:30:00-05:00",
+   "end": null,
+   "venue": "Caveat",
+   "address": "",
+   "url": "https://donyc.com/events/2026/11/29/impossible-new-york-stories-tickets",
+   "source": "DoNYC",
+   "near": "East Village",
+   "category": "Comedy"
+  },
+  {
+   "name": "Allapartus, 2/14, 3 Dollars",
+   "start": "2026-11-29T17:00:00-05:00",
+   "end": null,
+   "venue": "Mercury Lounge",
+   "address": "217 E Houston St",
+   "url": "https://mercuryeastpresents.com/tm-event/allapartus-2-14-3-dollars/",
+   "source": "Mercury Lounge",
+   "near": "4 min walk"
+  },
+  {
+   "name": "Down Bad Comedy Show",
+   "start": "2026-11-29T17:00:00-05:00",
    "end": null,
    "venue": "St. Marks Comedy Club",
    "address": "",
-   "url": "https://donyc.com/events/2026/11/24/laughing-buddha-open-mic-tickets",
+   "url": "https://donyc.com/events/2026/11/29/down-bad-comedy-show-tickets",
    "source": "DoNYC",
    "near": "East Village",
    "category": "Comedy"
   },
   {
    "name": "Foxtail’s Holiday Hideaway",
-   "start": "2026-11-24T17:00:00-05:00",
-   "end": "2026-11-24T23:30:00-05:00",
+   "start": "2026-11-29T17:00:00-05:00",
+   "end": "2026-11-29T23:30:00-05:00",
    "venue": "Arlo Hotel Soho",
    "address": "",
-   "url": "https://donyc.com/events/2026/11/24/foxtail-s-holiday-hideaway-tickets",
+   "url": "https://donyc.com/events/2026/11/29/foxtail-s-holiday-hideaway-tickets",
    "source": "DoNYC",
    "near": "SoHo",
    "category": "DJ / Parties"
   },
   {
-   "name": "Del Coda, Off the Hook, Dylan Taganas, and more!",
-   "start": "2026-11-24T18:00:00-05:00",
+   "name": "Comedy Mob Open Mic",
+   "start": "2026-11-29T17:30:00-05:00",
    "end": null,
-   "venue": "Mercury Lounge",
-   "address": "217 E Houston St",
-   "url": "https://mercuryeastpresents.com/tm-event/del-coda-off-the-hook-dylan-taganas-and-more/",
-   "source": "Mercury Lounge",
-   "near": "4 min walk"
-  },
-  {
-   "name": "Make It with Brini Maxwell",
-   "start": "2026-11-24T18:00:00-05:00",
-   "end": "2026-11-24T20:00:00-05:00",
-   "venue": "Club Cumming",
+   "venue": "NEW YORK COMEDY CLUB EAST VILLAGE",
    "address": "",
-   "url": "https://donyc.com/events/2026/11/24/make-it-with-brini-maxwell-tickets",
+   "url": "https://donyc.com/events/2026/11/29/comedy-mob-open-mic-tickets",
    "source": "DoNYC",
-   "near": "Alphabet City",
-   "category": "LGBTQ+"
+   "near": "East Village",
+   "category": "Comedy"
   },
   {
-   "name": "GHOSTWOMAN",
-   "start": "2026-11-24T19:00:00-05:00",
+   "name": "The Art of Muzic",
+   "start": "2026-11-29T18:00:00-05:00",
    "end": null,
-   "venue": "Bowery Ballroom",
-   "address": "6 Delancey St",
-   "url": "https://mercuryeastpresents.com/tm-event/ghostwoman/",
-   "source": "Bowery Ballroom",
-   "near": "2 min walk"
-  },
-  {
-   "name": "Willie Nile",
-   "start": "2026-11-24T19:00:00-05:00",
-   "end": null,
-   "venue": "Joe's Pub",
+   "venue": "SOB's",
    "address": "",
-   "url": "https://donyc.com/events/2026/11/24/willie-nile-tickets",
+   "url": "https://donyc.com/events/2026/11/29/the-art-of-muzic-tickets",
+   "source": "DoNYC",
+   "near": "SoHo",
+   "category": "Music"
+  },
+  {
+   "name": "Connie Diiamond, Kyah Baby, JOETHEPOET, Scott Morris",
+   "start": "2026-11-29T18:00:00-05:00",
+   "end": null,
+   "venue": "SOB's",
+   "address": "",
+   "url": "https://donyc.com/events/2026/11/29/connie-diiamond-kyah-baby-joethepoet-scott-morris-tickets",
+   "source": "DoNYC",
+   "near": "SoHo",
+   "category": "Music"
+  },
+  {
+   "name": "Beyond the Velvet Rope",
+   "start": "2026-11-29T18:00:00-05:00",
+   "end": null,
+   "venue": "Duane Park",
+   "address": "",
+   "url": "https://donyc.com/events/2026/11/29/beyond-the-velvet-rope-tickets",
    "source": "DoNYC",
    "near": "NoHo",
-   "category": "Performing Arts"
-  },
-  {
-   "name": "Torture Tuesday: Torture and the Desert Spiders",
-   "start": "2026-11-24T19:00:00-05:00",
-   "end": null,
-   "venue": "Berlin",
-   "address": "",
-   "url": "https://donyc.com/events/2026/11/24/torture-tuesday-torture-and-the-desert-spiders-tickets",
-   "source": "DoNYC",
-   "near": "East Village",
-   "category": "Music"
-  },
-  {
-   "name": "NY Gypsy All-Stars ft. Hüsnü Şenlendirici",
-   "start": "2026-11-24T19:00:00-05:00",
-   "end": null,
-   "venue": "Drom",
-   "address": "",
-   "url": "https://donyc.com/events/2026/11/24/ny-gypsy-all-stars-ft-husnu-senlendirici-tickets",
-   "source": "DoNYC",
-   "near": "East Village",
-   "category": "Music"
-  },
-  {
-   "name": "Nick Gianni w/ Ronnie Burrage, Alexis Marcelo, Dmitry Ishenko Dawn Drake & Zapote! Indeterminate Orchestra Tickets",
-   "start": "2026-11-24T19:00:00-05:00",
-   "end": null,
-   "venue": "Nublu 151",
-   "address": "",
-   "url": "https://donyc.com/events/2026/11/24/nick-gianni-w-ronnie-burrage-alexis-marcelo-dmitry-ishenko-dawn-drake-zapote-indeterminate-orchestra-tickets-tickets",
-   "source": "DoNYC",
-   "near": "Alphabet City",
-   "category": "Music"
-  },
-  {
-   "name": "Tuesdays at the Red Room",
-   "start": "2026-11-24T19:00:00-05:00",
-   "end": null,
-   "venue": "KGB Bar",
-   "address": "",
-   "url": "https://donyc.com/events/2026/11/24/tuesdays-at-the-red-room-tickets",
-   "source": "DoNYC",
-   "near": "East Village",
-   "category": "Readings & Talks"
+   "category": "Burlesque"
   }
  ],
  "news": [
+  {
+   "title": "The 35th annual Tompkins Square Park tree lighting is Dec. 6",
+   "url": "http://evgrieve.com/2026/11/the-35th-annual-tompkins-square-park.html",
+   "source": "EV Grieve",
+   "date": "Sun Nov 29",
+   "blurb": "Photo by Stacie Joy The 35th annual holiday tree lighting in Tompkins Square Park takes place next Sunday (Dec. 6) from 5-6 p.m. This will be the first year without the event's founder, Albert Fabozzi, who died in May…"
+  },
+  {
+   "title": "Noted",
+   "url": "http://evgrieve.com/2026/11/noted_01243905579.html",
+   "source": "EV Grieve",
+   "date": "Sun Nov 29",
+   "blurb": "Photo by Steven From last evening on the NE corner of Ninth Street at Second Avenue...aka, Discarded Couch Placement of the Day."
+  },
+  {
+   "title": "Sunday's opening shot",
+   "url": "http://evgrieve.com/2026/11/sundays-opening-shot.html",
+   "source": "EV Grieve",
+   "date": "Sun Nov 29",
+   "blurb": "Amid the stickers... a flyer for a Design Book Stoop Sale today (Nov. 29) from noon to 6 p.m. at 5 St. Mark's Place just east of Third Avenue... featuring $5 books and hot chocolate..."
+  },
+  {
+   "title": "About Small Business Saturday in the East Village",
+   "url": "http://evgrieve.com/2026/11/about-small-business-saturday-in-east.html",
+   "source": "EV Grieve",
+   "date": "Sat Nov 28",
+   "blurb": "Today is Small Business Saturday, and the East Village Independent Merchants Association (EVIMA) has put together a neighborhood holiday shopping guide. Find a list of EVIMA-participating businesses here ."
+  },
+  {
+   "title": "Sowing the seeds of throwback indie",
+   "url": "http://evgrieve.com/2026/11/sowing-seeds-of-throwback-indie.html",
+   "source": "EV Grieve",
+   "date": "Fri Nov 27",
+   "blurb": "Appleseed is a band that has caught our attention. The Las Vegas teenage four-piece draws on some familiar genres for its debut album, Morning Blue, an impressively assured collection of guitar-driven indie rock. The…"
+  },
+  {
+   "title": "Most Holy Redeemer to open Sunday for Mass celebrating church's consecration",
+   "url": "http://evgrieve.com/2026/11/most-holy-redeemer-to-open-sunday-for.html",
+   "source": "EV Grieve",
+   "date": "Fri Nov 27",
+   "blurb": "Photo by Stacie Joy The Archdiocese of New York granted permission this past week to hold a special Mass celebrating the 174th anniversary of the consecration of Most Holy Redeemer, the historic Catholic church on Third…"
+  },
+  {
+   "title": "Annual Loisaida Thanksgiving food drive helps more than 3,000 families",
+   "url": "http://evgrieve.com/2026/11/annual-loisaida-thanksgiving-food-drive.html",
+   "source": "EV Grieve",
+   "date": "Wed Nov 25",
+   "blurb": "Photos by Stacie Joy More than 3,000 families received groceries for the holiday on Monday during the annual Loisaida Thanksgiving Food Drive at the Loisaida Center, 710 E. Ninth St., between Avenue C and Avenue D. The…"
+  },
+  {
+   "title": "The Hydro Hustlers: The story of an unlikely friendship at the 14th Street Y",
+   "url": "http://evgrieve.com/2026/11/the-hydro-hustlers-story-of-unlikely.html",
+   "source": "EV Grieve",
+   "date": "Tue Nov 24",
+   "blurb": "How Four New Yorkers Turned Friday Afternoon Swims Into Friendship, Fellowship and a Little Organized Mischief Story by Ed Woodham Photos courtesy of the Hydro Hustlers Some of the most meaningful relationships in life…"
+  },
+  {
+   "title": "Full CB3 to vote on phased Tompkins Square Park recreation overhaul tonight",
+   "url": "http://evgrieve.com/2026/11/full-cb3-to-vote-on-phased-tompkins.html",
+   "source": "EV Grieve",
+   "date": "Tue Nov 24",
+   "blurb": "The full Community Board 3 will vote this evening on a revised plan for the $9.93 million reconstruction of the Tompkins Square Park mini-pool, basketball courts and adult fitness area. CB3's Parks, Recreation,…"
+  },
   {
    "title": "Inside Bocabierta, the East Village's new Spanish-language bookstore",
    "url": "http://evgrieve.com/2026/11/inside-bocabierta-east-villages-new.html",
@@ -135,69 +199,6 @@
    "source": "EV Grieve",
    "date": "Mon Nov 23",
    "blurb": "Photos by Stacie Joy Macario debuted last week at 167 Avenue B between 10th and 11th streets ... As we've been reporting , Macario relocated here from Park Slope, where it debuted in August 2025... specializing in…"
-  },
-  {
-   "title": "Old Fez brings Moroccan craftsmanship to First Avenue",
-   "url": "http://evgrieve.com/2026/11/old-fez-brings-moroccan-craftsmanship.html",
-   "source": "EV Grieve",
-   "date": "Mon Nov 23",
-   "blurb": "Photos and reporting by Stacie Joy Old Fez, a new shop specializing in Moroccan goods, opened Nov. 1 at 45 First Ave. between Second and Third Streets. Owned by Omar Aqani, the shop offers handcrafted leather bags and…"
-  },
-  {
-   "title": "From Shanghai to Cooper Square: Yulian House to make its U.S. debut",
-   "url": "http://evgrieve.com/2026/11/from-shanghai-to-cooper-square-yulian.html",
-   "source": "EV Grieve",
-   "date": "Mon Nov 23",
-   "blurb": "Photo by Stacie Joy Coming soon to 68 Cooper Square, near Astor Place: Yulian House , a Shanghai-based tea and pastry chain making its U.S. debut. The company has more than 170 locations across China. Here, the menu…"
-  },
-  {
-   "title": "Sunday's parting shot",
-   "url": "http://evgrieve.com/2026/11/sundays-parting-shot_02102018988.html",
-   "source": "EV Grieve",
-   "date": "Sun Nov 22",
-   "blurb": "Photo by Steven The Tree Riders have arrived on Second Avenue between 10th Street and 11th Street for their 16th season here..."
-  },
-  {
-   "title": "Noted",
-   "url": "http://evgrieve.com/2026/11/noted_01144933528.html",
-   "source": "EV Grieve",
-   "date": "Sun Nov 22",
-   "blurb": "An entry in our occasional Vans of the East Village series... as seen on Houston Street between A and B... thanks to Jason Newton for the photo!"
-  },
-  {
-   "title": "EV Grieve's East Village Week in Review",
-   "url": "http://evgrieve.com/2026/11/ev-grieves-east-village-week-in-review_0328360251.html",
-   "source": "EV Grieve",
-   "date": "Sun Nov 22",
-   "blurb": "Posts this past week included (with a photo of Baillie the rescue in Tompkins by Stacie Joy)... • Mysterious late-night booms have East Village residents looking for answers ( Nov. 19 ) • After 17 sweet years, the St.…"
-  },
-  {
-   "title": "Veniero’s vintage neon sign gets the Christmas ornament treatment",
-   "url": "http://evgrieve.com/2026/11/venieros-vintage-neon-sign-gets.html",
-   "source": "EV Grieve",
-   "date": "Sun Nov 22",
-   "blurb": "Images courtesy of Veniero's EV classic Veniero's Pasticceria & Caffè on 11th Street has introduced its first Christmas ornament, a miniature version of the bakery's vintage neon sign. The ornaments come in red gift…"
-  },
-  {
-   "title": "Saturday's parting shot",
-   "url": "http://evgrieve.com/2026/11/saturdays-parting-shot_01720574056.html",
-   "source": "EV Grieve",
-   "date": "Sat Nov 21",
-   "blurb": "A walk along 3rd Street tonight..."
-  },
-  {
-   "title": "A $4.8 million Georgia O'Keeffe painting was hiding in an East Village closet",
-   "url": "http://evgrieve.com/2026/11/a-48-million-georgia-okeeffe-painting.html",
-   "source": "EV Grieve",
-   "date": "Sat Nov 21",
-   "blurb": "Image via Christie's Press Centre That long-lost Georgia O'Keeffe painting, hidden in an East Village closet for roughly 40 years, sold for $4.8 million at Christie's on Tuesday. The 1930 landscape, \"Near Abiquiu, New…"
-  },
-  {
-   "title": "6&B Garden launches native seed library in memory of longtime gardener",
-   "url": "http://evgrieve.com/2026/11/6-garden-launches-native-seed-library.html",
-   "source": "EV Grieve",
-   "date": "Sat Nov 21",
-   "blurb": "The 6&B Garden Horticulture Committee is launching a native plant seed library in memory of Mary Buchen, who founded the committee and generously shared her gardening knowledge and time with others. The Mary Buchen…"
   }
  ]
 }
