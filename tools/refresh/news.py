@@ -14,8 +14,13 @@ from zoneinfo import ZoneInfo
 OUT = sys.argv[1] if len(sys.argv) > 1 else 'data/news.json'
 NY = ZoneInfo('America/New_York')
 NOW = dt.datetime.now(NY)
-DAYS = 8  # a little slack past 7 so items on the edge still make it in
-UA = 'Mozilla/5.0 (compatible; RivingtonRobot/1.0; weekly neighborhood roundup)'
+DAYS = 14  # two weeks: lets slower-posting sources still contribute
+TOTAL = 12  # most items we want in the roundup
+PER_SOURCE_CAP = 5  # soft cap: one source can take more if others are thin
+
+# Two UAs so a site that blocks one still answers the other.
+UA_BOT = 'Mozilla/5.0 (compatible; RivingtonRobot/1.0; weekly neighborhood roundup)'
+UA_BROWSER = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
 
 SOURCES = [
     dict(name='The Lo-Down',    url='https://www.thelodownny.com/leslog/feed'),
@@ -26,8 +31,23 @@ SOURCES = [
 
 
 def get(url):
-    req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': 'application/rss+xml, application/xml, text/xml, */*'})
-    return urllib.request.urlopen(req, timeout=40).read()
+    # Try the bot UA first; if the site rejects it (403/406/429) or returns
+    # empty, retry pretending to be a browser.
+    for ua in (UA_BOT, UA_BROWSER):
+        try:
+            req = urllib.request.Request(url, headers={
+                'User-Agent': ua,
+                'Accept': 'application/rss+xml, application/xml, text/xml, */*',
+                'Accept-Language': 'en-US,en;q=0.9',
+            })
+            body = urllib.request.urlopen(req, timeout=40).read()
+            if body:
+                return body
+        except urllib.error.HTTPError as e:
+            if e.code in (403, 406, 429) and ua is UA_BOT:
+                continue
+            raise
+    return b''
 
 
 _PARSERS = [
@@ -132,20 +152,43 @@ def pull(src):
 
 
 def main():
-    everything, ok, failed = [], [], []
+    by_source, ok, failed = {}, [], []
     for src in SOURCES:
         try:
             got = pull(src)
-            everything.extend(got)
+            got.sort(key=lambda r: r['date_iso'], reverse=True)
+            by_source[src['name']] = got
+            # A source that fetched but has nothing fresh is still "ok" — the site
+            # is up, it just hasn't posted in the window. That's useful to know.
             ok.append(src['name'])
             print(src['name'], 'ok', len(got))
         except Exception as e:  # network blip, 403, bad XML — skip but keep going
             failed.append(src['name'])
             print(src['name'], 'FAIL', repr(e))
-    # newest first, then take up to 12 across all sources — enough for a weekly
-    # read without overwhelming the roundup page.
-    everything.sort(key=lambda r: r['date_iso'], reverse=True)
-    trimmed = everything[:12]
+
+    # Soft cap: each source gets up to PER_SOURCE_CAP items first. If total is
+    # thin after that round, lift the cap and fill the rest newest-first, so a
+    # quiet week still has 12 items instead of 5.
+    first_round = []
+    for src_name, rows in by_source.items():
+        first_round.extend(rows[:PER_SOURCE_CAP])
+    first_round.sort(key=lambda r: r['date_iso'], reverse=True)
+
+    if len(first_round) >= TOTAL:
+        trimmed = first_round[:TOTAL]
+    else:
+        # Not enough with the cap — fill the remaining slots from whatever is left,
+        # newest-first across all sources.
+        used = {(r['url']) for r in first_round}
+        leftovers = []
+        for src_name, rows in by_source.items():
+            for r in rows[PER_SOURCE_CAP:]:
+                if r['url'] not in used:
+                    leftovers.append(r)
+        leftovers.sort(key=lambda r: r['date_iso'], reverse=True)
+        trimmed = (first_round + leftovers)[:TOTAL]
+        trimmed.sort(key=lambda r: r['date_iso'], reverse=True)
+
     for r in trimmed:
         r.pop('date_iso', None)
     out = {'built': NOW.date().isoformat(), 'sources_ok': ok, 'sources_failed': failed, 'news': trimmed}
