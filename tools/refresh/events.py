@@ -92,7 +92,11 @@ NEAR_STREETS = re.compile(
     r')\b',
     re.I,
 )
-RA_AREA_CANDIDATES = [7, 5, 10, 13, 109]  # NYC-ish area ids to try until one returns data
+# RA numbers its areas internally; NYC has moved around (community scrapers
+# have used 7, 73, 75, and others). We probe common candidates and keep
+# whichever returns a US/NY-looking sample. The probe makes a size=1 query
+# per candidate, so the cost is small even with many candidates.
+RA_AREA_CANDIDATES = [73, 7, 75, 79, 80, 109, 149, 89, 88, 70, 71, 72, 74, 76, 77, 78, 81]
 RA_PAGE_SIZE = 100
 RA_MAX_PAGES = 20
 
