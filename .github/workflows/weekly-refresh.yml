@@ -1,8 +1,9 @@
 name: Weekly refresh
 
 # Every Sunday at 6 AM New York time (11:00 UTC; 7 AM in summer), refresh the
-# places, events and roundup, and open a pull request for Katie to merge.
-# Nothing goes live until that pull request is merged.
+# places, events and roundup, open a pull request, and merge it automatically.
+# The PR stays in the repo's history so Katie can see what changed and roll
+# back if a week ever looks wrong.
 on:
   schedule:
     - cron: '0 11 * * 0'
@@ -50,9 +51,12 @@ jobs:
           git add data
           git commit -m "Weekly refresh for $day"
           git push -f origin "$branch"
-          gh pr create --base main --head "$branch" \
+          pr_url=$(gh pr create --base main --head "$branch" \
             --title "Weekly refresh: $(TZ=America/New_York date '+%b %-d')" \
-            --body-file /tmp/summary.md
+            --body-file /tmp/summary.md)
+          # Auto-merge so Katie doesn't have to click anything. The PR + merge
+          # commit stay in the repo's history for the audit trail.
+          gh pr merge "$pr_url" --merge --delete-branch
       - name: Save this week's events on the setup branch
         if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.dry_run)
         run: |
