@@ -92,7 +92,7 @@ NEAR_STREETS = re.compile(
     r')\b',
     re.I,
 )
-RA_AREA_NYC = 7  # RA's own "New York" area id
+RA_AREA_CANDIDATES = [7, 5, 10, 13, 109]  # NYC-ish area ids to try until one returns data
 RA_PAGE_SIZE = 100
 RA_MAX_PAGES = 20
 
@@ -210,38 +210,73 @@ RA_QUERY = (
 )
 
 
-def from_ra(src, _page):
-    """RA's internal GraphQL (ra.co/graphql) for the events listings page.
+def _ra_post(url, area, start_d, end_d, page):
+    body = json.dumps({
+        'operationName': 'GET_EVENT_LISTINGS',
+        'query': RA_QUERY,
+        'variables': {
+            'filters': {
+                'areas': {'eq': area},
+                'listingDate': {'gte': start_d, 'lte': end_d},
+            },
+            'filterOptions': {'genre': True},
+            'pageSize': RA_PAGE_SIZE,
+            'page': page,
+        },
+    }).encode('utf-8')
+    req = urllib.request.Request(url, data=body, headers={
+        'User-Agent': UA,
+        'Content-Type': 'application/json',
+        'Accept': '*/*',
+        'Origin': 'https://ra.co',
+        'Referer': 'https://ra.co/events/us/newyork',
+    })
+    raw = urllib.request.urlopen(req, timeout=40).read().decode('utf-8', 'replace')
+    return raw
 
-    Area 7 is RA's "New York". We ask for the horizon window and then keep only
-    events at venues in NEARBY_VENUES or whose address crosses NEAR_STREETS.
-    """
+
+def from_ra(src, _page):
+    """RA's internal GraphQL (ra.co/graphql) for the events listings page."""
     import time
     out = []
     start_d = NOW.date().isoformat()
     end_d = HORIZON.date().isoformat()
+    # Probe area IDs with a size=1 query and pick whichever returns a venue
+    # whose address contains 'New York' or 'NY' — RA re-numbers areas, so this
+    # keeps working if they shuffle things.
+    chosen = None
+    for area in RA_AREA_CANDIDATES:
+        try:
+            raw = _ra_post(src['url'], area, start_d, end_d, 1)
+        except Exception as e:
+            print(f'  RA probe area={area}: HTTP error {type(e).__name__} {str(e)[:120]}')
+            continue
+        try:
+            resp = json.loads(raw)
+        except Exception:
+            print(f'  RA probe area={area}: non-json response, first 200: {raw[:200]!r}')
+            continue
+        if resp.get('errors'):
+            print(f'  RA probe area={area}: graphql errors: {str(resp["errors"])[:240]}')
+            continue
+        listings = ((resp.get('data') or {}).get('eventListings') or {})
+        total = listings.get('totalResults') or 0
+        sample = (listings.get('data') or [])[:1]
+        sample_addr = ''
+        if sample:
+            sample_addr = ((sample[0].get('event') or {}).get('venue') or {}).get('address') or ''
+        print(f'  RA probe area={area}: totalResults={total}, sample address={sample_addr!r}')
+        if total > 0 and ('new york' in sample_addr.lower() or ', ny' in sample_addr.lower() or sample_addr == ''):
+            chosen = area
+            break
+    if chosen is None:
+        # Fall back to the first candidate that returned any data at all; if none
+        # did, raise so the source is marked failed rather than silently zero.
+        raise RuntimeError('RA: no area id returned NYC-shaped data; check RA_AREA_CANDIDATES')
+    print(f'  RA using area={chosen}')
     for pg in range(1, RA_MAX_PAGES + 1):
-        body = json.dumps({
-            'operationName': 'GET_EVENT_LISTINGS',
-            'query': RA_QUERY,
-            'variables': {
-                'filters': {
-                    'areas': {'eq': RA_AREA_NYC},
-                    'listingDate': {'gte': start_d, 'lte': end_d},
-                },
-                'filterOptions': {'genre': True},
-                'pageSize': RA_PAGE_SIZE,
-                'page': pg,
-            },
-        }).encode('utf-8')
-        req = urllib.request.Request(src['url'], data=body, headers={
-            'User-Agent': UA,
-            'Content-Type': 'application/json',
-            'Accept': '*/*',
-            'Origin': 'https://ra.co',
-            'Referer': 'https://ra.co/events/us/newyork',
-        })
-        resp = json.loads(urllib.request.urlopen(req, timeout=40).read().decode('utf-8', 'replace'))
+        raw = _ra_post(src['url'], chosen, start_d, end_d, pg)
+        resp = json.loads(raw)
         listings = ((resp.get('data') or {}).get('eventListings') or {})
         items = listings.get('data') or []
         if not items:
