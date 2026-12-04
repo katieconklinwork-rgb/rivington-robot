@@ -26,7 +26,11 @@ SOURCES = [
          address='217 E Houston St', near='4 min walk'),
     dict(name='DoNYC', url='https://donyc.com/events', kind='donyc'),
     dict(name='Resident Advisor', url='https://ra.co/graphql', kind='ra'),
-    dict(name='Dice', url='https://api.dice.fm/unlogged_discovery/events', kind='dice'),
+    # Dice: scaffolding kept in from_dice but NOT in SOURCES — the api.dice.fm
+    # endpoint 403s datacenter IPs (Cloudflare), the browse page doesn't embed
+    # events in its HTML (they hydrate via XHR), and getting through would need
+    # either a residential proxy / scraping service (Apify/XCrawl) or Playwright
+    # with Cloudflare bypass. Not worth adding until one of those is approved.
 ]
 DONYC_DAYS = 14   # days ahead to read
 DONYC_PAGES = 15  # pages per day at most (20 events a page, city-wide)
@@ -348,14 +352,13 @@ def from_ra(src, _page):
     return out
 
 
-def _dice_try(url):
+def _dice_try(url, accept='application/json, text/html, */*'):
     """GET a Dice URL (either api.dice.fm or a browse page). Returns (status, body, err)."""
     req = urllib.request.Request(url, headers={
         'User-Agent': UA,
-        'Accept': 'application/json, text/html, */*',
+        'Accept': accept,
         'Accept-Language': 'en-US,en;q=0.9',
-        'Referer': 'https://dice.fm/browse/new-york',
-        'Origin': 'https://dice.fm',
+        'Referer': 'https://dice.fm/',
     })
     try:
         resp = urllib.request.urlopen(req, timeout=40)
@@ -457,12 +460,55 @@ def from_dice(src, _page):
         items = uniq
         print(f'  Dice browse: extracted {len(items)} unique event-shaped nodes')
     if not items:
-        print(f'  Dice: no events via api or browse; probes: {tried}')
+        # 3) Last resort: sitemap. dice.fm publishes event URLs in sitemap-events.xml.
+        sitemap_urls = [
+            'https://dice.fm/sitemap-events.xml',
+            'https://dice.fm/sitemap/events.xml',
+            'https://dice.fm/sitemap.xml',
+        ]
+        for sm in sitemap_urls:
+            status, body, err = _dice_try(sm, accept='application/xml, */*')
+            print(f'  Dice sitemap {sm.rsplit("/",1)[1]}: HTTP {status}, body {len(body)}')
+            if status == 200 and body:
+                event_urls = re.findall(r'<loc>(https://dice\.fm/event/[^<]+)</loc>', body)[:200]
+                print(f'    found {len(event_urls)} event URLs in sitemap')
+                for eurl in event_urls[:50]:  # only scrape 50 to keep runtime sane
+                    time.sleep(0.2)
+                    s2, b2, _ = _dice_try(eurl, accept='text/html, */*')
+                    if s2 != 200:
+                        continue
+                    # Each event page has schema.org Event JSON-LD
+                    for jld in re.findall(r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>', b2, re.S):
+                        try:
+                            node = json.loads(jld)
+                        except Exception:
+                            continue
+                        nodes = node if isinstance(node, list) else [node]
+                        for n in nodes:
+                            if isinstance(n, dict) and n.get('@type') == 'Event':
+                                items.append({
+                                    'name': n.get('name'),
+                                    'startDate': n.get('startDate'),
+                                    'endDate': n.get('endDate'),
+                                    'url': eurl,
+                                    'venue': (n.get('location') or {}),
+                                })
+                break
+    if not items:
+        print(f'  Dice: no events via api, browse, or sitemap; probes: {tried}')
         return []
     for ev in items:
         venue = ev.get('venue') or (ev.get('venues') or [{}])[0] or {}
         vname = clean(venue.get('name') or '')
-        vaddr = clean(venue.get('address') or (venue.get('location') or {}).get('address') or '')
+        # Schema.org JSON-LD stores address under venue.address which can be a
+        # string or {streetAddress, addressLocality, addressRegion, postalCode}
+        addr_raw = venue.get('address') or (venue.get('location') or {}).get('address')
+        if isinstance(addr_raw, dict):
+            parts = [addr_raw.get('streetAddress'), addr_raw.get('addressLocality'),
+                     addr_raw.get('addressRegion'), addr_raw.get('postalCode')]
+            vaddr = clean(', '.join(str(p) for p in parts if p))
+        else:
+            vaddr = clean(addr_raw or '')
         vkey = vname.lower()
         nearby = NEARBY_VENUES.get(vkey)
         if not nearby:
