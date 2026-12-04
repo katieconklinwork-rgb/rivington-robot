@@ -92,12 +92,14 @@ NEAR_STREETS = re.compile(
     r')\b',
     re.I,
 )
-# RA numbers its areas internally and has moved NYC around over the years.
-# We sweep a range of ids, pick whichever's first result address contains
-# "New York" or ", NY". The scan is one tiny pageSize=1 request per id;
-# once we find NYC we remember it (printed in the log, hard-code it later
-# if the scan starts to feel heavy).
-RA_AREA_SCAN = list(range(1, 200))
+# RA area 8 is "New York" (confirmed by probing 2026-12-03). If that ever
+# stops looking like NYC — RA has renumbered areas in the past — we fall
+# back to sweeping 1-200 for an id whose first result reads as NY.
+RA_AREA_NYC = 8
+RA_AREA_SCAN = [i for i in range(1, 200) if i != RA_AREA_NYC]
+# Addresses containing any of these strings are outside our walking circle
+# even when a street-name token (Grand, Houston, etc.) matches.
+RA_OUTER_BOROUGH = re.compile(r'\b(brooklyn|queens|bronx|staten island|ridgewood|yonkers|jersey|hoboken)\b', re.I)
 RA_PAGE_SIZE = 100
 RA_MAX_PAGES = 20
 
@@ -246,34 +248,42 @@ def from_ra(src, _page):
     out = []
     start_d = NOW.date().isoformat()
     end_d = HORIZON.date().isoformat()
-    chosen = None
-    for area in RA_AREA_SCAN:
-        try:
-            raw = _ra_post(src['url'], area, start_d, end_d, 1)
-        except Exception as e:
-            continue
-        try:
-            resp = json.loads(raw)
-        except Exception:
-            continue
+    def looks_like_nyc(addr):
+        lo = (addr or '').lower()
+        return 'new york' in lo or ', ny ' in lo + ' ' or lo.endswith(', ny') or ' ny,' in lo or 'ny 1' in lo
+
+    def probe(area):
+        raw = _ra_post(src['url'], area, start_d, end_d, 1)
+        resp = json.loads(raw)
         listings = ((resp.get('data') or {}).get('eventListings') or {})
-        total = listings.get('totalResults') or 0
-        if total == 0:
-            continue
         sample = (listings.get('data') or [])
-        sample_addr = ''
+        addr = ''
         if sample:
-            sample_addr = ((sample[0].get('event') or {}).get('venue') or {}).get('address') or ''
-        lo = sample_addr.lower()
-        is_nyc = 'new york' in lo or ', ny ' in lo + ' ' or lo.endswith(', ny') or ' ny,' in lo
-        if is_nyc:
-            print(f'  RA area={area}: NYC match, sample={sample_addr!r} (total {total})')
-            chosen = area
-            break
-        time.sleep(0.05)
+            addr = ((sample[0].get('event') or {}).get('venue') or {}).get('address') or ''
+        return listings.get('totalResults') or 0, addr
+
+    chosen = None
+    try:
+        total, addr = probe(RA_AREA_NYC)
+        if total and looks_like_nyc(addr):
+            chosen = RA_AREA_NYC
+            print(f'  RA area={RA_AREA_NYC}: NYC confirmed (total {total})')
+    except Exception as e:
+        print(f'  RA area={RA_AREA_NYC}: probe raised {type(e).__name__}')
     if chosen is None:
-        raise RuntimeError('RA: no area id in scan returned a NY/New York sample address')
-    print(f'  RA using area={chosen}')
+        print(f'  RA area {RA_AREA_NYC} no longer looks like NYC; scanning fallback...')
+        for area in RA_AREA_SCAN:
+            try:
+                total, addr = probe(area)
+            except Exception:
+                continue
+            if total and looks_like_nyc(addr):
+                print(f'  RA area={area}: NYC match on scan, sample={addr!r}')
+                chosen = area
+                break
+            time.sleep(0.05)
+    if chosen is None:
+        raise RuntimeError('RA: no area id returned a NY/New York sample address')
     for pg in range(1, RA_MAX_PAGES + 1):
         raw = _ra_post(src['url'], chosen, start_d, end_d, pg)
         resp = json.loads(raw)
@@ -297,7 +307,7 @@ def from_ra(src, _page):
                 addr, walk = nearby
                 if not walk:
                     continue  # name-only entries kept to block Brooklyn/Ridgewood look-alikes
-            elif vaddr and NEAR_STREETS.search(vaddr):
+            elif vaddr and NEAR_STREETS.search(vaddr) and not RA_OUTER_BOROUGH.search(vaddr):
                 addr, walk = vaddr, ''
             else:
                 continue
