@@ -92,11 +92,12 @@ NEAR_STREETS = re.compile(
     r')\b',
     re.I,
 )
-# RA numbers its areas internally; NYC has moved around (community scrapers
-# have used 7, 73, 75, and others). We probe common candidates and keep
-# whichever returns a US/NY-looking sample. The probe makes a size=1 query
-# per candidate, so the cost is small even with many candidates.
-RA_AREA_CANDIDATES = [73, 7, 75, 79, 80, 109, 149, 89, 88, 70, 71, 72, 74, 76, 77, 78, 81]
+# RA numbers its areas internally and has moved NYC around over the years.
+# We sweep a range of ids, pick whichever's first result address contains
+# "New York" or ", NY". The scan is one tiny pageSize=1 request per id;
+# once we find NYC we remember it (printed in the log, hard-code it later
+# if the scan starts to feel heavy).
+RA_AREA_SCAN = list(range(1, 200))
 RA_PAGE_SIZE = 100
 RA_MAX_PAGES = 20
 
@@ -245,38 +246,33 @@ def from_ra(src, _page):
     out = []
     start_d = NOW.date().isoformat()
     end_d = HORIZON.date().isoformat()
-    # Probe area IDs with a size=1 query and pick whichever returns a venue
-    # whose address contains 'New York' or 'NY' — RA re-numbers areas, so this
-    # keeps working if they shuffle things.
     chosen = None
-    for area in RA_AREA_CANDIDATES:
+    for area in RA_AREA_SCAN:
         try:
             raw = _ra_post(src['url'], area, start_d, end_d, 1)
         except Exception as e:
-            print(f'  RA probe area={area}: HTTP error {type(e).__name__} {str(e)[:120]}')
             continue
         try:
             resp = json.loads(raw)
         except Exception:
-            print(f'  RA probe area={area}: non-json response, first 200: {raw[:200]!r}')
-            continue
-        if resp.get('errors'):
-            print(f'  RA probe area={area}: graphql errors: {str(resp["errors"])[:240]}')
             continue
         listings = ((resp.get('data') or {}).get('eventListings') or {})
         total = listings.get('totalResults') or 0
-        sample = (listings.get('data') or [])[:1]
+        if total == 0:
+            continue
+        sample = (listings.get('data') or [])
         sample_addr = ''
         if sample:
             sample_addr = ((sample[0].get('event') or {}).get('venue') or {}).get('address') or ''
-        print(f'  RA probe area={area}: totalResults={total}, sample address={sample_addr!r}')
-        if total > 0 and ('new york' in sample_addr.lower() or ', ny' in sample_addr.lower() or sample_addr == ''):
+        lo = sample_addr.lower()
+        is_nyc = 'new york' in lo or ', ny ' in lo + ' ' or lo.endswith(', ny') or ' ny,' in lo
+        if is_nyc:
+            print(f'  RA area={area}: NYC match, sample={sample_addr!r} (total {total})')
             chosen = area
             break
+        time.sleep(0.05)
     if chosen is None:
-        # Fall back to the first candidate that returned any data at all; if none
-        # did, raise so the source is marked failed rather than silently zero.
-        raise RuntimeError('RA: no area id returned NYC-shaped data; check RA_AREA_CANDIDATES')
+        raise RuntimeError('RA: no area id in scan returned a NY/New York sample address')
     print(f'  RA using area={chosen}')
     for pg in range(1, RA_MAX_PAGES + 1):
         raw = _ra_post(src['url'], chosen, start_d, end_d, pg)
