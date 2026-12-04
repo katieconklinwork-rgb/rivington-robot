@@ -7,6 +7,11 @@ on:
   schedule:
     - cron: '0 11 * * 0'
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'If true, commit results to the weekly-refresh branch for inspection instead of opening a PR to main.'
+        type: boolean
+        default: false
   # A push to the setup branch runs a test and saves its events there, without a pull request.
   push:
     branches: [weekly-refresh]
@@ -32,7 +37,7 @@ jobs:
       - name: Refresh places, events and roundup
         run: SUMMARY=/tmp/summary.md bash tools/refresh/run.sh
       - name: Open the pull request
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' && !(github.event_name == 'workflow_dispatch' && inputs.dry_run)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -49,7 +54,7 @@ jobs:
             --title "Weekly refresh: $(TZ=America/New_York date '+%b %-d')" \
             --body-file /tmp/summary.md
       - name: Save this week's events on the setup branch
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.dry_run)
         run: |
           git diff --stat -- data
           git config user.name "Rivington Robot"
