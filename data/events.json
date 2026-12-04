@@ -1,13 +1,12 @@
 {
- "built": "2026-12-03T19:27-05:00",
+ "built": "2026-12-03T19:31-05:00",
  "sources_ok": [
   "Bowery Ballroom",
   "Mercury Lounge",
-  "DoNYC"
- ],
- "sources_failed": [
+  "DoNYC",
   "Resident Advisor"
  ],
+ "sources_failed": [],
  "events": [
   {
    "name": "Foxtail’s Holiday Hideaway",
@@ -18,6 +17,28 @@
    "url": "https://donyc.com/events/2026/12/3/foxtail-s-holiday-hideaway-tickets",
    "source": "DoNYC",
    "near": "SoHo",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "Reggaeton on Houston - Latin & Reggaeton Party NYC",
+   "start": "2026-12-03T17:00:00-05:00",
+   "end": "2026-12-04T03:00:00-05:00",
+   "venue": "San Antonios",
+   "address": "247 Eldridge St, New York, NY 10002, US",
+   "url": "https://ra.co/events/2549114",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "Casa del Perreo - Thursday Latin & Reggaeton Party NYC",
+   "start": "2026-12-03T17:00:00-05:00",
+   "end": "2026-12-04T03:00:00-05:00",
+   "venue": "San Antonios",
+   "address": "247 Eldridge St, New York, NY 10002, US",
+   "url": "https://ra.co/events/2593064",
+   "source": "Resident Advisor",
+   "near": "",
    "category": "DJ / Parties"
   },
   {
@@ -39,6 +60,17 @@
    "url": "https://mercuryeastpresents.com/tm-event/anson-jones-donnie-t-smith/",
    "source": "Mercury Lounge",
    "near": "4 min walk"
+  },
+  {
+   "name": "Record Release: How To Get Ahead In Advertising",
+   "start": "2026-12-03T18:00:00-05:00",
+   "end": "2026-12-03T21:00:00-05:00",
+   "venue": "Silence Please",
+   "address": "132 Bowery Floor 2, New York, NY 10013",
+   "url": "https://ra.co/events/2593153",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
   },
   {
    "name": "Joe McGinty & The Loser’s Lounge: ABBA Partner Night",
@@ -282,6 +314,28 @@
    "category": "Comedy"
   },
   {
+   "name": "Risk Reward: Bushwacka — Bushwacka!, Daniel Dutts",
+   "start": "2026-12-03T22:00:00-05:00",
+   "end": "2026-12-04T04:00:00-05:00",
+   "venue": "Outer Heaven",
+   "address": "191 Chrystie Street, New York, NY 10002",
+   "url": "https://ra.co/events/2578665",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "The Disco Express x Jean's: NYC — Bustin' Loose, Roland & Brother Rich",
+   "start": "2026-12-03T22:00:00-05:00",
+   "end": "2026-12-04T04:00:00-05:00",
+   "venue": "Jean’s",
+   "address": "415 Lafayette St, New York, NY 10003",
+   "url": "https://ra.co/events/2571531",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
+  },
+  {
    "name": "Finnish Cultural Institute of New York Lecture | Paulina Sawczuk",
    "start": "2026-12-04T12:30:00-05:00",
    "end": null,
@@ -312,6 +366,28 @@
    "url": "https://donyc.com/events/2026/12/4/foxtail-s-holiday-hideaway-tickets",
    "source": "DoNYC",
    "near": "SoHo",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "Reggaeton on Houston - Latin & Reggaeton Party NYC",
+   "start": "2026-12-04T17:00:00-05:00",
+   "end": "2026-12-05T03:00:00-05:00",
+   "venue": "San Antonios",
+   "address": "247 Eldridge St, New York, NY 10002, US",
+   "url": "https://ra.co/events/2549155",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "Medellin Fridays - Colombian Latin & Reggaeton Party NYC",
+   "start": "2026-12-04T17:00:00-05:00",
+   "end": "2026-12-05T03:00:00-05:00",
+   "venue": "San Antonios",
+   "address": "247 Eldridge St, New York, NY 10002, US",
+   "url": "https://ra.co/events/2531534",
+   "source": "Resident Advisor",
+   "near": "",
    "category": "DJ / Parties"
   },
   {
@@ -435,6 +511,17 @@
    "category": "Readings & Talks"
   },
   {
+   "name": "One Record At A Time w/ Onakan Disko",
+   "start": "2026-12-04T19:00:00-05:00",
+   "end": "2026-12-04T23:00:00-05:00",
+   "venue": "Colbo Next Door",
+   "address": "50 Allen St, New York, NY 10002, USA",
+   "url": "https://ra.co/events/2575202",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
+  },
+  {
    "name": "The 8 Nights of Hanukkah with Yo La Tengo",
    "start": "2026-12-04T19:30:00-05:00",
    "end": null,
@@ -498,6 +585,17 @@
    "source": "DoNYC",
    "near": "East Village",
    "category": "Comedy"
+  },
+  {
+   "name": "Outer Heaven presents: AGELESS — AGELESS, DLR (nyc)",
+   "start": "2026-12-04T20:00:00-05:00",
+   "end": "2026-12-05T04:00:00-05:00",
+   "venue": "Outer Heaven",
+   "address": "191 Chrystie Street, New York, NY 10002",
+   "url": "https://ra.co/events/2578668",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
   },
   {
    "name": "Toona, Kingsland",
@@ -576,6 +674,17 @@
    "category": "Music"
   },
   {
+   "name": "Into:Haven - Sounds So Sweet Addition — Freaky Frank",
+   "start": "2026-12-04T22:00:00-05:00",
+   "end": "2026-12-05T04:00:00-05:00",
+   "venue": "Haven Lounge",
+   "address": "683 Grand Street Brooklyn NY 11211",
+   "url": "https://ra.co/events/2597664",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
+  },
+  {
    "name": "Detty December at SOB's",
    "start": "2026-12-04T23:00:00-05:00",
    "end": "2026-12-05T04:00:00-05:00",
@@ -598,6 +707,17 @@
    "category": "Burlesque"
   },
   {
+   "name": "Tea Time with Tom Peters",
+   "start": "2026-12-05T13:00:00-05:00",
+   "end": "2026-12-05T16:00:00-05:00",
+   "venue": "Silence Please",
+   "address": "132 Bowery Floor 2, New York, NY 10013",
+   "url": "https://ra.co/events/2596327",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
+  },
+  {
    "name": "Get Work",
    "start": "2026-12-05T13:30:00-05:00",
    "end": null,
@@ -607,6 +727,17 @@
    "source": "DoNYC",
    "near": "East Village",
    "category": "Comedy"
+  },
+  {
+   "name": "Crash Course: East Coast Club with SYD — Syd (US)",
+   "start": "2026-12-05T15:00:00-05:00",
+   "end": "2026-12-05T18:00:00-05:00",
+   "venue": "Silence Please",
+   "address": "132 Bowery Floor 2, New York, NY 10013",
+   "url": "https://ra.co/events/2592928",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
   },
   {
    "name": "Romy & Michele's Afternoon Tea Dance",
@@ -639,6 +770,17 @@
    "url": "https://donyc.com/events/2026/12/5/foxtail-s-holiday-hideaway-tickets",
    "source": "DoNYC",
    "near": "SoHo",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "Reggaeton on Houston - Latin & Reggaeton Party NYC",
+   "start": "2026-12-05T17:00:00-05:00",
+   "end": "2026-12-06T03:00:00-05:00",
+   "venue": "San Antonios",
+   "address": "247 Eldridge St, New York, NY 10002, US",
+   "url": "https://ra.co/events/2549161",
+   "source": "Resident Advisor",
+   "near": "",
    "category": "DJ / Parties"
   },
   {
@@ -805,6 +947,17 @@
    "category": "Burlesque"
   },
   {
+   "name": "Outer Heaven presents: Jack Mulqueen",
+   "start": "2026-12-05T20:00:00-05:00",
+   "end": "2026-12-06T04:00:00-05:00",
+   "venue": "Outer Heaven",
+   "address": "191 Chrystie Street, New York, NY 10002",
+   "url": "https://ra.co/events/2578669",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
+  },
+  {
    "name": "A Very Hoodless Hanukkah",
    "start": "2026-12-05T20:30:00-05:00",
    "end": null,
@@ -835,6 +988,28 @@
    "url": "https://mercuryeastpresents.com/tm-event/out-of-pocket/",
    "source": "Mercury Lounge",
    "near": "4 min walk"
+  },
+  {
+   "name": "Aventura Night - #1 Bachata Party NYC",
+   "start": "2026-12-05T21:00:00-05:00",
+   "end": "2026-12-06T02:00:00-05:00",
+   "venue": "San Antonios",
+   "address": "247 Eldridge St, New York, NY 10002, US",
+   "url": "https://ra.co/events/2440649",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "Mind Cargo — Nell",
+   "start": "2026-12-05T21:00:00-05:00",
+   "end": "2026-12-06T02:00:00-05:00",
+   "venue": "Lullaby",
+   "address": "151 Rivington Street, New York, NY 10002",
+   "url": "https://ra.co/events/2598480",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
   },
   {
    "name": "FINS",
@@ -870,6 +1045,61 @@
    "category": "Music"
   },
   {
+   "name": "Joonbug Presents: MOEAIKE & Guests 12/05 by Unveiled",
+   "start": "2026-12-05T22:00:00-05:00",
+   "end": "2026-12-06T04:00:00-05:00",
+   "venue": "Unveiled",
+   "address": "94 n 13th st, brooklyn, NY 11249",
+   "url": "https://ra.co/events/2581990",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "Discolypso NYC with Rigopolar (LIVE) — Rigopolar, Discolypso Crew, Isaac Ferry",
+   "start": "2026-12-05T22:00:00-05:00",
+   "end": "2026-12-06T04:00:00-05:00",
+   "venue": "Nublu",
+   "address": "62 Avenue C, New York, NY 10009, USA",
+   "url": "https://ra.co/events/2583016",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "THE Y2K Parrty at the Legendary Mehanata NYC",
+   "start": "2026-12-05T22:00:00-05:00",
+   "end": "2026-12-06T04:00:00-05:00",
+   "venue": "Mehanata Bar",
+   "address": "113 Ludlow St",
+   "url": "https://ra.co/events/2544509",
+   "source": "Resident Advisor",
+   "near": "3 min walk",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "The 2000s Forever Parrty by THE Y2K Parrty - Saturdays at Mehanata NYC",
+   "start": "2026-12-05T22:00:00-05:00",
+   "end": "2026-12-06T04:00:00-05:00",
+   "venue": "Mehanata Bar",
+   "address": "113 Ludlow St",
+   "url": "https://ra.co/events/2545652",
+   "source": "Resident Advisor",
+   "near": "3 min walk",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "Off The Record at PUBLIC Hotel",
+   "start": "2026-12-05T22:30:00-05:00",
+   "end": "2026-12-06T04:00:00-05:00",
+   "venue": "Public Arts",
+   "address": "215 Chrystie St, New York, NY 10002, USA",
+   "url": "https://ra.co/events/2510034",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
+  },
+  {
    "name": "Slipper Room Midnight Show.",
    "start": "2026-12-05T22:45:00-05:00",
    "end": null,
@@ -879,6 +1109,17 @@
    "source": "DoNYC",
    "near": "East Village",
    "category": "Burlesque"
+  },
+  {
+   "name": "I Bet You Look Good",
+   "start": "2026-12-05T23:00:00-05:00",
+   "end": "2026-12-06T03:00:00-05:00",
+   "venue": "Drom",
+   "address": "85 Avenue A, New York, NY 10009",
+   "url": "https://ra.co/events/2578570",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
   },
   {
    "name": "Isle of Klezbos: High Noon Hanukkah",
@@ -999,6 +1240,39 @@
    "source": "DoNYC",
    "near": "Chinatown",
    "category": "Comedy"
+  },
+  {
+   "name": "Reggaeton on Houston - Latin & Reggaeton Party NYC",
+   "start": "2026-12-06T17:00:00-05:00",
+   "end": "2026-12-07T03:00:00-05:00",
+   "venue": "San Antonios",
+   "address": "247 Eldridge St, New York, NY 10002, US",
+   "url": "https://ra.co/events/2549174",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "The Y2k Parrty- Can you hear me now? Classics Cocktail Bar",
+   "start": "2026-12-06T17:00:00-05:00",
+   "end": "2026-12-07T03:00:00-05:00",
+   "venue": "San Antonios",
+   "address": "247 Eldridge St, New York, NY 10002, US",
+   "url": "https://ra.co/events/2546079",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "2-for-1 in San Juan - Latin Sunday Party at Reggaeton Bar San Antonios",
+   "start": "2026-12-06T17:00:00-05:00",
+   "end": "2026-12-07T02:00:00-05:00",
+   "venue": "San Antonios",
+   "address": "247 Eldridge St, New York, NY 10002, US",
+   "url": "https://ra.co/events/2450287",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
   },
   {
    "name": "Emma Harner",
@@ -1730,6 +2004,17 @@
    "category": "Comedy"
   },
   {
+   "name": "Off The Record - Tuesday Sessions at PUBLIC Hotel",
+   "start": "2026-12-08T23:00:00-05:00",
+   "end": "2026-12-09T04:00:00-05:00",
+   "venue": "Public Arts",
+   "address": "215 Chrystie St, New York, NY 10002, USA",
+   "url": "https://ra.co/events/2510037",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
+  },
+  {
    "name": "Open Mic (5minutes) or AUDIENCE",
    "start": "2026-12-09T16:30:00-05:00",
    "end": null,
@@ -1926,6 +2211,17 @@
    "category": "Comedy"
   },
   {
+   "name": "Outer Heaven presents: Kurilo",
+   "start": "2026-12-09T20:00:00-05:00",
+   "end": "2026-12-10T03:00:00-05:00",
+   "venue": "Outer Heaven",
+   "address": "191 Chrystie Street, New York, NY 10002",
+   "url": "https://ra.co/events/2578673",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
+  },
+  {
    "name": "Guest Event: The Fricks POMP!",
    "start": "2026-12-09T20:30:00-05:00",
    "end": null,
@@ -2022,6 +2318,17 @@
    "source": "DoNYC",
    "near": "East Village",
    "category": "Comedy"
+  },
+  {
+   "name": "Reggaeton on Houston - Latin & Reggaeton Party NYC",
+   "start": "2026-12-10T17:00:00-05:00",
+   "end": "2026-12-11T03:00:00-05:00",
+   "venue": "San Antonios",
+   "address": "247 Eldridge St, New York, NY 10002, US",
+   "url": "https://ra.co/events/2549182",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
   },
   {
    "name": "Antonia Mila",
@@ -2154,6 +2461,17 @@
    "near": "2 min walk"
   },
   {
+   "name": "for your entertainment",
+   "start": "2026-12-10T19:30:00-05:00",
+   "end": "2026-12-11T02:00:00-05:00",
+   "venue": "Beverly's NYC",
+   "address": "297 Grand St",
+   "url": "https://ra.co/events/2591030",
+   "source": "Resident Advisor",
+   "near": "7 min walk",
+   "category": "DJ / Parties"
+  },
+  {
    "name": "Chicks in the Office",
    "start": "2026-12-10T20:00:00-05:00",
    "end": null,
@@ -2185,6 +2503,17 @@
    "source": "DoNYC",
    "near": "Alphabet City",
    "category": "Performing Arts"
+  },
+  {
+   "name": "Outer Heaven presents: Eric Duncan",
+   "start": "2026-12-10T20:00:00-05:00",
+   "end": "2026-12-11T04:00:00-05:00",
+   "venue": "Outer Heaven",
+   "address": "191 Chrystie Street, New York, NY 10002",
+   "url": "https://ra.co/events/2578675",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
   },
   {
    "name": "Joe Jordan: The Heart Sessions Tour",
@@ -2274,6 +2603,28 @@
    "category": "Comedy"
   },
   {
+   "name": "Heartcore x Soak: PERFUME — NO BRA, NEW YORK, dj listen to ur heart",
+   "start": "2026-12-10T22:00:00-05:00",
+   "end": "2026-12-11T03:00:00-05:00",
+   "venue": "Madame X",
+   "address": "94 West Houston Street; New York, NY 10012; United States",
+   "url": "https://ra.co/events/2585441",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "Physical Education XIII — DJ Janky, Lezzie",
+   "start": "2026-12-10T22:00:00-05:00",
+   "end": "2026-12-11T04:00:00-05:00",
+   "venue": "Home Sweet Home",
+   "address": "131 Chrystie St",
+   "url": "https://ra.co/events/2598620",
+   "source": "Resident Advisor",
+   "near": "4 min walk",
+   "category": "DJ / Parties"
+  },
+  {
    "name": "Laughing Buddha Open Mic Friday",
    "start": "2026-12-11T16:00:00-05:00",
    "end": null,
@@ -2293,6 +2644,28 @@
    "url": "https://donyc.com/events/2026/12/11/foxtail-s-holiday-hideaway-tickets",
    "source": "DoNYC",
    "near": "SoHo",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "Reggaeton on Houston - Latin & Reggaeton Party NYC",
+   "start": "2026-12-11T17:00:00-05:00",
+   "end": "2026-12-12T03:00:00-05:00",
+   "venue": "San Antonios",
+   "address": "247 Eldridge St, New York, NY 10002, US",
+   "url": "https://ra.co/events/2549199",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "Medellin Fridays - Colombian Latin & Reggaeton Party NYC",
+   "start": "2026-12-11T17:00:00-05:00",
+   "end": "2026-12-12T03:00:00-05:00",
+   "venue": "San Antonios",
+   "address": "247 Eldridge St, New York, NY 10002, US",
+   "url": "https://ra.co/events/2531535",
+   "source": "Resident Advisor",
+   "near": "",
    "category": "DJ / Parties"
   },
   {
@@ -2503,6 +2876,17 @@
    "category": "Comedy"
   },
   {
+   "name": "Karnak On Acid",
+   "start": "2026-12-11T20:00:00-05:00",
+   "end": "2026-12-12T04:00:00-05:00",
+   "venue": "Outer Heaven",
+   "address": "191 Chrystie Street, New York, NY 10002",
+   "url": "https://ra.co/events/2578677",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
+  },
+  {
    "name": "Bimbo Summit, The Remnants",
    "start": "2026-12-11T21:00:00-05:00",
    "end": null,
@@ -2568,6 +2952,17 @@
    "category": "Comedy"
   },
   {
+   "name": "THE Y2K Parrty at the Legendary Mehanata NYC",
+   "start": "2026-12-11T22:00:00-05:00",
+   "end": "2026-12-12T04:00:00-05:00",
+   "venue": "Mehanata Bar",
+   "address": "113 Ludlow St",
+   "url": "https://ra.co/events/2509662",
+   "source": "Resident Advisor",
+   "near": "3 min walk",
+   "category": "DJ / Parties"
+  },
+  {
    "name": "Favela Fridays: Baile Funk Party w/ Mango & Ginger",
    "start": "2026-12-11T23:00:00-05:00",
    "end": null,
@@ -2599,6 +2994,17 @@
    "source": "DoNYC",
    "near": "East Village",
    "category": "Other/Fun/Deals"
+  },
+  {
+   "name": "SANKA - Ryan Castro Concert After Party",
+   "start": "2026-12-12T15:00:00-05:00",
+   "end": "2026-12-13T03:00:00-05:00",
+   "venue": "San Antonios",
+   "address": "247 Eldridge St, New York, NY 10002, US",
+   "url": "https://ra.co/events/2580852",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
   },
   {
    "name": "Romy & Michele's Afternoon Tea Dance",
@@ -2642,6 +3048,17 @@
    "url": "https://donyc.com/events/2026/12/12/foxtail-s-holiday-hideaway-tickets",
    "source": "DoNYC",
    "near": "SoHo",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "Reggaeton on Houston - Latin & Reggaeton Party NYC",
+   "start": "2026-12-12T17:00:00-05:00",
+   "end": "2026-12-13T03:00:00-05:00",
+   "venue": "San Antonios",
+   "address": "247 Eldridge St, New York, NY 10002, US",
+   "url": "https://ra.co/events/2549206",
+   "source": "Resident Advisor",
+   "near": "",
    "category": "DJ / Parties"
   },
   {
@@ -2797,6 +3214,17 @@
    "category": "Burlesque"
   },
   {
+   "name": "Outer Heaven presents: Red Axes — Red Axes, Tolga",
+   "start": "2026-12-12T20:00:00-05:00",
+   "end": "2026-12-13T04:00:00-05:00",
+   "venue": "Outer Heaven",
+   "address": "191 Chrystie Street, New York, NY 10002",
+   "url": "https://ra.co/events/2578681",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
+  },
+  {
    "name": "Asssscat Ny",
    "start": "2026-12-12T21:00:00-05:00",
    "end": null,
@@ -2862,6 +3290,72 @@
    "category": "Music"
   },
   {
+   "name": "Pablo Fierro w. Luna Mar, ASMOT, & Kassin — Pablo Fierro, Luna Mar, ASMOT",
+   "start": "2026-12-12T22:00:00-05:00",
+   "end": "2026-12-13T04:00:00-05:00",
+   "venue": "Unveiled",
+   "address": "94 n 13th st, brooklyn, NY 11249",
+   "url": "https://ra.co/events/2531275",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "The Bad Santa Parrty at The Legendary Mehanata Bar NYC | 18",
+   "start": "2026-12-12T22:00:00-05:00",
+   "end": "2026-12-13T04:00:00-05:00",
+   "venue": "Mehanata Bar",
+   "address": "113 Ludlow St",
+   "url": "https://ra.co/events/2595242",
+   "source": "Resident Advisor",
+   "near": "3 min walk",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "NIGHT SHIFT: KAYSHIMMY / AJACENT / RADIZZY / B!AZE",
+   "start": "2026-12-12T22:00:00-05:00",
+   "end": "2026-12-13T04:00:00-05:00",
+   "venue": "Pianos",
+   "address": "158 Ludlow St",
+   "url": "https://ra.co/events/2589736",
+   "source": "Resident Advisor",
+   "near": "4 min walk",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "THE Y2K Parrty at the Legendary Mehanata NYC",
+   "start": "2026-12-12T22:00:00-05:00",
+   "end": "2026-12-13T04:00:00-05:00",
+   "venue": "Mehanata Bar",
+   "address": "113 Ludlow St",
+   "url": "https://ra.co/events/2544518",
+   "source": "Resident Advisor",
+   "near": "3 min walk",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "The 2000s Forever Parrty by THE Y2K Parrty - Saturdays at Mehanata NYC",
+   "start": "2026-12-12T22:00:00-05:00",
+   "end": "2026-12-13T04:00:00-05:00",
+   "venue": "Mehanata Bar",
+   "address": "113 Ludlow St",
+   "url": "https://ra.co/events/2545653",
+   "source": "Resident Advisor",
+   "near": "3 min walk",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "Off The Record at PUBLIC Hotel",
+   "start": "2026-12-12T22:30:00-05:00",
+   "end": "2026-12-13T04:00:00-05:00",
+   "venue": "Public Arts",
+   "address": "215 Chrystie St, New York, NY 10002, USA",
+   "url": "https://ra.co/events/2510041",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
+  },
+  {
    "name": "Slipper Room Midnight Show.",
    "start": "2026-12-12T22:45:00-05:00",
    "end": null,
@@ -2885,14 +3379,14 @@
   },
   {
    "name": "Amtrac",
-   "start": "2026-12-12T23:59:00-05:00",
-   "end": null,
+   "start": "2026-12-12T23:00:00-05:00",
+   "end": "2026-12-13T02:00:00-05:00",
    "venue": "Webster Hall",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/12/amtrac-tickets",
-   "source": "DoNYC",
-   "near": "East Village",
-   "category": "Music"
+   "address": "125 E 11th St",
+   "url": "https://ra.co/events/2527683",
+   "source": "Resident Advisor",
+   "near": "14 min walk",
+   "category": "DJ / Parties"
   },
   {
    "name": "Nuci Nebieridze Georgian Jazz Project",
@@ -2994,6 +3488,39 @@
    "category": "DJ / Parties"
   },
   {
+   "name": "The Y2k Parrty- Can you hear me now? Classics Cocktail Bar",
+   "start": "2026-12-13T17:00:00-05:00",
+   "end": "2026-12-14T03:00:00-05:00",
+   "venue": "San Antonios",
+   "address": "247 Eldridge St, New York, NY 10002, US",
+   "url": "https://ra.co/events/2546086",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "Reggaeton on Houston - Latin & Reggaeton Party NYC",
+   "start": "2026-12-13T17:00:00-05:00",
+   "end": "2026-12-14T03:00:00-05:00",
+   "venue": "San Antonios",
+   "address": "247 Eldridge St, New York, NY 10002, US",
+   "url": "https://ra.co/events/2549217",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "2-for-1 in San Juan - Latin Sunday Party at Reggaeton Bar San Antonios",
+   "start": "2026-12-13T17:00:00-05:00",
+   "end": "2026-12-14T02:00:00-05:00",
+   "venue": "San Antonios",
+   "address": "247 Eldridge St, New York, NY 10002, US",
+   "url": "https://ra.co/events/2450289",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
+  },
+  {
    "name": "*SEASON PREMIERE* UCB LAUNCH PAD: Improv",
    "start": "2026-12-13T17:30:00-05:00",
    "end": null,
@@ -3025,6 +3552,17 @@
    "source": "DoNYC",
    "near": "SoHo",
    "category": "Music"
+  },
+  {
+   "name": "Weird Science with Jon K, Maroje T, Amourette",
+   "start": "2026-12-13T18:00:00-05:00",
+   "end": "2026-12-14T01:00:00-05:00",
+   "venue": "Nightmoves",
+   "address": "295 grand street, brooklyn ny 11211",
+   "url": "https://ra.co/events/2581178",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
   },
   {
    "name": "Mack Keane",
@@ -3068,6 +3606,17 @@
    "source": "DoNYC",
    "near": "Alphabet City",
    "category": "Music"
+  },
+  {
+   "name": "Story & Sound: Flwr Chyld in Conversation with Emanuel Okusanya",
+   "start": "2026-12-13T19:00:00-05:00",
+   "end": "2026-12-13T22:00:00-05:00",
+   "venue": "Silence Please",
+   "address": "132 Bowery Floor 2, New York, NY 10013",
+   "url": "https://ra.co/events/2588606",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
   },
   {
    "name": "Comedians Interview Experts: Talking with Dolphins with Brian Furey and Diana Reiss",
@@ -3145,6 +3694,17 @@
    "source": "DoNYC",
    "near": "East Village",
    "category": "Comedy"
+  },
+  {
+   "name": "Hot For You with theoretic",
+   "start": "2026-12-13T22:00:00-05:00",
+   "end": "2026-12-14T04:00:00-05:00",
+   "venue": "The Parkside Lounge",
+   "address": "317 E Houston St, New York, NY 10002",
+   "url": "https://ra.co/events/2597145",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
   },
   {
    "name": "Foxtail’s Holiday Hideaway",
@@ -3596,6 +4156,17 @@
    "category": "Comedy"
   },
   {
+   "name": "Off The Record - Tuesday Sessions at PUBLIC Hotel",
+   "start": "2026-12-15T23:00:00-05:00",
+   "end": "2026-12-16T04:00:00-05:00",
+   "venue": "Public Arts",
+   "address": "215 Chrystie St, New York, NY 10002, USA",
+   "url": "https://ra.co/events/2510046",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
+  },
+  {
    "name": "Open Mic (5minutes) or AUDIENCE",
    "start": "2026-12-16T16:30:00-05:00",
    "end": null,
@@ -3727,6 +4298,17 @@
    "category": "Comedy"
   },
   {
+   "name": "UNKLE PRESENTS: UNKLE SOUNDS",
+   "start": "2026-12-16T19:00:00-05:00",
+   "end": "2026-12-16T23:30:00-05:00",
+   "venue": "Le Poisson Rouge",
+   "address": "158 Bleecker St",
+   "url": "https://ra.co/events/2591987",
+   "source": "Resident Advisor",
+   "near": "14 min walk",
+   "category": "DJ / Parties"
+  },
+  {
    "name": "Good Eggs Presented by Mark Normand, Gary Vider, Matt Ruby",
    "start": "2026-12-16T20:00:00-05:00",
    "end": null,
@@ -3736,6 +4318,17 @@
    "source": "DoNYC",
    "near": "East Village",
    "category": "Comedy"
+  },
+  {
+   "name": "Out The Bag presents: Choukroun b2b Monk — Monk (2)",
+   "start": "2026-12-16T20:00:00-05:00",
+   "end": "2026-12-17T04:00:00-05:00",
+   "venue": "Outer Heaven",
+   "address": "191 Chrystie Street, New York, NY 10002",
+   "url": "https://ra.co/events/2544373",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
   },
   {
    "name": "Hot Gossip Comedy Show",
@@ -3804,6 +4397,17 @@
    "category": "Music"
   },
   {
+   "name": "Reggaeton on Houston - Latin & Reggaeton Party NYC",
+   "start": "2026-12-17T17:00:00-05:00",
+   "end": "2026-12-18T03:00:00-05:00",
+   "venue": "San Antonios",
+   "address": "247 Eldridge St, New York, NY 10002, US",
+   "url": "https://ra.co/events/2549223",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
+  },
+  {
    "name": "Thee Sinseers: Love Stories Tour",
    "start": "2026-12-17T19:00:00-05:00",
    "end": null,
@@ -3812,6 +4416,61 @@
    "url": "https://mercuryeastpresents.com/tm-event/thee-sinseers-love-stories-tour/",
    "source": "Bowery Ballroom",
    "near": "2 min walk"
+  },
+  {
+   "name": "Not So Static (re)launch: Ky William",
+   "start": "2026-12-17T20:00:00-05:00",
+   "end": "2026-12-18T04:00:00-05:00",
+   "venue": "Outer Heaven",
+   "address": "191 Chrystie Street, New York, NY 10002",
+   "url": "https://ra.co/events/2578682",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "Nervous Records Holiday Party with Randoree & Mike Nervous",
+   "start": "2026-12-17T21:00:00-05:00",
+   "end": "2026-12-18T02:00:00-05:00",
+   "venue": "Shinsen",
+   "address": "44 Bowery, New York, NY 10013",
+   "url": "https://ra.co/events/2590322",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "orbit — theoretic, Stonie Blue, Sevyn, DAY/DEM",
+   "start": "2026-12-17T22:00:00-05:00",
+   "end": "2026-12-18T03:00:00-05:00",
+   "venue": "Nightclub 101",
+   "address": "101 Avenue A, New York, NY 10009",
+   "url": "https://ra.co/events/2593095",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "Reggaeton on Houston - Latin & Reggaeton Party NYC",
+   "start": "2026-12-18T17:00:00-05:00",
+   "end": "2026-12-19T03:00:00-05:00",
+   "venue": "San Antonios",
+   "address": "247 Eldridge St, New York, NY 10002, US",
+   "url": "https://ra.co/events/2549227",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "Medellin Fridays - Colombian Latin & Reggaeton Party NYC",
+   "start": "2026-12-18T17:00:00-05:00",
+   "end": "2026-12-19T03:00:00-05:00",
+   "venue": "San Antonios",
+   "address": "247 Eldridge St, New York, NY 10002, US",
+   "url": "https://ra.co/events/2531536",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
   },
   {
    "name": "Matt Rogers: THIS TIME IT’S *REALLY* CHRISTMAS Tour",
@@ -3824,6 +4483,72 @@
    "near": "2 min walk"
   },
   {
+   "name": "Honey Trap presents: Amelia Holt - Second Contact - Carpet (F.L.H.P) — Amelia Holt, Second Contact, Carpet (F.L.H.P)",
+   "start": "2026-12-18T20:00:00-05:00",
+   "end": "2026-12-19T04:00:00-05:00",
+   "venue": "Outer Heaven",
+   "address": "191 Chrystie Street, New York, NY 10002",
+   "url": "https://ra.co/events/2544380",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "THE Y2K Parrty at the Legendary Mehanata NYC",
+   "start": "2026-12-18T22:00:00-05:00",
+   "end": "2026-12-19T04:00:00-05:00",
+   "venue": "Mehanata Bar",
+   "address": "113 Ludlow St",
+   "url": "https://ra.co/events/2509663",
+   "source": "Resident Advisor",
+   "near": "3 min walk",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "The Golden Age of EDM Party",
+   "start": "2026-12-18T23:00:00-05:00",
+   "end": "2026-12-19T04:00:00-05:00",
+   "venue": "Le Poisson Rouge",
+   "address": "158 Bleecker St",
+   "url": "https://ra.co/events/2591999",
+   "source": "Resident Advisor",
+   "near": "14 min walk",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "A Nightmare Before Christmas: Sandy's Revenge — Petrachore, MICK (2), Alejandro (2)",
+   "start": "2026-12-19T15:00:00-05:00",
+   "end": "2026-12-20T01:00:00-05:00",
+   "venue": "Margarita Island Tiki Bar",
+   "address": "1105 Bowery Street, Brooklyn, NY, 11224",
+   "url": "https://ra.co/events/2594082",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "Reggaeton on Houston - Latin & Reggaeton Party NYC",
+   "start": "2026-12-19T17:00:00-05:00",
+   "end": "2026-12-20T03:00:00-05:00",
+   "venue": "San Antonios",
+   "address": "247 Eldridge St, New York, NY 10002, US",
+   "url": "https://ra.co/events/2549232",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "No Tiene Sentido - Beele Tribute Night Reggaeton Bar",
+   "start": "2026-12-19T17:00:00-05:00",
+   "end": "2026-12-20T03:00:00-05:00",
+   "venue": "San Antonios",
+   "address": "247 Eldridge St, New York, NY 10002, US",
+   "url": "https://ra.co/events/2588524",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
+  },
+  {
    "name": "Matt Rogers: THIS TIME IT’S *REALLY* CHRISTMAS Tour",
    "start": "2026-12-19T20:00:00-05:00",
    "end": null,
@@ -3832,6 +4557,138 @@
    "url": "https://mercuryeastpresents.com/tm-event/matt-rogers-this-time-its-really-christmas-tour-2/",
    "source": "Bowery Ballroom",
    "near": "2 min walk"
+  },
+  {
+   "name": "Outer Heaven presents: Satoshi Tomiie — Satoshi Tomiie, CAMILLA",
+   "start": "2026-12-19T20:00:00-05:00",
+   "end": "2026-12-20T04:00:00-05:00",
+   "venue": "Outer Heaven",
+   "address": "191 Chrystie Street, New York, NY 10002",
+   "url": "https://ra.co/events/2544374",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "The 2000s Forever Parrty by THE Y2K Parrty - Saturdays at Mehanata NYC",
+   "start": "2026-12-19T22:00:00-05:00",
+   "end": "2026-12-20T04:00:00-05:00",
+   "venue": "Mehanata Bar",
+   "address": "113 Ludlow St",
+   "url": "https://ra.co/events/2545654",
+   "source": "Resident Advisor",
+   "near": "3 min walk",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "THE Y2K Parrty at the Legendary Mehanata NYC",
+   "start": "2026-12-19T22:00:00-05:00",
+   "end": "2026-12-20T04:00:00-05:00",
+   "venue": "Mehanata Bar",
+   "address": "113 Ludlow St",
+   "url": "https://ra.co/events/2544527",
+   "source": "Resident Advisor",
+   "near": "3 min walk",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "Off The Record",
+   "start": "2026-12-19T22:30:00-05:00",
+   "end": "2026-12-20T04:00:00-05:00",
+   "venue": "Public Arts",
+   "address": "215 Chrystie St, New York, NY 10002, USA",
+   "url": "https://ra.co/events/2564302",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "The Disco Express: NYC — Bustin' Loose, Roland & Brother Rich",
+   "start": "2026-12-19T23:59:00-05:00",
+   "end": "2026-12-20T04:00:00-05:00",
+   "venue": "Ciao Ciao",
+   "address": "97 N 10th St, Brooklyn, NY 11249",
+   "url": "https://ra.co/events/2571536",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "The Y2k Parrty- Can you hear me now? Classics Cocktail Bar",
+   "start": "2026-12-20T17:00:00-05:00",
+   "end": "2026-12-21T03:00:00-05:00",
+   "venue": "San Antonios",
+   "address": "247 Eldridge St, New York, NY 10002, US",
+   "url": "https://ra.co/events/2546092",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "Reggaeton on Houston - Latin & Reggaeton Party NYC",
+   "start": "2026-12-20T17:00:00-05:00",
+   "end": "2026-12-21T03:00:00-05:00",
+   "venue": "San Antonios",
+   "address": "247 Eldridge St, New York, NY 10002, US",
+   "url": "https://ra.co/events/2549237",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "2-for-1 in San Juan - Latin Sunday Party at Reggaeton Bar San Antonios",
+   "start": "2026-12-20T17:00:00-05:00",
+   "end": "2026-12-21T02:00:00-05:00",
+   "venue": "San Antonios",
+   "address": "247 Eldridge St, New York, NY 10002, US",
+   "url": "https://ra.co/events/2450292",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "Off The Record - Tuesday Sessions at PUBLIC Hotel",
+   "start": "2026-12-22T23:00:00-05:00",
+   "end": "2026-12-23T04:00:00-05:00",
+   "venue": "Public Arts",
+   "address": "215 Chrystie St, New York, NY 10002, USA",
+   "url": "https://ra.co/events/2510051",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "Outer Heaven presents: RAAUL",
+   "start": "2026-12-23T20:00:00-05:00",
+   "end": "2026-12-24T04:00:00-05:00",
+   "venue": "Outer Heaven",
+   "address": "191 Chrystie Street, New York, NY 10002",
+   "url": "https://ra.co/events/2544377",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "Reggaeton on Houston - Latin & Reggaeton Party NYC",
+   "start": "2026-12-24T17:00:00-05:00",
+   "end": "2026-12-25T03:00:00-05:00",
+   "venue": "San Antonios",
+   "address": "247 Eldridge St, New York, NY 10002, US",
+   "url": "https://ra.co/events/2549264",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "Holiday Week Reggaeton Cocktail Bar",
+   "start": "2026-12-24T17:00:00-05:00",
+   "end": "2026-12-25T03:00:00-05:00",
+   "venue": "San Antonios",
+   "address": "247 Eldridge St, New York, NY 10002, US",
+   "url": "https://ra.co/events/2597492",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
   }
  ]
 }
