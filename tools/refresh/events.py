@@ -25,9 +25,76 @@ SOURCES = [
     dict(name='Mercury Lounge', url='https://www.mercuryloungenyc.com/events', kind='mercuryeast', venue='Mercury Lounge',
          address='217 E Houston St', near='4 min walk'),
     dict(name='DoNYC', url='https://donyc.com/events', kind='donyc'),
+    dict(name='Resident Advisor', url='https://ra.co/graphql', kind='ra'),
 ]
 DONYC_DAYS = 14   # days ahead to read
 DONYC_PAGES = 15  # pages per day at most (20 events a page, city-wide)
+
+# RA (and other sources) don't always include a venue address. These are the
+# nearby RA-listed venues (walking distance from 8 Rivington St) with their
+# addresses and walk times baked in, so events at them get full location info
+# without a separate lookup. When RA returns an address, we also keep events
+# whose address contains a nearby street (see NEAR_STREETS).
+NEARBY_VENUES = {
+    # name (lowercased, stripped) -> (address, approx walk time)
+    'the box': ('189 Chrystie St', '4 min walk'),
+    'mehanata': ('113 Ludlow St', '3 min walk'),
+    'mehanata bulgarian bar': ('113 Ludlow St', '3 min walk'),
+    'nublu 151': ('151 Avenue C', '12 min walk'),
+    'nublu classic': ('62 Avenue C', '10 min walk'),
+    'berlin': ('25 Avenue A', '7 min walk'),
+    'berlin under a': ('25 Avenue A', '7 min walk'),
+    '169 bar': ('169 E Broadway', '8 min walk'),
+    "paul's baby grand": ('54 Freeman Alley', '4 min walk'),
+    'bowery electric': ('327 Bowery', '6 min walk'),
+    'niagara': ('112 Avenue A', '8 min walk'),
+    'pianos': ('158 Ludlow St', '4 min walk'),
+    'mercury lounge': ('217 E Houston St', '4 min walk'),
+    'bowery ballroom': ('6 Delancey St', '2 min walk'),
+    'fat baby': ('112 Rivington St', '1 min walk'),
+    'hotel chantelle': ('92 Ludlow St', '3 min walk'),
+    'public hotel': ('215 Chrystie St', '3 min walk'),
+    'public records': ('233 Butler St, Brooklyn', ''),  # kept for name match; filtered by distance below
+    'metrograph': ('7 Ludlow St', '6 min walk'),
+    '(le) poisson rouge': ('158 Bleecker St', '14 min walk'),
+    'le poisson rouge': ('158 Bleecker St', '14 min walk'),
+    'webster hall': ('125 E 11th St', '14 min walk'),
+    'bar goto': ('245 Eldridge St', '5 min walk'),
+    "beverly's": ('297 Grand St', '7 min walk'),
+    'home sweet home': ('131 Chrystie St', '4 min walk'),
+    'bijou': ('144 Grand St', '8 min walk'),
+    '177 essex': ('177 Essex St', '5 min walk'),
+    'baby grand': ('54 Freeman Alley', '4 min walk'),
+    'clockwork': ('21 Essex St', '4 min walk'),
+    'sovereign house': ('107 Avenue D', '13 min walk'),
+    'the delancey': ('168 Delancey St', '6 min walk'),
+    'ludlow house': ('139 Ludlow St', '3 min walk'),
+    'arlene’s grocery': ('95 Stanton St', '3 min walk'),
+    "arlene's grocery": ('95 Stanton St', '3 min walk'),
+    'rockwood music hall': ('196 Allen St', '4 min walk'),
+    'baby’s all right': ('146 Broadway, Brooklyn', ''),  # name match; filtered by distance
+    "baby's all right": ('146 Broadway, Brooklyn', ''),
+    'the sultan room': ('234 Starr St, Brooklyn', ''),
+    'nowadays': ('56-06 Cooper Ave, Ridgewood', ''),
+    'elsewhere': ('599 Johnson Ave, Brooklyn', ''),
+    'house of yes': ('2 Wyckoff Ave, Brooklyn', ''),
+}
+# Street-name tokens that mean an address is within our walking circle. Used
+# when RA gives us an address but the venue name isn't in the list above.
+NEAR_STREETS = re.compile(
+    r'\b('
+    r'rivington|orchard|ludlow|stanton|clinton|attorney|ridge|pitt|essex|norfolk|suffolk|eldridge|allen|forsyth|'
+    r'chrystie|bowery|elizabeth|mott|mulberry|kenmare|prince|spring|broome|grand|hester|canal|delancey|'
+    r'bleecker|bond|great jones|lafayette|crosby|cooper sq|astor pl|st marks|freeman al|freeman alley|'
+    r'(?:e(?:ast)?\.?\s*)?(?:1st|2nd|3rd|4th|5th|6th|7th|8th|9th|10th|11th|12th|13th|14th)\s+st|'
+    r'ave(?:nue)?\s*[abcd]\b|'
+    r'e\s*houston|east\s*houston|w\s*houston|west\s*houston|houston\s+st'
+    r')\b',
+    re.I,
+)
+RA_AREA_NYC = 7  # RA's own "New York" area id
+RA_PAGE_SIZE = 100
+RA_MAX_PAGES = 20
 
 
 def get(url):
@@ -134,11 +201,113 @@ def from_donyc(src, _page):
     return out
 
 
-PARSERS = {'mercuryeast': from_mercuryeast, 'donyc': from_donyc}
+RA_QUERY = (
+    'query GET_EVENT_LISTINGS($filters: FilterInputDtoInput, '
+    '$filterOptions: FilterOptionsInputDtoInput, $page: Int, $pageSize: Int) { '
+    'eventListings(filters: $filters, filterOptions: $filterOptions, pageSize: $pageSize, page: $page) { '
+    'data { event { id title date startTime endTime contentUrl venue { name address area { name } } '
+    'artists { name } } } totalResults } }'
+)
+
+
+def from_ra(src, _page):
+    """RA's internal GraphQL (ra.co/graphql) for the events listings page.
+
+    Area 7 is RA's "New York". We ask for the horizon window and then keep only
+    events at venues in NEARBY_VENUES or whose address crosses NEAR_STREETS.
+    """
+    import time
+    out = []
+    start_d = NOW.date().isoformat()
+    end_d = HORIZON.date().isoformat()
+    for pg in range(1, RA_MAX_PAGES + 1):
+        body = json.dumps({
+            'operationName': 'GET_EVENT_LISTINGS',
+            'query': RA_QUERY,
+            'variables': {
+                'filters': {
+                    'areas': {'eq': RA_AREA_NYC},
+                    'listingDate': {'gte': start_d, 'lte': end_d},
+                },
+                'filterOptions': {'genre': True},
+                'pageSize': RA_PAGE_SIZE,
+                'page': pg,
+            },
+        }).encode('utf-8')
+        req = urllib.request.Request(src['url'], data=body, headers={
+            'User-Agent': UA,
+            'Content-Type': 'application/json',
+            'Accept': '*/*',
+            'Origin': 'https://ra.co',
+            'Referer': 'https://ra.co/events/us/newyork',
+        })
+        resp = json.loads(urllib.request.urlopen(req, timeout=40).read().decode('utf-8', 'replace'))
+        listings = ((resp.get('data') or {}).get('eventListings') or {})
+        items = listings.get('data') or []
+        if not items:
+            break
+        for item in items:
+            ev = item.get('event') or {}
+            venue = ev.get('venue') or {}
+            vname = clean(venue.get('name') or '')
+            vaddr = clean(venue.get('address') or '')
+            vkey = vname.lower()
+            nearby = NEARBY_VENUES.get(vkey)
+            if not nearby:
+                for k, v in NEARBY_VENUES.items():
+                    if k in vkey:
+                        nearby = v
+                        break
+            if nearby:
+                addr, walk = nearby
+                if not walk:
+                    continue  # name-only entries kept to block Brooklyn/Ridgewood look-alikes
+            elif vaddr and NEAR_STREETS.search(vaddr):
+                addr, walk = vaddr, ''
+            else:
+                continue
+            start_dt = when(ev.get('startTime') or ev.get('date'))
+            if not start_dt:
+                continue
+            end_dt = when(ev.get('endTime'))
+            url_full = ev.get('contentUrl') or ''
+            if url_full and not url_full.startswith('http'):
+                url_full = 'https://ra.co' + url_full
+            artists = [clean(a.get('name') or '') for a in (ev.get('artists') or [])[:4]]
+            artists = [a for a in artists if a]
+            title = clean(ev.get('title') or '')
+            if artists:
+                artist_str = ', '.join(artists)
+                if artist_str.lower() not in title.lower() and title.lower() not in artist_str.lower():
+                    title = f'{title} — {artist_str}' if title else artist_str
+                elif not title:
+                    title = artist_str
+            if not title:
+                title = vname or 'Untitled event'
+            out.append(dict(
+                name=title,
+                start=start_dt,
+                end=end_dt,
+                venue=vname,
+                address=addr,
+                url=url_full,
+                source='Resident Advisor',
+                near=walk,
+                category='DJ / Parties',
+            ))
+        total = listings.get('totalResults') or 0
+        if len(items) < RA_PAGE_SIZE or (total and pg * RA_PAGE_SIZE >= total):
+            break
+        time.sleep(0.5)
+    return out
+
+
+PARSERS = {'mercuryeast': from_mercuryeast, 'donyc': from_donyc, 'ra': from_ra}
 events, ok, failed = [], [], []
+PREFETCH_HTML = {'mercuryeast'}  # kinds that want the listing page fetched up front
 for src in SOURCES:
     try:
-        got = PARSERS[src['kind']](src, '' if src['kind'] == 'donyc' else get(src['url']))
+        got = PARSERS[src['kind']](src, get(src['url']) if src['kind'] in PREFETCH_HTML else '')
     except Exception as e:  # a site that is down or changed: skip it
         failed.append(src['name'])
         print('FAILED', src['name'], type(e).__name__, str(e)[:120])
