@@ -398,21 +398,64 @@ def from_dice(src, _page):
             print(f'  Dice api hit: {u.split("?",1)[1][:60]} returned {len(items)} items')
             break
     if not items:
-        # 2) Fallback: browse page carries the feed as __NEXT_DATA__ JSON at the
-        #    bottom of the HTML.
+        # 2) Fallback: fetch the browse page and extract event data. Dice's
+        #    current browse page (Next.js app router) streams data via
+        #    self.__next_f.push(...) chunks. We stitch those together and look
+        #    for event-shaped dicts in them. Older __NEXT_DATA__ is tried too.
         status, body, err = _dice_try('https://dice.fm/browse/new-york')
         print(f'  Dice browse fallback: HTTP {status}, body {len(body)} bytes, err={err}')
+        candidates = []
         m = re.search(r'<script[^>]*id="__NEXT_DATA__"[^>]*>(.*?)</script>', body, re.S)
         if m:
+            candidates.append(m.group(1))
+        # Streaming chunks: self.__next_f.push([1,"<json string>"])
+        for s in re.findall(r'self\.__next_f\.push\(\[\d+,\s*"((?:[^"\\]|\\.)*)"\]\)', body):
             try:
-                doc = json.loads(m.group(1))
+                candidates.append(s.encode('utf-8').decode('unicode_escape'))
             except Exception:
-                doc = {}
-            # Walk the tree looking for lists of event-shaped dicts
-            for node in walk(doc):
-                if isinstance(node, dict) and node.get('date') and (node.get('venue') or node.get('venues')):
+                pass
+        # Some pages stash a plain JSON blob in a script tag with event data
+        for s in re.findall(r'<script[^>]*type="application/json"[^>]*>(.*?)</script>', body, re.S):
+            candidates.append(s)
+        print(f'  Dice browse: {len(candidates)} script payloads to scan ({sum(len(c) for c in candidates)} chars total)')
+        for chunk in candidates:
+            # Each chunk may be plain JSON, or a Next.js RSC payload mixing JSON
+            # fragments with marker lines. Find any {...} object substrings that
+            # parse and look like event data.
+            for obj_match in re.finditer(r'\{(?:[^{}]|(?:\{[^{}]*\}))*\}', chunk):
+                frag = obj_match.group(0)
+                if '"date"' not in frag and '"start_date"' not in frag and '"startDate"' not in frag:
+                    continue
+                if '"venue"' not in frag and '"venues"' not in frag:
+                    continue
+                try:
+                    node = json.loads(frag)
+                except Exception:
+                    continue
+                if isinstance(node, dict) and (node.get('date') or node.get('startDate') or node.get('start_date')) \
+                        and (node.get('venue') or node.get('venues')):
                     items.append(node)
-            print(f'  Dice browse: extracted {len(items)} event-shaped nodes from __NEXT_DATA__')
+            # Also try full-JSON parse and walk, in case the chunk is one big doc
+            try:
+                doc = json.loads(chunk)
+            except Exception:
+                doc = None
+            if doc is not None:
+                for node in walk(doc):
+                    if isinstance(node, dict) and (node.get('date') or node.get('startDate') or node.get('start_date')) \
+                            and (node.get('venue') or node.get('venues')):
+                        items.append(node)
+        # Dedup by id/url
+        seen_ids = set()
+        uniq = []
+        for n in items:
+            key = n.get('id') or n.get('url') or json.dumps(n, sort_keys=True)[:200]
+            if key in seen_ids:
+                continue
+            seen_ids.add(key)
+            uniq.append(n)
+        items = uniq
+        print(f'  Dice browse: extracted {len(items)} unique event-shaped nodes')
     if not items:
         print(f'  Dice: no events via api or browse; probes: {tried}')
         return []
