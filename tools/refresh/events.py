@@ -26,6 +26,7 @@ SOURCES = [
          address='217 E Houston St', near='4 min walk'),
     dict(name='DoNYC', url='https://donyc.com/events', kind='donyc'),
     dict(name='Resident Advisor', url='https://ra.co/graphql', kind='ra'),
+    dict(name='Dice', url='https://api.dice.fm/unlogged_discovery/events', kind='dice'),
 ]
 DONYC_DAYS = 14   # days ahead to read
 DONYC_PAGES = 15  # pages per day at most (20 events a page, city-wide)
@@ -347,7 +348,123 @@ def from_ra(src, _page):
     return out
 
 
-PARSERS = {'mercuryeast': from_mercuryeast, 'donyc': from_donyc, 'ra': from_ra}
+def _dice_try(url):
+    """GET a Dice URL (either api.dice.fm or a browse page). Returns (status, body, err)."""
+    req = urllib.request.Request(url, headers={
+        'User-Agent': UA,
+        'Accept': 'application/json, text/html, */*',
+        'Accept-Language': 'en-US,en;q=0.9',
+        'Referer': 'https://dice.fm/browse/new-york',
+        'Origin': 'https://dice.fm',
+    })
+    try:
+        resp = urllib.request.urlopen(req, timeout=40)
+        return resp.status, resp.read().decode('utf-8', 'replace'), None
+    except urllib.error.HTTPError as e:
+        return e.code, (e.read() or b'').decode('utf-8', 'replace'), str(e)
+    except Exception as e:
+        return 0, '', f'{type(e).__name__}: {str(e)[:200]}'
+
+
+def from_dice(src, _page):
+    """Dice.fm events. Tries the internal unlogged_discovery API first, then falls
+    back to scraping the embedded Next.js data from the browse page. Dice is
+    behind Cloudflare and may 403 datacenter IPs; the source fails loudly then.
+    """
+    import time
+    out = []
+    # 1) API path: api.dice.fm/unlogged_discovery/events?filter[cities][]=new-york
+    #    + a date window. Parameters here are what the Dice web app sends; they
+    #    may change, in which case we fall back to scraping the browse page.
+    tried = []
+    api_variants = [
+        f'{src["url"]}?filter[cities][]=new-york&page[size]=100',
+        f'{src["url"]}?filters[cities]=new-york&page_size=100',
+        f'{src["url"]}?city=new-york&page_size=100',
+    ]
+    items = []
+    for u in api_variants:
+        status, body, err = _dice_try(u)
+        tried.append(f'{u.split("?",1)[1][:40]} -> {status}')
+        if status != 200 or not body:
+            continue
+        try:
+            doc = json.loads(body)
+        except Exception:
+            continue
+        # The feed uses {data: [...]} or {events: [...]} depending on version
+        items = doc.get('data') or doc.get('events') or []
+        if items:
+            print(f'  Dice api hit: {u.split("?",1)[1][:60]} returned {len(items)} items')
+            break
+    if not items:
+        # 2) Fallback: browse page carries the feed as __NEXT_DATA__ JSON at the
+        #    bottom of the HTML.
+        status, body, err = _dice_try('https://dice.fm/browse/new-york')
+        print(f'  Dice browse fallback: HTTP {status}, body {len(body)} bytes, err={err}')
+        m = re.search(r'<script[^>]*id="__NEXT_DATA__"[^>]*>(.*?)</script>', body, re.S)
+        if m:
+            try:
+                doc = json.loads(m.group(1))
+            except Exception:
+                doc = {}
+            # Walk the tree looking for lists of event-shaped dicts
+            for node in walk(doc):
+                if isinstance(node, dict) and node.get('date') and (node.get('venue') or node.get('venues')):
+                    items.append(node)
+            print(f'  Dice browse: extracted {len(items)} event-shaped nodes from __NEXT_DATA__')
+    if not items:
+        print(f'  Dice: no events via api or browse; probes: {tried}')
+        return []
+    for ev in items:
+        venue = ev.get('venue') or (ev.get('venues') or [{}])[0] or {}
+        vname = clean(venue.get('name') or '')
+        vaddr = clean(venue.get('address') or (venue.get('location') or {}).get('address') or '')
+        vkey = vname.lower()
+        nearby = NEARBY_VENUES.get(vkey)
+        if not nearby:
+            for k, v in NEARBY_VENUES.items():
+                if k in vkey:
+                    nearby = v
+                    break
+        if nearby:
+            addr, walk_time = nearby
+            if not walk_time:
+                continue
+        elif vaddr and NEAR_STREETS.search(vaddr) and not RA_OUTER_BOROUGH.search(vaddr):
+            addr, walk_time = vaddr, ''
+        else:
+            # Dice often gives venue lat/lng too; keep it if it's close enough
+            loc = (venue.get('location') or venue.get('coords') or {})
+            try:
+                la, lo = float(loc.get('lat') or loc.get('latitude')), float(loc.get('lng') or loc.get('longitude'))
+            except (TypeError, ValueError):
+                continue
+            if miles(la, lo) > 1.0:
+                continue
+            addr, walk_time = vaddr, ''
+        # Date fields: Dice uses date / date_end or startDate / endDate
+        start_dt = when(ev.get('date') or ev.get('startDate') or ev.get('start_date'))
+        if not start_dt:
+            continue
+        end_dt = when(ev.get('date_end') or ev.get('endDate') or ev.get('end_date'))
+        slug = ev.get('url') or ev.get('perm_name') or ev.get('id') or ''
+        if slug and not slug.startswith('http'):
+            slug = 'https://dice.fm/event/' + str(slug).lstrip('/')
+        title = clean(ev.get('name') or ev.get('title') or '')
+        kind = (ev.get('type') or ev.get('event_type') or '').lower()
+        category = {'club_night': 'DJ / Parties', 'club': 'DJ / Parties', 'concert': 'Music',
+                    'comedy': 'Comedy', 'theatre': 'Theatre & Performing Arts'}.get(kind, 'Music')
+        out.append(dict(
+            name=title or vname or 'Untitled event',
+            start=start_dt, end=end_dt,
+            venue=vname, address=addr, url=slug,
+            source='Dice', near=walk_time, category=category,
+        ))
+    return out
+
+
+PARSERS = {'mercuryeast': from_mercuryeast, 'donyc': from_donyc, 'ra': from_ra, 'dice': from_dice}
 events, ok, failed = [], [], []
 PREFETCH_HTML = {'mercuryeast'}  # kinds that want the listing page fetched up front
 for src in SOURCES:
