@@ -41,7 +41,7 @@ SOURCES = [
     # residential pool (SCRAPERAPI_KEY env var, from GitHub Actions secret).
     # Free tier = 1000 credits/mo; each weekly refresh uses ~50-100.
     dict(name='Dice', url='https://api.dice.fm/unlogged_discovery/events', kind='dice'),
-    dict(name='Posh', url='https://posh.vip/discover/new-york', kind='posh'),
+    dict(name='Posh', url='https://posh.vip/explore/new-york-city', kind='posh'),
 ]
 DONYC_DAYS = 14   # days ahead to read
 DONYC_PAGES = 15  # pages per day at most (20 events a page, city-wide)
@@ -635,3 +635,18 @@ if not final and os.path.exists(OUT):
 json.dump({'built': NOW.isoformat(timespec='minutes'), 'sources_ok': ok, 'sources_failed': failed, 'events': final},
           open(OUT, 'w'), indent=1, ensure_ascii=False)
 print('EVENTS', len(final), 'from', ok, 'failed', failed)
+
+# ScraperAPI usage snapshot — written to /tmp/scraperapi_balance.txt so the
+# workflow's summary step can include "X of 1000 credits used this month".
+if os.environ.get('SCRAPERAPI_KEY'):
+    try:
+        acct_url = f'http://api.scraperapi.com/account?api_key={os.environ["SCRAPERAPI_KEY"]}'
+        acct = json.loads(urllib.request.urlopen(acct_url, timeout=20).read())
+        used = acct.get('requestCount', '?')
+        limit = acct.get('requestLimit', 1000)
+        line = f'ScraperAPI usage: {used}/{limit} credits this month'
+        print(line)
+        with open('/tmp/scraperapi_balance.txt', 'w') as f:
+            f.write(line + '\n')
+    except Exception as e:
+        print(f'ScraperAPI balance check failed: {type(e).__name__}: {str(e)[:120]}')

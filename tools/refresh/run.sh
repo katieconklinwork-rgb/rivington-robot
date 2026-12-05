@@ -50,6 +50,8 @@ if r['new']:
     lines += ['', 'Newly on the map: ' + ', '.join(p['n'] for p in r['new'][:8]) + ('…' if r['new_count'] > 8 else '')]
 if r['gone']:
     lines += ['', 'No longer listed (closed or dropped from the data): ' + ', '.join(p['n'] for p in r['gone'][:8]) + ('…' if r['gone_count'] > 8 else '')]
+if os.path.exists('/tmp/scraperapi_balance.txt'):
+    lines += ['', open('/tmp/scraperapi_balance.txt').read().strip()]
 lines += ['', 'Made by the weekly refresh in .github/workflows/weekly-refresh.yml.']
 open(out, 'w').write('\n'.join(lines) + '\n')
 print(open(out).read())
