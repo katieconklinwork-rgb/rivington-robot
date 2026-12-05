@@ -35,6 +35,8 @@ jobs:
           python-version: '3.12'
       - run: pip install pyarrow
       - name: Refresh places, events and roundup
+        env:
+          SCRAPERAPI_KEY: ${{ secrets.SCRAPERAPI_KEY }}
         run: SUMMARY=/tmp/summary.md bash tools/refresh/run.sh
       - name: Open the pull request
         if: github.event_name != 'push' && !(github.event_name == 'workflow_dispatch' && inputs.dry_run)

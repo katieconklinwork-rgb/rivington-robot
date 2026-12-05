@@ -26,11 +26,12 @@ SOURCES = [
          address='217 E Houston St', near='4 min walk'),
     dict(name='DoNYC', url='https://donyc.com/events', kind='donyc'),
     dict(name='Resident Advisor', url='https://ra.co/graphql', kind='ra'),
-    # Dice: scaffolding kept in from_dice but NOT in SOURCES — the api.dice.fm
-    # endpoint 403s datacenter IPs (Cloudflare), the browse page doesn't embed
-    # events in its HTML (they hydrate via XHR), and getting through would need
-    # either a residential proxy / scraping service (Apify/XCrawl) or Playwright
-    # with Cloudflare bypass. Not worth adding until one of those is approved.
+    # Dice: routed through ScraperAPI's residential pool (SCRAPERAPI_KEY env
+    # var, set from the GitHub Actions secret). Free tier gives 1000 credits/mo;
+    # one weekly refresh uses ~25-55, so there's plenty of headroom. If the env
+    # var is missing, from_dice's probes 403 (Cloudflare) and the source fails
+    # cleanly without taking anything else down.
+    dict(name='Dice', url='https://api.dice.fm/unlogged_discovery/events', kind='dice'),
 ]
 DONYC_DAYS = 14   # days ahead to read
 DONYC_PAGES = 15  # pages per day at most (20 events a page, city-wide)
@@ -352,16 +353,37 @@ def from_ra(src, _page):
     return out
 
 
-def _dice_try(url, accept='application/json, text/html, */*'):
-    """GET a Dice URL (either api.dice.fm or a browse page). Returns (status, body, err)."""
-    req = urllib.request.Request(url, headers={
+def _via_scraperapi(url, render=False, premium=False):
+    """Wrap a target URL to route it through ScraperAPI when SCRAPERAPI_KEY is
+    set. Without the env var, returns the URL unchanged.
+    Credits per request: basic 1, premium 10, render 10, render+premium 25.
+    """
+    import urllib.parse
+    key = os.environ.get('SCRAPERAPI_KEY')
+    if not key:
+        return url
+    params = {'api_key': key, 'url': url}
+    if render:
+        params['render'] = 'true'
+    if premium:
+        params['premium'] = 'true'
+        params['country_code'] = 'us'
+    return 'http://api.scraperapi.com/?' + urllib.parse.urlencode(params)
+
+
+def _dice_try(url, accept='application/json, text/html, */*', render=False, premium=False, timeout=40):
+    """GET a Dice URL, routed through ScraperAPI when SCRAPERAPI_KEY is present.
+    Returns (status, body, err).
+    """
+    fetched_url = _via_scraperapi(url, render=render, premium=premium)
+    req = urllib.request.Request(fetched_url, headers={
         'User-Agent': UA,
         'Accept': accept,
         'Accept-Language': 'en-US,en;q=0.9',
         'Referer': 'https://dice.fm/',
     })
     try:
-        resp = urllib.request.urlopen(req, timeout=40)
+        resp = urllib.request.urlopen(req, timeout=max(timeout, 90 if render else timeout))
         return resp.status, resp.read().decode('utf-8', 'replace'), None
     except urllib.error.HTTPError as e:
         return e.code, (e.read() or b'').decode('utf-8', 'replace'), str(e)
@@ -376,9 +398,8 @@ def from_dice(src, _page):
     """
     import time
     out = []
-    # 1) API path: api.dice.fm/unlogged_discovery/events?filter[cities][]=new-york
-    #    + a date window. Parameters here are what the Dice web app sends; they
-    #    may change, in which case we fall back to scraping the browse page.
+    using_scraperapi = bool(os.environ.get('SCRAPERAPI_KEY'))
+    print(f'  Dice: SCRAPERAPI_KEY {"present" if using_scraperapi else "MISSING"}')
     tried = []
     api_variants = [
         f'{src["url"]}?filter[cities][]=new-york&page[size]=100',
@@ -387,7 +408,7 @@ def from_dice(src, _page):
     ]
     items = []
     for u in api_variants:
-        status, body, err = _dice_try(u)
+        status, body, err = _dice_try(u, premium=using_scraperapi)
         tried.append(f'{u.split("?",1)[1][:40]} -> {status}')
         if status != 200 or not body:
             continue
@@ -405,8 +426,30 @@ def from_dice(src, _page):
         #    current browse page (Next.js app router) streams data via
         #    self.__next_f.push(...) chunks. We stitch those together and look
         #    for event-shaped dicts in them. Older __NEXT_DATA__ is tried too.
-        status, body, err = _dice_try('https://dice.fm/browse/new-york')
+        status, body, err = _dice_try(
+            'https://dice.fm/browse/new-york',
+            render=using_scraperapi,
+            premium=using_scraperapi,
+            timeout=90,
+        )
         print(f'  Dice browse fallback: HTTP {status}, body {len(body)} bytes, err={err}')
+        # After render, event data lives in schema.org JSON-LD scripts.
+        for jld in re.findall(r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>', body, re.S):
+            try:
+                node = json.loads(jld)
+            except Exception:
+                continue
+            nodes = node if isinstance(node, list) else [node]
+            for n in nodes:
+                if isinstance(n, dict) and n.get('@type') == 'Event':
+                    items.append({
+                        'name': n.get('name'),
+                        'startDate': n.get('startDate'),
+                        'endDate': n.get('endDate'),
+                        'url': n.get('url') or n.get('@id'),
+                        'venue': (n.get('location') or {}),
+                    })
+        print(f'  Dice browse rendered: {len(items)} Event JSON-LD entries so far')
         candidates = []
         m = re.search(r'<script[^>]*id="__NEXT_DATA__"[^>]*>(.*?)</script>', body, re.S)
         if m:
