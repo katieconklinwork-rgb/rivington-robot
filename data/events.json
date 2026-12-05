@@ -1,5 +1,5 @@
 {
- "built": "2026-12-04T23:01-05:00",
+ "built": "2026-12-04T23:18-05:00",
  "sources_ok": [
   "Bowery Ballroom",
   "Mercury Lounge",
@@ -67,28 +67,6 @@
    "category": "Music"
   },
   {
-   "name": "TGIF with Duchovny & Olestra",
-   "start": "2026-12-04T18:30:00-05:00",
-   "end": "2026-12-04T20:15:00-05:00",
-   "venue": "Eris Deep Space",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/4/tgif-with-duchovny-olestra-tickets",
-   "source": "DoNYC",
-   "near": "Williamsburg / Greenpoint",
-   "category": "Comedy"
-  },
-  {
-   "name": "Holiday Jazz Cruise",
-   "start": "2026-12-04T18:45:00-05:00",
-   "end": "2026-12-04T20:15:00-05:00",
-   "venue": "Chelsea Piers",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/4/holiday-jazz-cruise-tickets",
-   "source": "DoNYC",
-   "near": "Chelsea",
-   "category": "Other/Fun/Deals"
-  },
-  {
    "name": "Moon Soul",
    "start": "2026-12-04T19:00:00-05:00",
    "end": "2026-12-04T20:30:00-05:00",
@@ -98,17 +76,6 @@
    "source": "DoNYC",
    "near": "Greenwich Village / NYU Area",
    "category": "Music"
-  },
-  {
-   "name": "Gay Gam",
-   "start": "2026-12-04T19:00:00-05:00",
-   "end": "2026-12-04T20:15:00-05:00",
-   "venue": "Brooklyn Comedy Collective Pig Pen",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/4/gay-gam-tickets",
-   "source": "DoNYC",
-   "near": "Williamsburg / Greenpoint",
-   "category": "Comedy"
   },
   {
    "name": "Cabin in the Snow",
