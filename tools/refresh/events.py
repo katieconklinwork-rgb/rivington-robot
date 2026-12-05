@@ -457,18 +457,27 @@ def from_dice(src, _page):
         ev_links = re.findall(r'href="(/event/[^"]+)"', body)
         time_tags = re.findall(r'<time[^>]*datetime="([^"]+)"', body)
         print(f'  Dice diag: /event/ hrefs={len(ev_links)}, <time datetime=> tags={len(time_tags)}')
-        if ev_links:
-            print(f'  Dice diag: first 3 event hrefs: {ev_links[:3]}')
-            # Split body on browse-event-card markers to get card chunks
-            cards = re.split(r'data-testid="browse-event-card"', body)[1:]
-            print(f'  Dice diag: {len(cards)} browse-event-card chunks')
-            if cards:
-                # Dump the first card chunk (up to the next card marker) stripped-ish
-                first_card = cards[0][:2500].replace('\n', ' ')
-                # Strip srcset long image URLs for readability
-                first_card = re.sub(r'srcset="[^"]{200,}"', 'srcset="..."', first_card)
-                first_card = re.sub(r'https://dice-media[^"\s]+', 'IMG', first_card)
-                print(f'  Dice diag card 1: {first_card[:2000]}')
+        # Parse each browse-event-card chunk for title / date / venue / href.
+        # Dice's current class names (Dec 2026): Title-sc-, DateText-sc-,
+        # Venue-sc-. If they rename, the parser prints a diag and falls through.
+        cards = re.split(r'data-testid="browse-event-card"', body)[1:]
+        print(f'  Dice diag: {len(cards)} browse-event-card chunks')
+        for card in cards:
+            # Cap each card's scan to the next card boundary (a few KB)
+            card = card[:5000]
+            href_m = re.search(r'href="(/event/[^"?]+)', card)
+            title_m = re.search(r'Title-sc[^"]*"[^>]*>([^<]+)</div>', card)
+            date_m = re.search(r'DateText-sc[^"]*"[^>]*>([^<]+)</div>', card)
+            venue_m = re.search(r'Venue-sc[^"]*"[^>]*>([^<]+)</div>', card)
+            if not (href_m and title_m and venue_m):
+                continue
+            items.append({
+                'name': clean(title_m.group(1)),
+                'date_text': clean(date_m.group(1)) if date_m else '',
+                'venue': {'name': clean(venue_m.group(1))},
+                'url': 'https://dice.fm' + href_m.group(1),
+            })
+        print(f'  Dice browse: parsed {len(items)} cards (title+date+venue+href)')
         candidates = []
         m = re.search(r'<script[^>]*id="__NEXT_DATA__"[^>]*>(.*?)</script>', body, re.S)
         if m:
@@ -594,8 +603,24 @@ def from_dice(src, _page):
             if miles(la, lo) > 1.0:
                 continue
             addr, walk_time = vaddr, ''
-        # Date fields: Dice uses date / date_end or startDate / endDate
+        # Date: prefer ISO fields (JSON-LD/API), fall back to parsing Dice's
+        # browse-card date text like "Sun, Dec 20" or "Fri, Dec 12 7:00 PM".
         start_dt = when(ev.get('date') or ev.get('startDate') or ev.get('start_date'))
+        if not start_dt and ev.get('date_text'):
+            txt = ev['date_text']
+            dm = re.match(r'(?:\w+,\s+)?([A-Za-z]+)\s+(\d{1,2})(?:\s+(\d{1,2}):(\d{2})\s*([AP]M))?', txt)
+            if dm and dm.group(1).lower() in MONTHS:
+                mon, day = MONTHS[dm.group(1).lower()], int(dm.group(2))
+                year = NOW.year + (1 if mon < NOW.month - 1 else 0)
+                if dm.group(3):
+                    hour = int(dm.group(3)) % 12 + (12 if dm.group(5) == 'PM' else 0)
+                    minute = int(dm.group(4))
+                else:
+                    hour, minute = 20, 0  # default 8 PM when Dice shows date only
+                try:
+                    start_dt = dt.datetime(year, mon, day, hour, minute, tzinfo=NY)
+                except ValueError:
+                    pass
         if not start_dt:
             continue
         end_dt = when(ev.get('date_end') or ev.get('endDate') or ev.get('end_date'))
