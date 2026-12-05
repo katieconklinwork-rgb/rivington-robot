@@ -459,12 +459,16 @@ def from_dice(src, _page):
         print(f'  Dice diag: /event/ hrefs={len(ev_links)}, <time datetime=> tags={len(time_tags)}')
         if ev_links:
             print(f'  Dice diag: first 3 event hrefs: {ev_links[:3]}')
-            # Show the ~400 chars around the first event link to see the markup pattern
-            first = ev_links[0]
-            idx = body.find(f'href="{first}"')
-            if idx > 0:
-                snip = body[max(0, idx-200):idx+400].replace('\n', ' ')
-                print(f'  Dice diag: markup near first href: {snip[:500]}')
+            # Split body on browse-event-card markers to get card chunks
+            cards = re.split(r'data-testid="browse-event-card"', body)[1:]
+            print(f'  Dice diag: {len(cards)} browse-event-card chunks')
+            if cards:
+                # Dump the first card chunk (up to the next card marker) stripped-ish
+                first_card = cards[0][:2500].replace('\n', ' ')
+                # Strip srcset long image URLs for readability
+                first_card = re.sub(r'srcset="[^"]{200,}"', 'srcset="..."', first_card)
+                first_card = re.sub(r'https://dice-media[^"\s]+', 'IMG', first_card)
+                print(f'  Dice diag card 1: {first_card[:2000]}')
         candidates = []
         m = re.search(r'<script[^>]*id="__NEXT_DATA__"[^>]*>(.*?)</script>', body, re.S)
         if m:
