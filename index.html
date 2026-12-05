@@ -191,6 +191,7 @@
     </div>
     <p class="section-intro">What's on close by, today and tomorrow. Tap a type below to filter — "All" shows everything. Drop any event into your calendar, or tap "full week →" for the next seven days.</p>
     <div id="week-chips"></div>
+    <div id="week-reach" class="reach-chip-row"></div>
     <div class="week-cal" id="week-cal"><p class="event-empty">Loading events…</p></div>
   </section>
 
@@ -271,7 +272,7 @@
 function safely(fn) { try { fn(); } catch (e) { console.error(e); } }
 safely(() => RobotBriefing.init());
 safely(() => RobotBriefing.initApartment());
-safely(() => RobotEvents.initWeek({ listId: 'week-cal', chipsId: 'week-chips', days: 2, perDay: 20 }));
+safely(() => RobotEvents.initWeek({ listId: 'week-cal', chipsId: 'week-chips', reachId: 'week-reach', days: 2, perDay: 20 }));
 safely(() => Robot.initMap({ mapId: 'map', chipsId: 'map-filters', countId: 'ring-count' }));
 safely(() => Robot.initDice({ btnId: 'roll-btn', vibesId: 'vibes', hintId: 'roll-hint', nameId: 'rr-name', metaId: 'rr-meta', resultId: 'roll-result' }));
 </script>

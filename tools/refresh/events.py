@@ -18,7 +18,18 @@ HORIZON = NOW + dt.timedelta(days=21)
 UA = 'Mozilla/5.0 (compatible; RivingtonRobot/1.0; weekly neighborhood calendar)'
 
 # Neighborhoods counted as "near" on DoNYC (its own district names).
-NEAR_DISTRICTS = ('lower east side', 'east village', 'chinatown', 'nolita', 'little italy', 'soho', 'noho', 'bowery', 'two bridges')
+# Neighborhoods within ~10 min walk OR ~10 min subway of 8 Rivington St.
+# Walking-reach (always-on): LES, EV, Chinatown, Nolita, Little Italy, SoHo,
+# NoHo, Bowery, Two Bridges, FiDi edges.
+# Subway-reach (10 min on the J/Z/F/M/6/B/D): West Village, Greenwich Village,
+# Flatiron, Union Square, Chelsea, Tribeca, Financial District, Williamsburg
+# (first L/J stops like Marcy, Bedford).
+NEAR_DISTRICTS = (
+    'lower east side', 'east village', 'chinatown', 'nolita', 'little italy',
+    'soho', 'noho', 'bowery', 'two bridges', 'financial district',
+    'west village', 'greenwich village', 'flatiron', 'union square',
+    'chelsea', 'tribeca', 'williamsburg', 'gramercy',
+)
 SOURCES = [
     dict(name='Bowery Ballroom', url='https://www.boweryballroom.com/events', kind='mercuryeast', venue='Bowery Ballroom',
          address='6 Delancey St', near='2 min walk'),
@@ -26,11 +37,14 @@ SOURCES = [
          address='217 E Houston St', near='4 min walk'),
     dict(name='DoNYC', url='https://donyc.com/events', kind='donyc'),
     dict(name='Resident Advisor', url='https://ra.co/graphql', kind='ra'),
-    # Dice: scaffolding kept in from_dice but NOT in SOURCES — the api.dice.fm
-    # endpoint 403s datacenter IPs (Cloudflare), the browse page doesn't embed
-    # events in its HTML (they hydrate via XHR), and getting through would need
-    # either a residential proxy / scraping service (Apify/XCrawl) or Playwright
-    # with Cloudflare bypass. Not worth adding until one of those is approved.
+    # Dice + Posh: both behind Cloudflare, routed through ScraperAPI's
+    # residential pool (SCRAPERAPI_KEY env var, from GitHub Actions secret).
+    # Free tier = 1000 credits/mo; each weekly refresh uses ~50-100.
+    dict(name='Dice', url='https://api.dice.fm/unlogged_discovery/events', kind='dice'),
+    # Posh: from_posh exists but Posh's explore URL returns 404 even through
+    # ScraperAPI's residential pool. Keeping the parser code for a future
+    # investigation; not registered here so it doesn't noisy-fail each week.
+    # dict(name='Posh', url='https://posh.vip/explore/new-york-city', kind='posh'),
 ]
 DONYC_DAYS = 14   # days ahead to read
 DONYC_PAGES = 15  # pages per day at most (20 events a page, city-wide)
@@ -59,7 +73,7 @@ NEARBY_VENUES = {
     'fat baby': ('112 Rivington St', '1 min walk'),
     'hotel chantelle': ('92 Ludlow St', '3 min walk'),
     'public hotel': ('215 Chrystie St', '3 min walk'),
-    'public records': ('233 Butler St, Brooklyn', ''),  # kept for name match; filtered by distance below
+    'public records': ('233 Butler St, Brooklyn', '~15 min subway'),  # F to 4 Ave-9 St
     'metrograph': ('7 Ludlow St', '6 min walk'),
     '(le) poisson rouge': ('158 Bleecker St', '14 min walk'),
     'le poisson rouge': ('158 Bleecker St', '14 min walk'),
@@ -77,34 +91,78 @@ NEARBY_VENUES = {
     'arlene’s grocery': ('95 Stanton St', '3 min walk'),
     "arlene's grocery": ('95 Stanton St', '3 min walk'),
     'rockwood music hall': ('196 Allen St', '4 min walk'),
-    'baby’s all right': ('146 Broadway, Brooklyn', ''),  # name match; filtered by distance
-    "baby's all right": ('146 Broadway, Brooklyn', ''),
-    'the sultan room': ('234 Starr St, Brooklyn', ''),
-    'nowadays': ('56-06 Cooper Ave, Ridgewood', ''),
-    'elsewhere': ('599 Johnson Ave, Brooklyn', ''),
-    'house of yes': ('2 Wyckoff Ave, Brooklyn', ''),
+    # Brooklyn / Queens — subway-reachable within ~10-15 min
+    'baby’s all right': ('146 Broadway, Brooklyn', '~10 min subway'),  # J/M to Marcy
+    "baby's all right": ('146 Broadway, Brooklyn', '~10 min subway'),
+    'the sultan room': ('234 Starr St, Brooklyn', '~15 min subway'),  # L to Jefferson
+    'nowadays': ('56-06 Cooper Ave, Ridgewood', '~20 min subway'),  # L/M to Myrtle-Wyckoff then walk
+    'elsewhere': ('599 Johnson Ave, Brooklyn', '~15 min subway'),  # L to Jefferson
+    'house of yes': ('2 Wyckoff Ave, Brooklyn', '~15 min subway'),  # L to Jefferson
 }
 # Street-name tokens that mean an address is within our walking circle. Used
 # when RA gives us an address but the venue name isn't in the list above.
-NEAR_STREETS = re.compile(
+NEAR_STREETS_WALK = re.compile(
     r'\b('
+    # LES/Chinatown core
     r'rivington|orchard|ludlow|stanton|clinton|attorney|ridge|pitt|essex|norfolk|suffolk|eldridge|allen|forsyth|'
-    r'chrystie|bowery|elizabeth|mott|mulberry|kenmare|prince|spring|broome|grand|hester|canal|delancey|'
+    r'chrystie|bowery|elizabeth|mott|mulberry|kenmare|prince|spring|broome|grand|hester|canal|delancey|division|'
+    # NoHo/NoLiTa/Bond
     r'bleecker|bond|great jones|lafayette|crosby|cooper sq|astor pl|st marks|freeman al|freeman alley|'
+    # East Village numbered streets + avenues
     r'(?:e(?:ast)?\.?\s*)?(?:1st|2nd|3rd|4th|5th|6th|7th|8th|9th|10th|11th|12th|13th|14th)\s+st|'
     r'ave(?:nue)?\s*[abcd]\b|'
-    r'e\s*houston|east\s*houston|w\s*houston|west\s*houston|houston\s+st'
+    r'e\s*houston|east\s*houston|w\s*houston|west\s*houston|houston\s+st|'
+    # SoHo (short walk)
+    r'west\s+broadway|wooster|greene|mercer|howard'
     r')\b',
     re.I,
 )
+NEAR_STREETS_SUBWAY = re.compile(
+    r'\b('
+    # West Village / Greenwich Village
+    r'christopher\s+st|w\s+4th|west\s+4th|waverly\s+pl|mcdougal|macdougal|thompson|sullivan|'
+    r'bedford\s+st|hudson\s+st|perry\s+st|charles\s+st|barrow\s+st|morton\s+st|'
+    # Tribeca
+    r'franklin\s+st|white\s+st|walker\s+st|lispenard|hubert|thomas\s+st|duane\s+st|reade\s+st|chambers\s+st|'
+    # Flatiron / Union Square / Chelsea
+    r'(?:w(?:est)?\.?\s*)?(?:15th|16th|17th|18th|19th|20th|21st|22nd|23rd)\s+st|'
+    r'union\s+sq|7th\s+ave|6th\s+ave|8th\s+ave|park\s+ave|5th\s+ave|'
+    # Williamsburg (first L/J stops)
+    r'bedford\s+ave\s*,?\s*brooklyn|driggs|wythe|berry\s+st|n\s+\d(?:th)?\s+st|s\s+\d(?:th)?\s+st|'
+    r'metropolitan\s+ave|grand\s+st\s*,?\s*brooklyn'
+    r')\b',
+    re.I,
+)
+# Combined matcher for the "is this address in our ring at all?" check.
+NEAR_STREETS = re.compile('(?:' + NEAR_STREETS_WALK.pattern + '|' + NEAR_STREETS_SUBWAY.pattern + ')', re.I)
+
+
+def _near_label(vaddr):
+    """Return a short 'near' label ('' = walkable but unknown time,
+    '~10 min subway' = subway-reach) for an address that already matched
+    NEAR_STREETS, or None if it should be dropped."""
+    if NEAR_STREETS_WALK.search(vaddr):
+        return ''  # within walking ring; main loop can leave blank
+    if NEAR_STREETS_SUBWAY.search(vaddr):
+        return '~10 min subway'
+    return None
 # RA area 8 is "New York" (confirmed by probing 2026-12-03). If that ever
 # stops looking like NYC — RA has renumbered areas in the past — we fall
 # back to sweeping 1-200 for an id whose first result reads as NY.
 RA_AREA_NYC = 8
 RA_AREA_SCAN = [i for i in range(1, 200) if i != RA_AREA_NYC]
-# Addresses containing any of these strings are outside our walking circle
-# even when a street-name token (Grand, Houston, etc.) matches.
-RA_OUTER_BOROUGH = re.compile(r'\b(brooklyn|queens|bronx|staten island|ridgewood|yonkers|jersey|hoboken)\b', re.I)
+# Addresses outside our walking + short-subway ring, even when a street-name
+# token matches. We still allow Williamsburg (first L/J stops, ~10 min on
+# transit), so only harder-outer-borough / out-of-town keywords block.
+RA_TOO_FAR = re.compile(
+    r'\b(bushwick|bed[- ]?stuy|bedford[- ]?stuyvesant|crown heights|prospect heights|park slope|'
+    r'gowanus|carroll gardens|cobble hill|boerum hill|red hook|sunset park|windsor terrace|'
+    r'greenpoint|ridgewood|astoria|long island city|flushing|queens|bronx|staten island|'
+    r'yonkers|jersey|hoboken|newark|east new york|canarsie)\b',
+    re.I,
+)
+# Back-compat alias for any place in the file still using the old name.
+RA_OUTER_BOROUGH = RA_TOO_FAR
 RA_PAGE_SIZE = 100
 RA_MAX_PAGES = 20
 
@@ -151,6 +209,9 @@ def walk(o):
 
 MONTHS = {m: i for i, m in enumerate(['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september',
                                       'october', 'november', 'december'], 1)}
+# Also accept 3-letter abbreviations ("Dec 20", "Jan 5", "Sep 12") that
+# sources like Dice and some venue sites use on card listings.
+MONTHS.update({m[:3]: i for m, i in list(MONTHS.items())})
 
 
 def from_mercuryeast(src, page):
@@ -310,10 +371,8 @@ def from_ra(src, _page):
                         break
             if nearby:
                 addr, walk = nearby
-                if not walk:
-                    continue  # name-only entries kept to block Brooklyn/Ridgewood look-alikes
-            elif vaddr and NEAR_STREETS.search(vaddr) and not RA_OUTER_BOROUGH.search(vaddr):
-                addr, walk = vaddr, ''
+            elif vaddr and NEAR_STREETS.search(vaddr) and not RA_TOO_FAR.search(vaddr):
+                addr, walk = vaddr, (_near_label(vaddr) or '')
             else:
                 continue
             start_dt = when(ev.get('startTime') or ev.get('date'))
@@ -352,16 +411,35 @@ def from_ra(src, _page):
     return out
 
 
-def _dice_try(url, accept='application/json, text/html, */*'):
-    """GET a Dice URL (either api.dice.fm or a browse page). Returns (status, body, err)."""
-    req = urllib.request.Request(url, headers={
+def _via_scraperapi(url, render=False, premium=False):
+    """Wrap a target URL to route it through ScraperAPI when SCRAPERAPI_KEY is
+    set. Without the env var, returns the URL unchanged.
+    Credits: basic 1, premium 10, render 10, render+premium 25.
+    """
+    import urllib.parse
+    key = os.environ.get('SCRAPERAPI_KEY')
+    if not key:
+        return url
+    params = {'api_key': key, 'url': url}
+    if render:
+        params['render'] = 'true'
+    if premium:
+        params['premium'] = 'true'
+        params['country_code'] = 'us'
+    return 'http://api.scraperapi.com/?' + urllib.parse.urlencode(params)
+
+
+def _cloudflare_try(url, referer, accept='text/html, */*', render=False, premium=False, timeout=40):
+    """GET a Cloudflare-protected URL through ScraperAPI when key is present."""
+    fetched = _via_scraperapi(url, render=render, premium=premium)
+    req = urllib.request.Request(fetched, headers={
         'User-Agent': UA,
         'Accept': accept,
         'Accept-Language': 'en-US,en;q=0.9',
-        'Referer': 'https://dice.fm/',
+        'Referer': referer,
     })
     try:
-        resp = urllib.request.urlopen(req, timeout=40)
+        resp = urllib.request.urlopen(req, timeout=max(timeout, 90 if render else timeout))
         return resp.status, resp.read().decode('utf-8', 'replace'), None
     except urllib.error.HTTPError as e:
         return e.code, (e.read() or b'').decode('utf-8', 'replace'), str(e)
@@ -369,144 +447,122 @@ def _dice_try(url, accept='application/json, text/html, */*'):
         return 0, '', f'{type(e).__name__}: {str(e)[:200]}'
 
 
+def _dice_try(url, accept='application/json, text/html, */*', render=False, premium=False, timeout=40):
+    return _cloudflare_try(url, 'https://dice.fm/', accept, render, premium, timeout)
+
+
 def from_dice(src, _page):
-    """Dice.fm events. Tries the internal unlogged_discovery API first, then falls
-    back to scraping the embedded Next.js data from the browse page. Dice is
-    behind Cloudflare and may 403 datacenter IPs; the source fails loudly then.
+    """Dice.fm events via ScraperAPI's residential pool + JS render.
+    The api.dice.fm endpoint 403s even on residential IPs; the browse page
+    without render has no event data; render+premium reliably returns the
+    hydrated DOM with 30 event cards.
     """
-    import time
-    out = []
-    # 1) API path: api.dice.fm/unlogged_discovery/events?filter[cities][]=new-york
-    #    + a date window. Parameters here are what the Dice web app sends; they
-    #    may change, in which case we fall back to scraping the browse page.
-    tried = []
-    api_variants = [
-        f'{src["url"]}?filter[cities][]=new-york&page[size]=100',
-        f'{src["url"]}?filters[cities]=new-york&page_size=100',
-        f'{src["url"]}?city=new-york&page_size=100',
-    ]
+    using_sa = bool(os.environ.get('SCRAPERAPI_KEY'))
+    print(f'  Dice: SCRAPERAPI_KEY {"present" if using_sa else "MISSING"}')
+    status, body, err = _dice_try(
+        'https://dice.fm/browse/new-york:40.7220:-73.9920',
+        render=using_sa, premium=using_sa, timeout=90,
+    )
+    print(f'  Dice browse: HTTP {status}, body {len(body)} bytes, err={err}')
     items = []
-    for u in api_variants:
-        status, body, err = _dice_try(u)
-        tried.append(f'{u.split("?",1)[1][:40]} -> {status}')
-        if status != 200 or not body:
+    # Parse each browse-event-card: Title-sc / DateText-sc / Venue-sc classes
+    cards = re.split(r'data-testid="browse-event-card"', body)[1:]
+    for card in cards:
+        card = card[:5000]
+        href_m = re.search(r'href="(/event/[^"?]+)', card)
+        title_m = re.search(r'Title-sc[^"]*"[^>]*>([^<]+)</div>', card)
+        date_m = re.search(r'DateText-sc[^"]*"[^>]*>([^<]+)</div>', card)
+        venue_m = re.search(r'Venue-sc[^"]*"[^>]*>([^<]+)</div>', card)
+        if not (href_m and title_m and venue_m):
             continue
+        items.append({
+            'name': clean(title_m.group(1)),
+            'date_text': clean(date_m.group(1)) if date_m else '',
+            'venue': {'name': clean(venue_m.group(1))},
+            'url': 'https://dice.fm' + href_m.group(1),
+        })
+    print(f'  Dice browse: parsed {len(items)} cards')
+    if not items:
+        return []
+    out = []
+    for ev in items:
+        venue = ev.get('venue') or {}
+        vname = clean(venue.get('name') or '')
+        vkey = vname.lower()
+        nearby = NEARBY_VENUES.get(vkey)
+        if not nearby:
+            for k, v in NEARBY_VENUES.items():
+                if k in vkey:
+                    nearby = v
+                    break
+        if nearby:
+            addr, walk_time = nearby
+        else:
+            continue  # Dice browse cards don't carry a full address to NEAR_STREETS against
+        start_dt = None
+        if ev.get('date_text'):
+            dm = re.match(r'(?:\w+,\s+)?([A-Za-z]+)\s+(\d{1,2})(?:\s+(\d{1,2}):(\d{2})\s*([AP]M))?', ev['date_text'])
+            if dm and dm.group(1).lower() in MONTHS:
+                mon, day = MONTHS[dm.group(1).lower()], int(dm.group(2))
+                year = NOW.year + (1 if mon < NOW.month - 1 else 0)
+                if dm.group(3):
+                    hour = int(dm.group(3)) % 12 + (12 if dm.group(5) == 'PM' else 0)
+                    minute = int(dm.group(4))
+                else:
+                    hour, minute = 20, 0
+                try:
+                    start_dt = dt.datetime(year, mon, day, hour, minute, tzinfo=NY)
+                except ValueError:
+                    pass
+        if not start_dt:
+            continue
+        kind = 'DJ / Parties'  # Dice browse skews club/DJ/gig; close enough
+        out.append(dict(
+            name=ev['name'] or vname or 'Untitled event',
+            start=start_dt, end=None,
+            venue=vname, address=addr, url=ev.get('url', ''),
+            source='Dice', near=walk_time, category=kind,
+        ))
+    print(f'  Dice: kept {len(out)} nearby events')
+    return out
+
+
+def from_posh(src, _page):
+    """Posh.vip events via ScraperAPI's render+premium. Posh is Cloudflare too.
+    City discover URL carries event cards; we parse best-effort for href/title/venue.
+    """
+    using_sa = bool(os.environ.get('SCRAPERAPI_KEY'))
+    print(f'  Posh: SCRAPERAPI_KEY {"present" if using_sa else "MISSING"}')
+    status, body, err = _cloudflare_try(
+        src['url'], 'https://posh.vip/', render=using_sa, premium=using_sa, timeout=90,
+    )
+    print(f'  Posh: HTTP {status}, body {len(body)} bytes, err={err}')
+    items = []
+    # First try schema.org Event JSON-LD (some Posh pages have it)
+    for jld in re.findall(r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>', body, re.S):
         try:
-            doc = json.loads(body)
+            node = json.loads(jld)
         except Exception:
             continue
-        # The feed uses {data: [...]} or {events: [...]} depending on version
-        items = doc.get('data') or doc.get('events') or []
-        if items:
-            print(f'  Dice api hit: {u.split("?",1)[1][:60]} returned {len(items)} items')
-            break
+        nodes = node if isinstance(node, list) else [node]
+        for n in nodes:
+            if isinstance(n, dict) and n.get('@type') == 'Event':
+                items.append(n)
+    print(f'  Posh: {len(items)} JSON-LD Event entries')
+    # Fall back: event card links with /e/<slug> or /events/<slug>
     if not items:
-        # 2) Fallback: fetch the browse page and extract event data. Dice's
-        #    current browse page (Next.js app router) streams data via
-        #    self.__next_f.push(...) chunks. We stitch those together and look
-        #    for event-shaped dicts in them. Older __NEXT_DATA__ is tried too.
-        status, body, err = _dice_try('https://dice.fm/browse/new-york')
-        print(f'  Dice browse fallback: HTTP {status}, body {len(body)} bytes, err={err}')
-        candidates = []
-        m = re.search(r'<script[^>]*id="__NEXT_DATA__"[^>]*>(.*?)</script>', body, re.S)
-        if m:
-            candidates.append(m.group(1))
-        # Streaming chunks: self.__next_f.push([1,"<json string>"])
-        for s in re.findall(r'self\.__next_f\.push\(\[\d+,\s*"((?:[^"\\]|\\.)*)"\]\)', body):
-            try:
-                candidates.append(s.encode('utf-8').decode('unicode_escape'))
-            except Exception:
-                pass
-        # Some pages stash a plain JSON blob in a script tag with event data
-        for s in re.findall(r'<script[^>]*type="application/json"[^>]*>(.*?)</script>', body, re.S):
-            candidates.append(s)
-        print(f'  Dice browse: {len(candidates)} script payloads to scan ({sum(len(c) for c in candidates)} chars total)')
-        for chunk in candidates:
-            # Each chunk may be plain JSON, or a Next.js RSC payload mixing JSON
-            # fragments with marker lines. Find any {...} object substrings that
-            # parse and look like event data.
-            for obj_match in re.finditer(r'\{(?:[^{}]|(?:\{[^{}]*\}))*\}', chunk):
-                frag = obj_match.group(0)
-                if '"date"' not in frag and '"start_date"' not in frag and '"startDate"' not in frag:
-                    continue
-                if '"venue"' not in frag and '"venues"' not in frag:
-                    continue
-                try:
-                    node = json.loads(frag)
-                except Exception:
-                    continue
-                if isinstance(node, dict) and (node.get('date') or node.get('startDate') or node.get('start_date')) \
-                        and (node.get('venue') or node.get('venues')):
-                    items.append(node)
-            # Also try full-JSON parse and walk, in case the chunk is one big doc
-            try:
-                doc = json.loads(chunk)
-            except Exception:
-                doc = None
-            if doc is not None:
-                for node in walk(doc):
-                    if isinstance(node, dict) and (node.get('date') or node.get('startDate') or node.get('start_date')) \
-                            and (node.get('venue') or node.get('venues')):
-                        items.append(node)
-        # Dedup by id/url
-        seen_ids = set()
-        uniq = []
-        for n in items:
-            key = n.get('id') or n.get('url') or json.dumps(n, sort_keys=True)[:200]
-            if key in seen_ids:
-                continue
-            seen_ids.add(key)
-            uniq.append(n)
-        items = uniq
-        print(f'  Dice browse: extracted {len(items)} unique event-shaped nodes')
+        hrefs = set(re.findall(r'href="(/(?:e|events|event)/[A-Za-z0-9_-]+)', body))
+        print(f'  Posh: {len(hrefs)} event-slug hrefs on page')
     if not items:
-        # 3) Last resort: sitemap. dice.fm publishes event URLs in sitemap-events.xml.
-        sitemap_urls = [
-            'https://dice.fm/sitemap-events.xml',
-            'https://dice.fm/sitemap/events.xml',
-            'https://dice.fm/sitemap.xml',
-        ]
-        for sm in sitemap_urls:
-            status, body, err = _dice_try(sm, accept='application/xml, */*')
-            print(f'  Dice sitemap {sm.rsplit("/",1)[1]}: HTTP {status}, body {len(body)}')
-            if status == 200 and body:
-                event_urls = re.findall(r'<loc>(https://dice\.fm/event/[^<]+)</loc>', body)[:200]
-                print(f'    found {len(event_urls)} event URLs in sitemap')
-                for eurl in event_urls[:50]:  # only scrape 50 to keep runtime sane
-                    time.sleep(0.2)
-                    s2, b2, _ = _dice_try(eurl, accept='text/html, */*')
-                    if s2 != 200:
-                        continue
-                    # Each event page has schema.org Event JSON-LD
-                    for jld in re.findall(r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>', b2, re.S):
-                        try:
-                            node = json.loads(jld)
-                        except Exception:
-                            continue
-                        nodes = node if isinstance(node, list) else [node]
-                        for n in nodes:
-                            if isinstance(n, dict) and n.get('@type') == 'Event':
-                                items.append({
-                                    'name': n.get('name'),
-                                    'startDate': n.get('startDate'),
-                                    'endDate': n.get('endDate'),
-                                    'url': eurl,
-                                    'venue': (n.get('location') or {}),
-                                })
-                break
-    if not items:
-        print(f'  Dice: no events via api, browse, or sitemap; probes: {tried}')
         return []
-    for ev in items:
-        venue = ev.get('venue') or (ev.get('venues') or [{}])[0] or {}
-        vname = clean(venue.get('name') or '')
-        # Schema.org JSON-LD stores address under venue.address which can be a
-        # string or {streetAddress, addressLocality, addressRegion, postalCode}
-        addr_raw = venue.get('address') or (venue.get('location') or {}).get('address')
+    out = []
+    for n in items:
+        loc = n.get('location') or {}
+        vname = clean((loc.get('name') if isinstance(loc, dict) else '') or '')
+        addr_raw = loc.get('address') if isinstance(loc, dict) else None
         if isinstance(addr_raw, dict):
-            parts = [addr_raw.get('streetAddress'), addr_raw.get('addressLocality'),
-                     addr_raw.get('addressRegion'), addr_raw.get('postalCode')]
-            vaddr = clean(', '.join(str(p) for p in parts if p))
+            vaddr = clean(', '.join(str(p) for p in [addr_raw.get('streetAddress'), addr_raw.get('addressLocality'),
+                addr_raw.get('addressRegion'), addr_raw.get('postalCode')] if p))
         else:
             vaddr = clean(addr_raw or '')
         vkey = vname.lower()
@@ -518,42 +574,27 @@ def from_dice(src, _page):
                     break
         if nearby:
             addr, walk_time = nearby
-            if not walk_time:
-                continue
-        elif vaddr and NEAR_STREETS.search(vaddr) and not RA_OUTER_BOROUGH.search(vaddr):
-            addr, walk_time = vaddr, ''
+        elif vaddr and NEAR_STREETS.search(vaddr) and not RA_TOO_FAR.search(vaddr):
+            addr, walk_time = vaddr, (_near_label(vaddr) or '')
         else:
-            # Dice often gives venue lat/lng too; keep it if it's close enough
-            loc = (venue.get('location') or venue.get('coords') or {})
-            try:
-                la, lo = float(loc.get('lat') or loc.get('latitude')), float(loc.get('lng') or loc.get('longitude'))
-            except (TypeError, ValueError):
-                continue
-            if miles(la, lo) > 1.0:
-                continue
-            addr, walk_time = vaddr, ''
-        # Date fields: Dice uses date / date_end or startDate / endDate
-        start_dt = when(ev.get('date') or ev.get('startDate') or ev.get('start_date'))
+            continue
+        start_dt = when(n.get('startDate'))
         if not start_dt:
             continue
-        end_dt = when(ev.get('date_end') or ev.get('endDate') or ev.get('end_date'))
-        slug = ev.get('url') or ev.get('perm_name') or ev.get('id') or ''
-        if slug and not slug.startswith('http'):
-            slug = 'https://dice.fm/event/' + str(slug).lstrip('/')
-        title = clean(ev.get('name') or ev.get('title') or '')
-        kind = (ev.get('type') or ev.get('event_type') or '').lower()
-        category = {'club_night': 'DJ / Parties', 'club': 'DJ / Parties', 'concert': 'Music',
-                    'comedy': 'Comedy', 'theatre': 'Theatre & Performing Arts'}.get(kind, 'Music')
+        end_dt = when(n.get('endDate'))
+        url_full = n.get('url') or n.get('@id') or ''
         out.append(dict(
-            name=title or vname or 'Untitled event',
+            name=clean(n.get('name') or '') or vname or 'Untitled event',
             start=start_dt, end=end_dt,
-            venue=vname, address=addr, url=slug,
-            source='Dice', near=walk_time, category=category,
+            venue=vname, address=addr, url=url_full,
+            source='Posh', near=walk_time, category='DJ / Parties',
         ))
+    print(f'  Posh: kept {len(out)} nearby events')
     return out
 
 
-PARSERS = {'mercuryeast': from_mercuryeast, 'donyc': from_donyc, 'ra': from_ra, 'dice': from_dice}
+PARSERS = {'mercuryeast': from_mercuryeast, 'donyc': from_donyc, 'ra': from_ra,
+           'dice': from_dice, 'posh': from_posh}
 events, ok, failed = [], [], []
 PREFETCH_HTML = {'mercuryeast'}  # kinds that want the listing page fetched up front
 for src in SOURCES:
@@ -597,3 +638,18 @@ if not final and os.path.exists(OUT):
 json.dump({'built': NOW.isoformat(timespec='minutes'), 'sources_ok': ok, 'sources_failed': failed, 'events': final},
           open(OUT, 'w'), indent=1, ensure_ascii=False)
 print('EVENTS', len(final), 'from', ok, 'failed', failed)
+
+# ScraperAPI usage snapshot — written to /tmp/scraperapi_balance.txt so the
+# workflow's summary step can include "X of 1000 credits used this month".
+if os.environ.get('SCRAPERAPI_KEY'):
+    try:
+        acct_url = f'http://api.scraperapi.com/account?api_key={os.environ["SCRAPERAPI_KEY"]}'
+        acct = json.loads(urllib.request.urlopen(acct_url, timeout=20).read())
+        used = acct.get('requestCount', '?')
+        limit = acct.get('requestLimit', 1000)
+        line = f'ScraperAPI usage: {used}/{limit} credits this month'
+        print(line)
+        with open('/tmp/scraperapi_balance.txt', 'w') as f:
+            f.write(line + '\n')
+    except Exception as e:
+        print(f'ScraperAPI balance check failed: {type(e).__name__}: {str(e)[:120]}')
