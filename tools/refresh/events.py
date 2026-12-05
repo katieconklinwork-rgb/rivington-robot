@@ -429,8 +429,10 @@ def from_dice(src, _page):
         #    current browse page (Next.js app router) streams data via
         #    self.__next_f.push(...) chunks. We stitch those together and look
         #    for event-shaped dicts in them. Older __NEXT_DATA__ is tried too.
+        # Coordinates-centered browse URL — Dice supports <city>:<lat>:<lng>
+        # format which should bias results toward 8 Rivington St.
         status, body, err = _dice_try(
-            'https://dice.fm/browse/new-york',
+            'https://dice.fm/browse/new-york:40.7220:-73.9920',
             render=using_scraperapi,
             premium=using_scraperapi,
             timeout=90,
@@ -478,6 +480,9 @@ def from_dice(src, _page):
                 'url': 'https://dice.fm' + href_m.group(1),
             })
         print(f'  Dice browse: parsed {len(items)} cards (title+date+venue+href)')
+        # Dump the unique venue names so we can see Dice's geographic spread
+        venue_names = sorted({(i.get('venue') or {}).get('name', '?') for i in items})
+        print(f'  Dice diag venues on page ({len(venue_names)}): {venue_names[:40]}')
         candidates = []
         m = re.search(r'<script[^>]*id="__NEXT_DATA__"[^>]*>(.*?)</script>', body, re.S)
         if m:
