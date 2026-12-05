@@ -401,7 +401,10 @@ def from_dice(src, _page):
     using_scraperapi = bool(os.environ.get('SCRAPERAPI_KEY'))
     print(f'  Dice: SCRAPERAPI_KEY {"present" if using_scraperapi else "MISSING"}')
     tried = []
-    api_variants = [
+    # Only probe the api.dice.fm endpoint when we DON'T have ScraperAPI — with
+    # the residential pool, previous tests showed it still returns nothing, so
+    # the 30 credits are wasted. Go straight to render instead.
+    api_variants = [] if using_scraperapi else [
         f'{src["url"]}?filter[cities][]=new-york&page[size]=100',
         f'{src["url"]}?filters[cities]=new-york&page_size=100',
         f'{src["url"]}?city=new-york&page_size=100',
@@ -450,6 +453,18 @@ def from_dice(src, _page):
                         'venue': (n.get('location') or {}),
                     })
         print(f'  Dice browse rendered: {len(items)} Event JSON-LD entries so far')
+        # Diagnostic: how does the rendered DOM actually structure events?
+        ev_links = re.findall(r'href="(/event/[^"]+)"', body)
+        time_tags = re.findall(r'<time[^>]*datetime="([^"]+)"', body)
+        print(f'  Dice diag: /event/ hrefs={len(ev_links)}, <time datetime=> tags={len(time_tags)}')
+        if ev_links:
+            print(f'  Dice diag: first 3 event hrefs: {ev_links[:3]}')
+            # Show the ~400 chars around the first event link to see the markup pattern
+            first = ev_links[0]
+            idx = body.find(f'href="{first}"')
+            if idx > 0:
+                snip = body[max(0, idx-200):idx+400].replace('\n', ' ')
+                print(f'  Dice diag: markup near first href: {snip[:500]}')
         candidates = []
         m = re.search(r'<script[^>]*id="__NEXT_DATA__"[^>]*>(.*?)</script>', body, re.S)
         if m:
