@@ -125,6 +125,35 @@
     };
   }
 
+  // Reach toggle: Walking only vs Include subway. Events with a near field
+  // that contains "subway" count as subway-reach; everything else is walking.
+  // Returns { filter(evs), onChange(fn) } with the same shape as buildKindChips.
+  function buildReachChips(el) {
+    let subway = false;  // default: walking only
+    const listeners = [];
+    function render() {
+      el.innerHTML = '<div class="reach-chips">' +
+        '<button type="button" class="reach-chip' + (!subway ? ' on' : '') + '" data-r="walk">Walking only</button>' +
+        '<button type="button" class="reach-chip' + (subway ? ' on' : '') + '" data-r="sub">+ subway</button>' +
+        '</div>';
+      el.querySelectorAll('.reach-chip').forEach(c => {
+        c.addEventListener('click', () => {
+          const newState = c.dataset.r === 'sub';
+          if (newState !== subway) {
+            subway = newState;
+            render();
+            listeners.forEach(fn => fn());
+          }
+        });
+      });
+    }
+    render();
+    return {
+      filter: evs => subway ? evs : evs.filter(e => !/subway/i.test(String(e.near || ''))),
+      onChange: fn => listeners.push(fn)
+    };
+  }
+
   // Home page "today & tomorrow": a pair of compact date-cards side by side.
   // Opts: listId, days (default 2), perDay (default 3), chipsId (optional)
   function initWeek(opts) {
@@ -133,14 +162,17 @@
     const days = opts.days || 2;
     const perDay = opts.perDay || 3;
     const chipsEl = opts.chipsId && document.getElementById(opts.chipsId);
+    const reachEl = opts.reachId && document.getElementById(opts.reachId);
     getJson('data/events.json').then(d => {
       const allEv = upcoming(d);
       const today = new Date();
       const todayKey = dayKey(today);
 
       const kinds = chipsEl ? buildKindChips(chipsEl, allEv) : null;
+      const reach = reachEl ? buildReachChips(reachEl) : null;
       function render() {
-        const ev = kinds ? kinds.filter(allEv) : allEv;
+        let ev = kinds ? kinds.filter(allEv) : allEv;
+        if (reach) ev = reach.filter(ev);
         const buckets = [];
         for (let i = 0; i < days; i++) {
           const dt = new Date(today.getTime() + i * 86400000);
@@ -190,6 +222,7 @@
       }
       render();
       if (kinds) kinds.onChange(render);
+      if (reach) reach.onChange(render);
     }).catch(() => emptyNote(el, "Couldn't load events just now."));
   }
 
@@ -305,15 +338,18 @@
     const days = opts.days || 7;
     const perDay = opts.perDay || 50;
     const chipsEl = opts.chipsId && document.getElementById(opts.chipsId);
+    const reachEl = opts.reachId && document.getElementById(opts.reachId);
     getJson('data/events.json').then(d => {
       const allEv = upcoming(d);
       const today = new Date();
       const todayKey = dayKey(today);
 
       const kinds = chipsEl ? buildKindChips(chipsEl, allEv) : null;
+      const reach = reachEl ? buildReachChips(reachEl) : null;
 
       function render() {
-        const ev = kinds ? kinds.filter(allEv) : allEv;
+        let ev = kinds ? kinds.filter(allEv) : allEv;
+        if (reach) ev = reach.filter(ev);
         const buckets = [];
         for (let i = 0; i < days; i++) {
           const dt = new Date(today.getTime() + i * 86400000);
@@ -351,6 +387,7 @@
       }
       render();
       if (kinds) kinds.onChange(render);
+      if (reach) reach.onChange(render);
     }).catch(() => emptyNote(host, "Couldn't load events just now."));
   }
 
