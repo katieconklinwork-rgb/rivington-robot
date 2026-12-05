@@ -1,362 +1,15 @@
 {
- "built": "2026-12-03T20:14-05:00",
+ "built": "2026-12-04T21:57-05:00",
  "sources_ok": [
   "Bowery Ballroom",
   "Mercury Lounge",
   "DoNYC",
   "Resident Advisor"
  ],
- "sources_failed": [],
+ "sources_failed": [
+  "Dice"
+ ],
  "events": [
-  {
-   "name": "Foxtail’s Holiday Hideaway",
-   "start": "2026-12-03T17:00:00-05:00",
-   "end": "2026-12-03T23:30:00-05:00",
-   "venue": "Arlo Hotel Soho",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/3/foxtail-s-holiday-hideaway-tickets",
-   "source": "DoNYC",
-   "near": "SoHo",
-   "category": "DJ / Parties"
-  },
-  {
-   "name": "Reggaeton on Houston - Latin & Reggaeton Party NYC",
-   "start": "2026-12-03T17:00:00-05:00",
-   "end": "2026-12-04T03:00:00-05:00",
-   "venue": "San Antonios",
-   "address": "247 Eldridge St, New York, NY 10002, US",
-   "url": "https://ra.co/events/2549114",
-   "source": "Resident Advisor",
-   "near": "",
-   "category": "DJ / Parties"
-  },
-  {
-   "name": "Casa del Perreo - Thursday Latin & Reggaeton Party NYC",
-   "start": "2026-12-03T17:00:00-05:00",
-   "end": "2026-12-04T03:00:00-05:00",
-   "venue": "San Antonios",
-   "address": "247 Eldridge St, New York, NY 10002, US",
-   "url": "https://ra.co/events/2593064",
-   "source": "Resident Advisor",
-   "near": "",
-   "category": "DJ / Parties"
-  },
-  {
-   "name": "No Guest List Fest",
-   "start": "2026-12-03T18:00:00-05:00",
-   "end": null,
-   "venue": "Bowery Ballroom",
-   "address": "6 Delancey St",
-   "url": "https://mercuryeastpresents.com/tm-event/no-guest-list-fest-2/",
-   "source": "Bowery Ballroom",
-   "near": "2 min walk"
-  },
-  {
-   "name": "Anson Jones, Donnie T Smith",
-   "start": "2026-12-03T18:00:00-05:00",
-   "end": null,
-   "venue": "Mercury Lounge",
-   "address": "217 E Houston St",
-   "url": "https://mercuryeastpresents.com/tm-event/anson-jones-donnie-t-smith/",
-   "source": "Mercury Lounge",
-   "near": "4 min walk"
-  },
-  {
-   "name": "Record Release: How To Get Ahead In Advertising",
-   "start": "2026-12-03T18:00:00-05:00",
-   "end": "2026-12-03T21:00:00-05:00",
-   "venue": "Silence Please",
-   "address": "132 Bowery Floor 2, New York, NY 10013",
-   "url": "https://ra.co/events/2593153",
-   "source": "Resident Advisor",
-   "near": "",
-   "category": "DJ / Parties"
-  },
-  {
-   "name": "Joe McGinty & The Loser’s Lounge: ABBA Partner Night",
-   "start": "2026-12-03T19:00:00-05:00",
-   "end": null,
-   "venue": "Joe's Pub",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/3/joe-mcginty-the-loser-s-lounge-abba-tickets",
-   "source": "DoNYC",
-   "near": "NoHo",
-   "category": "Performing Arts"
-  },
-  {
-   "name": "The Nude, Spread Eagle, Honor Among Thieves, All Sinners",
-   "start": "2026-12-03T19:00:00-05:00",
-   "end": null,
-   "venue": "Arlene's Grocery",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/3/the-nude-spread-eagle-honor-among-thieves-all-sinners-tickets",
-   "source": "DoNYC",
-   "near": "East Village",
-   "category": "Music"
-  },
-  {
-   "name": "Hayden Everett, Noah Pope, Lily Talmers",
-   "start": "2026-12-03T19:00:00-05:00",
-   "end": null,
-   "venue": "Night Club 101",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/3/hayden-everett-tickets",
-   "source": "DoNYC",
-   "near": "Alphabet City",
-   "category": "Music"
-  },
-  {
-   "name": "Jerry, Jeff at Nublu Tickets",
-   "start": "2026-12-03T19:00:00-05:00",
-   "end": null,
-   "venue": "Nublu 151",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/3/jerry-jeff-at-nublu-tickets-tickets",
-   "source": "DoNYC",
-   "near": "Alphabet City",
-   "category": "Music"
-  },
-  {
-   "name": "Sounds of the Persian Gulf: Mohammad Khodadadi Live",
-   "start": "2026-12-03T19:00:00-05:00",
-   "end": null,
-   "venue": "Drom",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/3/sounds-of-the-persian-gulf-mohammad-khodadadi-live-tickets",
-   "source": "DoNYC",
-   "near": "East Village",
-   "category": "Music"
-  },
-  {
-   "name": "Nerd Nite",
-   "start": "2026-12-03T19:00:00-05:00",
-   "end": null,
-   "venue": "Caveat",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/3/nerd-nite-tickets",
-   "source": "DoNYC",
-   "near": "East Village",
-   "category": "Comedy"
-  },
-  {
-   "name": "Baby Wants Candy, The Fully Improvised Musical",
-   "start": "2026-12-03T19:00:00-05:00",
-   "end": null,
-   "venue": "Upright Citizens Brigade (UCB)",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/3/baby-wants-candy-the-fully-improvised-musical-tickets",
-   "source": "DoNYC",
-   "near": "East Village",
-   "category": "Comedy"
-  },
-  {
-   "name": "A Year With Tim Ellis",
-   "start": "2026-12-03T19:00:00-05:00",
-   "end": null,
-   "venue": "KGB Bar",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/3/a-year-with-tim-ellis-tickets",
-   "source": "DoNYC",
-   "near": "East Village",
-   "category": "Readings & Talks"
-  },
-  {
-   "name": "Ex-Hyena | Cult Objects | None Shall Remain | Dj Kamikaze Tomato",
-   "start": "2026-12-03T19:30:00-05:00",
-   "end": null,
-   "venue": "Berlin",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/3/ex-hyena-cult-objects-none-shall-remain-dj-kamikaze-tomato-tickets",
-   "source": "DoNYC",
-   "near": "East Village",
-   "category": "Music"
-  },
-  {
-   "name": "Ingrid Michaelson 20th Annual Holiday Hop",
-   "start": "2026-12-03T20:00:00-05:00",
-   "end": null,
-   "venue": "Webster Hall",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/3/ingrid-michaelson-20th-annual-holiday-hop-tickets",
-   "source": "DoNYC",
-   "near": "East Village",
-   "category": "Music"
-  },
-  {
-   "name": "Crazy Chester: Tribute to The Band | Erik Vincent Huey",
-   "start": "2026-12-03T20:00:00-05:00",
-   "end": null,
-   "venue": "Bowery Palace",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/3/crazy-chester-tribute-to-the-band-tickets",
-   "source": "DoNYC",
-   "near": "East Village",
-   "category": "Music"
-  },
-  {
-   "name": "New York Comedy Club Presents",
-   "start": "2026-12-03T20:00:00-05:00",
-   "end": null,
-   "venue": "NEW YORK COMEDY CLUB EAST VILLAGE",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/3/new-york-comedy-club-presents-tickets-1ZEwlll",
-   "source": "DoNYC",
-   "near": "East Village",
-   "category": "Comedy"
-  },
-  {
-   "name": "The Online Open Mic hosted by Elemen2al",
-   "start": "2026-12-03T20:00:00-05:00",
-   "end": null,
-   "venue": "Nuyorican Poets Cafe",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/3/the-online-open-mic-hosted-by-elemen2al-tickets",
-   "source": "DoNYC",
-   "near": "Alphabet City",
-   "category": "Performing Arts"
-  },
-  {
-   "name": "Not In My Backyard!",
-   "start": "2026-12-03T20:30:00-05:00",
-   "end": null,
-   "venue": "Upright Citizens Brigade (UCB)",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/3/not-in-my-backyard-tickets",
-   "source": "DoNYC",
-   "near": "East Village",
-   "category": "Comedy"
-  },
-  {
-   "name": "SUM SUN: Rendezvous Album Release Show",
-   "start": "2026-12-03T21:00:00-05:00",
-   "end": null,
-   "venue": "Mercury Lounge",
-   "address": "217 E Houston St",
-   "url": "https://mercuryeastpresents.com/tm-event/sum-sun-rendezvous-album-release-show/",
-   "source": "Mercury Lounge",
-   "near": "4 min walk"
-  },
-  {
-   "name": "Between Jazz & Rap",
-   "start": "2026-12-03T21:00:00-05:00",
-   "end": "2026-12-04T00:30:00-05:00",
-   "venue": "SOB's",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/3/between-jazz-rap-tickets",
-   "source": "DoNYC",
-   "near": "SoHo",
-   "category": "Music"
-  },
-  {
-   "name": "Friends & Family : An R&B Night w/ DJ K-Dirty",
-   "start": "2026-12-03T21:00:00-05:00",
-   "end": null,
-   "venue": "Deluxx Fluxx",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/3/friends-family-an-r-b-night-w-dj-k-dirty-tickets",
-   "source": "DoNYC",
-   "near": "East Village",
-   "category": "Music"
-  },
-  {
-   "name": "Mori at SoHo Live + Friends",
-   "start": "2026-12-03T21:30:00-05:00",
-   "end": "2026-12-04T00:00:00-05:00",
-   "venue": "Soho Live",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/3/mori-at-soho-live-friends-tickets",
-   "source": "DoNYC",
-   "near": "SoHo",
-   "category": "Music"
-  },
-  {
-   "name": "Guest Event: Skeleton Symphony Live Music Tribute Show.",
-   "start": "2026-12-03T21:30:00-05:00",
-   "end": null,
-   "venue": "The Slipper Room",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/3/guest-event-skeleton-symphony-live-music-tribute-show-tickets",
-   "source": "DoNYC",
-   "near": "East Village",
-   "category": "Burlesque"
-  },
-  {
-   "name": "Major Fix",
-   "start": "2026-12-03T21:30:00-05:00",
-   "end": null,
-   "venue": "Caveat",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/3/major-fix-tickets",
-   "source": "DoNYC",
-   "near": "East Village",
-   "category": "Comedy"
-  },
-  {
-   "name": "Filthy Glamorous: Worst Man in America Listening Party",
-   "start": "2026-12-03T22:00:00-05:00",
-   "end": "2026-12-04T02:00:00-05:00",
-   "venue": "Club Cumming",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/3/filthy-glamorous-worst-man-in-america-listening-party-tickets",
-   "source": "DoNYC",
-   "near": "Alphabet City",
-   "category": "LGBTQ+"
-  },
-  {
-   "name": "Cage Match: TBD vs Rhubarb",
-   "start": "2026-12-03T22:00:00-05:00",
-   "end": null,
-   "venue": "Upright Citizens Brigade (UCB)",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/3/cage-match-tbd-vs-rhubarb-tickets",
-   "source": "DoNYC",
-   "near": "East Village",
-   "category": "Comedy"
-  },
-  {
-   "name": "Risk Reward: Bushwacka — Bushwacka!, Daniel Dutts",
-   "start": "2026-12-03T22:00:00-05:00",
-   "end": "2026-12-04T04:00:00-05:00",
-   "venue": "Outer Heaven",
-   "address": "191 Chrystie Street, New York, NY 10002",
-   "url": "https://ra.co/events/2578665",
-   "source": "Resident Advisor",
-   "near": "",
-   "category": "DJ / Parties"
-  },
-  {
-   "name": "The Disco Express x Jean's: NYC — Bustin' Loose, Roland & Brother Rich",
-   "start": "2026-12-03T22:00:00-05:00",
-   "end": "2026-12-04T04:00:00-05:00",
-   "venue": "Jean’s",
-   "address": "415 Lafayette St, New York, NY 10003",
-   "url": "https://ra.co/events/2571531",
-   "source": "Resident Advisor",
-   "near": "",
-   "category": "DJ / Parties"
-  },
-  {
-   "name": "Finnish Cultural Institute of New York Lecture | Paulina Sawczuk",
-   "start": "2026-12-04T12:30:00-05:00",
-   "end": null,
-   "venue": "The Cooper Union",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/4/finnish-cultural-institute-of-new-york-lecture-paulina-sawczuk-tickets",
-   "source": "DoNYC",
-   "near": "East Village",
-   "category": "Other/Fun/Deals"
-  },
-  {
-   "name": "Laughing Buddha Open Mic Friday",
-   "start": "2026-12-04T16:00:00-05:00",
-   "end": null,
-   "venue": "St. Marks Comedy Club",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/4/laughing-buddha-open-mic-friday-tickets",
-   "source": "DoNYC",
-   "near": "East Village",
-   "category": "Comedy"
-  },
   {
    "name": "Foxtail’s Holiday Hideaway",
    "start": "2026-12-04T17:00:00-05:00",
@@ -389,16 +42,6 @@
    "source": "Resident Advisor",
    "near": "",
    "category": "DJ / Parties"
-  },
-  {
-   "name": "People I’ve Met",
-   "start": "2026-12-04T18:00:00-05:00",
-   "end": null,
-   "venue": "Mercury Lounge",
-   "address": "217 E Houston St",
-   "url": "https://mercuryeastpresents.com/tm-event/people-ive-met/",
-   "source": "Mercury Lounge",
-   "near": "4 min walk"
   },
   {
    "name": "Salsa Groove: Dance Class & Happy Hour",
@@ -860,17 +503,6 @@
    "category": "Music"
   },
   {
-   "name": "About My Friend...",
-   "start": "2026-12-05T19:00:00-05:00",
-   "end": null,
-   "venue": "Night Club 101",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/5/about-my-friend-tickets",
-   "source": "DoNYC",
-   "near": "Alphabet City",
-   "category": "Music"
-  },
-  {
    "name": "The 8 Nights of Hanukkah with Yo La Tengo",
    "start": "2026-12-05T19:30:00-05:00",
    "end": null,
@@ -1034,17 +666,6 @@
    "category": "Music"
   },
   {
-   "name": "Discolypso NYC with Rigopolar (LIVE) — Rigopolar, Discolypso Crew, Isaac Ferry",
-   "start": "2026-12-05T22:00:00-05:00",
-   "end": "2026-12-06T04:00:00-05:00",
-   "venue": "Nublu",
-   "address": "62 Avenue C, New York, NY 10009, USA",
-   "url": "https://ra.co/events/2583016",
-   "source": "Resident Advisor",
-   "near": "",
-   "category": "DJ / Parties"
-  },
-  {
    "name": "THE Y2K Parrty at the Legendary Mehanata NYC",
    "start": "2026-12-05T22:00:00-05:00",
    "end": "2026-12-06T04:00:00-05:00",
@@ -1053,6 +674,17 @@
    "url": "https://ra.co/events/2544509",
    "source": "Resident Advisor",
    "near": "3 min walk",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "Discolypso NYC with Rigopolar (LIVE) — Rigopolar, Discolypso Crew, Isaac Ferry",
+   "start": "2026-12-05T22:00:00-05:00",
+   "end": "2026-12-06T04:00:00-05:00",
+   "venue": "Nublu",
+   "address": "62 Avenue C, New York, NY 10009, USA",
+   "url": "https://ra.co/events/2583016",
+   "source": "Resident Advisor",
+   "near": "",
    "category": "DJ / Parties"
   },
   {
@@ -3426,11 +3058,10 @@
    "start": "2026-12-13T17:00:00-05:00",
    "end": null,
    "venue": "Mercury Lounge",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/13/the-last-bison-tickets",
-   "source": "DoNYC",
-   "near": "East Village",
-   "category": "Music"
+   "address": "217 E Houston St",
+   "url": "https://mercuryeastpresents.com/tm-event/the-last-bison/",
+   "source": "Mercury Lounge",
+   "near": "4 min walk"
   },
   {
    "name": "Down Bad Comedy Show",
@@ -3584,6 +3215,16 @@
    "source": "DoNYC",
    "near": "East Village",
    "category": "Comedy"
+  },
+  {
+   "name": "Caissons, Visual Cliff, Alester",
+   "start": "2026-12-13T20:00:00-05:00",
+   "end": null,
+   "venue": "Mercury Lounge",
+   "address": "217 E Houston St",
+   "url": "https://mercuryeastpresents.com/tm-event/caissons-visual-cliff-alester/",
+   "source": "Mercury Lounge",
+   "near": "4 min walk"
   },
   {
    "name": "The Hanukkah Spectacular",
@@ -3759,6 +3400,17 @@
    "source": "DoNYC",
    "near": "East Village",
    "category": "Comedy"
+  },
+  {
+   "name": "MR. P - something sobre nós",
+   "start": "2026-12-14T19:00:00-05:00",
+   "end": "2026-12-14T20:00:00-05:00",
+   "venue": "Gene Frankel Theatre",
+   "address": "",
+   "url": "https://donyc.com/events/2026/12/14/mr-p-something-sobre-n-s-tickets",
+   "source": "DoNYC",
+   "near": "NoHo",
+   "category": "Theatre & Performing Arts"
   },
   {
    "name": "And Scene",
@@ -4276,6 +3928,17 @@
    "category": "Comedy"
   },
   {
+   "name": "Women Crush Wednesdays (WCWW) — LADYLIZBK, DJ Courtney K",
+   "start": "2026-12-16T20:00:00-05:00",
+   "end": "2026-12-16T23:30:00-05:00",
+   "venue": "Ligaw",
+   "address": "87 Ludlow St, New York, NY 10002",
+   "url": "https://ra.co/events/2601227",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
+  },
+  {
    "name": "Out The Bag presents: Choukroun b2b Monk — Monk (2)",
    "start": "2026-12-16T20:00:00-05:00",
    "end": "2026-12-17T04:00:00-05:00",
@@ -4353,6 +4016,28 @@
    "category": "Music"
   },
   {
+   "name": "Laughing Buddha Open Mic Thursday",
+   "start": "2026-12-17T16:00:00-05:00",
+   "end": null,
+   "venue": "St. Marks Comedy Club",
+   "address": "",
+   "url": "https://donyc.com/events/2026/12/17/laughing-buddha-open-mic-thursday-tickets",
+   "source": "DoNYC",
+   "near": "East Village",
+   "category": "Comedy"
+  },
+  {
+   "name": "Laughing Buddha Open Mic",
+   "start": "2026-12-17T16:00:00-05:00",
+   "end": null,
+   "venue": "St. Marks Comedy Club",
+   "address": "",
+   "url": "https://donyc.com/events/2026/12/17/laughing-buddha-open-mic-tickets",
+   "source": "DoNYC",
+   "near": "East Village",
+   "category": "Comedy"
+  },
+  {
    "name": "Reggaeton on Houston - Latin & Reggaeton Party NYC",
    "start": "2026-12-17T17:00:00-05:00",
    "end": "2026-12-18T03:00:00-05:00",
@@ -4364,6 +4049,28 @@
    "category": "DJ / Parties"
   },
   {
+   "name": "A Very Mercury Christmas - 20th Anniversary show! Featuring Yule Dogs",
+   "start": "2026-12-17T18:30:00-05:00",
+   "end": null,
+   "venue": "Mercury Lounge",
+   "address": "",
+   "url": "https://donyc.com/events/2026/12/17/a-very-mercury-christmas-20th-anniversary-show-featuring-yule-dogs-tickets",
+   "source": "DoNYC",
+   "near": "East Village",
+   "category": "Music"
+  },
+  {
+   "name": "Young In France | Diamond Field | Turbo Goth",
+   "start": "2026-12-17T18:30:00-05:00",
+   "end": null,
+   "venue": "Bowery Palace",
+   "address": "",
+   "url": "https://donyc.com/events/2026/12/17/young-in-france-turbo-goth-diamond-field-tickets",
+   "source": "DoNYC",
+   "near": "East Village",
+   "category": "Music"
+  },
+  {
    "name": "Thee Sinseers: Love Stories Tour",
    "start": "2026-12-17T19:00:00-05:00",
    "end": null,
@@ -4372,6 +4079,138 @@
    "url": "https://mercuryeastpresents.com/tm-event/thee-sinseers-love-stories-tour/",
    "source": "Bowery Ballroom",
    "near": "2 min walk"
+  },
+  {
+   "name": "Mx Viv’s Holiday Glaze",
+   "start": "2026-12-17T19:00:00-05:00",
+   "end": null,
+   "venue": "Joe's Pub",
+   "address": "",
+   "url": "https://donyc.com/events/2026/12/17/justin-vivian-bond-tickets",
+   "source": "DoNYC",
+   "near": "NoHo",
+   "category": "Performing Arts"
+  },
+  {
+   "name": "The Hips, Meera Dahlmann, Dead Weight, Density Black Cat",
+   "start": "2026-12-17T19:00:00-05:00",
+   "end": null,
+   "venue": "Arlene's Grocery",
+   "address": "",
+   "url": "https://donyc.com/events/2026/12/17/the-hips-meera-dahlmann-dead-weight-density-black-cat-tickets",
+   "source": "DoNYC",
+   "near": "East Village",
+   "category": "Music"
+  },
+  {
+   "name": "WAKING VISION with JOHN SHANNON, PETER SLAVOV, MARTIN VALIHORA Tickets Dream Records Rêve Club, & More",
+   "start": "2026-12-17T19:00:00-05:00",
+   "end": null,
+   "venue": "Nublu 151",
+   "address": "",
+   "url": "https://donyc.com/events/2026/12/17/waking-vision-with-john-shannon-peter-slavov-martin-valihora-tickets-dream-records-reve-club-more-tickets",
+   "source": "DoNYC",
+   "near": "Alphabet City",
+   "category": "Music"
+  },
+  {
+   "name": "Classic Traffic, Short Porch, Real Burn",
+   "start": "2026-12-17T19:00:00-05:00",
+   "end": null,
+   "venue": "Night Club 101",
+   "address": "",
+   "url": "https://donyc.com/events/2026/12/17/classic-traffic-short-porch-real-burn-tickets",
+   "source": "DoNYC",
+   "near": "Alphabet City",
+   "category": "Music"
+  },
+  {
+   "name": "Guest Event: Nerdlesque NYC: The Nightmare Before Nerdlesque.",
+   "start": "2026-12-17T19:00:00-05:00",
+   "end": null,
+   "venue": "The Slipper Room",
+   "address": "",
+   "url": "https://donyc.com/events/2026/12/17/guest-event-nerdlesque-nyc-the-nightmare-before-nerdlesque-tickets",
+   "source": "DoNYC",
+   "near": "East Village",
+   "category": "Burlesque"
+  },
+  {
+   "name": "Facts Machine: Science Comedy & Trivia!",
+   "start": "2026-12-17T19:00:00-05:00",
+   "end": null,
+   "venue": "Caveat",
+   "address": "",
+   "url": "https://donyc.com/events/2026/12/17/facts-machine-science-comedy-trivia-tickets",
+   "source": "DoNYC",
+   "near": "East Village",
+   "category": "Comedy"
+  },
+  {
+   "name": "Once Upon A Ballet: Keith Michael's The Nutcracker",
+   "start": "2026-12-17T19:00:00-05:00",
+   "end": null,
+   "venue": "New York Theatre Ballet",
+   "address": "",
+   "url": "https://donyc.com/events/2026/12/17/once-upon-a-ballet-keith-michael-s-the-nutcracker-tickets",
+   "source": "DoNYC",
+   "near": "East Village",
+   "category": "Theatre & Performing Arts"
+  },
+  {
+   "name": "Annual Holiday Party + Contractor’s Ball @ Private Curtain",
+   "start": "2026-12-17T19:30:00-05:00",
+   "end": null,
+   "venue": "KGB Bar",
+   "address": "",
+   "url": "https://donyc.com/events/2026/12/17/annual-holiday-party-contractor-s-ball-private-curtain-tickets",
+   "source": "DoNYC",
+   "near": "East Village",
+   "category": "Readings & Talks"
+  },
+  {
+   "name": "Between Two Evils",
+   "start": "2026-12-17T20:00:00-05:00",
+   "end": null,
+   "venue": "Berlin",
+   "address": "",
+   "url": "https://donyc.com/events/2026/12/17/between-two-evils-tickets",
+   "source": "DoNYC",
+   "near": "East Village",
+   "category": "Music"
+  },
+  {
+   "name": "New York Comedy Club Presents",
+   "start": "2026-12-17T20:00:00-05:00",
+   "end": null,
+   "venue": "NEW YORK COMEDY CLUB EAST VILLAGE",
+   "address": "",
+   "url": "https://donyc.com/events/2026/12/17/new-york-comedy-club-presents-tickets-wrPXdE3",
+   "source": "DoNYC",
+   "near": "East Village",
+   "category": "Comedy"
+  },
+  {
+   "name": "The Online Open Mic hosted by Elemen2al",
+   "start": "2026-12-17T20:00:00-05:00",
+   "end": null,
+   "venue": "Nuyorican Poets Cafe",
+   "address": "",
+   "url": "https://donyc.com/events/2026/12/17/the-online-open-mic-hosted-by-elemen2al-tickets",
+   "source": "DoNYC",
+   "near": "Alphabet City",
+   "category": "Performing Arts"
+  },
+  {
+   "name": "Community Writing Night",
+   "start": "2026-12-17T20:00:00-05:00",
+   "end": "2026-12-17T22:00:00-05:00",
+   "venue": "Blind Barber",
+   "address": "",
+   "url": "https://donyc.com/events/2026/12/17/community-writing-night-tickets",
+   "source": "DoNYC",
+   "near": "Alphabet City",
+   "category": "Comedy"
   },
   {
    "name": "Not So Static (re)launch: Ky William",
@@ -4385,6 +4224,28 @@
    "category": "DJ / Parties"
   },
   {
+   "name": "CONNOR RATLIFF presents THE ACTING CLASS: “SANTACONNOR III” – a virtual food drive for Feeding America",
+   "start": "2026-12-17T20:30:00-05:00",
+   "end": null,
+   "venue": "Upright Citizens Brigade (UCB)",
+   "address": "",
+   "url": "https://donyc.com/events/2026/12/17/connor-ratliff-presents-the-acting-class-santaconnor-iii-a-virtual-food-drive-for-feeding-america-tickets",
+   "source": "DoNYC",
+   "near": "East Village",
+   "category": "Comedy"
+  },
+  {
+   "name": "Fantcha Cesária Evora 15-Year Anniversary",
+   "start": "2026-12-17T21:00:00-05:00",
+   "end": null,
+   "venue": "Drom",
+   "address": "",
+   "url": "https://donyc.com/events/2026/12/17/fantcha-cesaria-evora-15-year-anniversary-tickets",
+   "source": "DoNYC",
+   "near": "East Village",
+   "category": "Music"
+  },
+  {
    "name": "Nervous Records Holiday Party with Randoree & Mike Nervous",
    "start": "2026-12-17T21:00:00-05:00",
    "end": "2026-12-18T02:00:00-05:00",
@@ -4394,6 +4255,50 @@
    "source": "Resident Advisor",
    "near": "",
    "category": "DJ / Parties"
+  },
+  {
+   "name": "Murray Hill: A Murray Little Christmas",
+   "start": "2026-12-17T21:30:00-05:00",
+   "end": null,
+   "venue": "Joe's Pub",
+   "address": "",
+   "url": "https://donyc.com/events/2026/12/17/murray-hill-a-murray-little-christmas-tickets",
+   "source": "DoNYC",
+   "near": "NoHo",
+   "category": "Performing Arts"
+  },
+  {
+   "name": "Limbo Baby | Dressup",
+   "start": "2026-12-17T21:30:00-05:00",
+   "end": null,
+   "venue": "Bowery Palace",
+   "address": "",
+   "url": "https://donyc.com/events/2026/12/17/limbo-baby-dress-up-mailbox-tickets",
+   "source": "DoNYC",
+   "near": "East Village",
+   "category": "Music"
+  },
+  {
+   "name": "Guest Event: Tansy's Carrot Machine.",
+   "start": "2026-12-17T21:30:00-05:00",
+   "end": null,
+   "venue": "The Slipper Room",
+   "address": "",
+   "url": "https://donyc.com/events/2026/12/17/guest-event-tansy-s-carrot-machine-tickets",
+   "source": "DoNYC",
+   "near": "East Village",
+   "category": "Burlesque"
+  },
+  {
+   "name": "Mariah's Gingerbread Doll Haus",
+   "start": "2026-12-17T22:00:00-05:00",
+   "end": "2026-12-18T03:00:00-05:00",
+   "venue": "Club Cumming",
+   "address": "",
+   "url": "https://donyc.com/events/2026/12/17/mariah-s-gingerbread-doll-haus-tickets",
+   "source": "DoNYC",
+   "near": "Alphabet City",
+   "category": "LGBTQ+"
   },
   {
    "name": "orbit — theoretic, Stonie Blue, Sevyn, DAY/DEM",
@@ -4515,23 +4420,23 @@
    "category": "DJ / Parties"
   },
   {
-   "name": "The 2000s Forever Parrty by THE Y2K Parrty - Saturdays at Mehanata NYC",
-   "start": "2026-12-19T22:00:00-05:00",
-   "end": "2026-12-20T04:00:00-05:00",
-   "venue": "Mehanata Bar",
-   "address": "113 Ludlow St",
-   "url": "https://ra.co/events/2545654",
-   "source": "Resident Advisor",
-   "near": "3 min walk",
-   "category": "DJ / Parties"
-  },
-  {
    "name": "THE Y2K Parrty at the Legendary Mehanata NYC",
    "start": "2026-12-19T22:00:00-05:00",
    "end": "2026-12-20T04:00:00-05:00",
    "venue": "Mehanata Bar",
    "address": "113 Ludlow St",
    "url": "https://ra.co/events/2544527",
+   "source": "Resident Advisor",
+   "near": "3 min walk",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "The 2000s Forever Parrty by THE Y2K Parrty - Saturdays at Mehanata NYC",
+   "start": "2026-12-19T22:00:00-05:00",
+   "end": "2026-12-20T04:00:00-05:00",
+   "venue": "Mehanata Bar",
+   "address": "113 Ludlow St",
+   "url": "https://ra.co/events/2545654",
    "source": "Resident Advisor",
    "near": "3 min walk",
    "category": "DJ / Parties"
@@ -4620,6 +4525,61 @@
    "venue": "San Antonios",
    "address": "247 Eldridge St, New York, NY 10002, US",
    "url": "https://ra.co/events/2597492",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "Christmas Parrty Week Reggaeton Bar NYC",
+   "start": "2026-12-24T21:00:00-05:00",
+   "end": "2026-12-25T03:00:00-05:00",
+   "venue": "San Antonios",
+   "address": "247 Eldridge St, New York, NY 10002, US",
+   "url": "https://ra.co/events/2582231",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "Reggaeton on Houston - Latin & Reggaeton Party NYC",
+   "start": "2026-12-25T17:00:00-05:00",
+   "end": "2026-12-26T03:00:00-05:00",
+   "venue": "San Antonios",
+   "address": "247 Eldridge St, New York, NY 10002, US",
+   "url": "https://ra.co/events/2551208",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "Latin & Reggaeton Christmas Parrty",
+   "start": "2026-12-25T17:00:00-05:00",
+   "end": "2026-12-26T03:00:00-05:00",
+   "venue": "San Antonios",
+   "address": "247 Eldridge St, New York, NY 10002, US",
+   "url": "https://ra.co/events/2593668",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "Medellin Fridays - Colombian Latin & Reggaeton Party NYC",
+   "start": "2026-12-25T17:00:00-05:00",
+   "end": "2026-12-26T03:00:00-05:00",
+   "venue": "San Antonios",
+   "address": "247 Eldridge St, New York, NY 10002, US",
+   "url": "https://ra.co/events/2531538",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "Christmas Parrty Week @ San Antonios Reggaeton Bar NYC",
+   "start": "2026-12-25T21:00:00-05:00",
+   "end": "2026-12-26T03:00:00-05:00",
+   "venue": "San Antonios",
+   "address": "247 Eldridge St, New York, NY 10002, US",
+   "url": "https://ra.co/events/2582291",
    "source": "Resident Advisor",
    "near": "",
    "category": "DJ / Parties"
