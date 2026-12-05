@@ -1,5 +1,5 @@
 {
- "built": "2026-12-04T21:57-05:00",
+ "built": "2026-12-04T22:07-05:00",
  "sources_ok": [
   "Bowery Ballroom",
   "Mercury Lounge",
@@ -75,83 +75,6 @@
    "source": "DoNYC",
    "near": "Chinatown",
    "category": "Comedy"
-  },
-  {
-   "name": "Joe McGinty & The Loser’s Lounge: ABBA",
-   "start": "2026-12-04T19:00:00-05:00",
-   "end": null,
-   "venue": "Joe's Pub",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/4/joe-mcginty-the-loser-s-lounge-abba-tickets",
-   "source": "DoNYC",
-   "near": "NoHo",
-   "category": "Performing Arts"
-  },
-  {
-   "name": "Brett Altman, Murphy, Noah Landry",
-   "start": "2026-12-04T19:00:00-05:00",
-   "end": null,
-   "venue": "Arlene's Grocery",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/4/brett-altman-murphy-noah-landry-tickets",
-   "source": "DoNYC",
-   "near": "East Village",
-   "category": "Music"
-  },
-  {
-   "name": "Gojumo | Bog Creeper | The Triceratops",
-   "start": "2026-12-04T19:00:00-05:00",
-   "end": null,
-   "venue": "Berlin",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/4/gojumo-bog-creeper-the-triceratops-tickets",
-   "source": "DoNYC",
-   "near": "East Village",
-   "category": "Music"
-  },
-  {
-   "name": "NOT THAT INNOCENT (2000s Dance Party) Early Edition",
-   "start": "2026-12-04T19:00:00-05:00",
-   "end": null,
-   "venue": "Drom",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/4/not-that-innocent-2000s-dance-party-early-edition-tickets",
-   "source": "DoNYC",
-   "near": "East Village",
-   "category": "Music"
-  },
-  {
-   "name": "Immigrant Jam",
-   "start": "2026-12-04T19:00:00-05:00",
-   "end": null,
-   "venue": "Caveat",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/4/immigrant-jam-tickets",
-   "source": "DoNYC",
-   "near": "East Village",
-   "category": "Comedy"
-  },
-  {
-   "name": "THAT GOOD TERRACE FESTIVAL Tickets",
-   "start": "2026-12-04T19:00:00-05:00",
-   "end": null,
-   "venue": "Nublu 151",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/4/that-good-terrace-festival-tickets-tickets",
-   "source": "DoNYC",
-   "near": "Alphabet City",
-   "category": "Music"
-  },
-  {
-   "name": "NYU Emerging Writers Reading @ Private Curtain",
-   "start": "2026-12-04T19:00:00-05:00",
-   "end": null,
-   "venue": "KGB Bar",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/4/nyu-emerging-writers-reading-private-curtain-tickets",
-   "source": "DoNYC",
-   "near": "East Village",
-   "category": "Readings & Talks"
   },
   {
    "name": "One Record At A Time w/ Onakan Disko",
@@ -271,6 +194,17 @@
    "source": "DoNYC",
    "near": "East Village",
    "category": "Comedy"
+  },
+  {
+   "name": "Joe McGinty & The Loser’s Lounge: ABBA",
+   "start": "2026-12-04T21:30:00-05:00",
+   "end": null,
+   "venue": "Joe's Pub",
+   "address": "",
+   "url": "https://donyc.com/events/2026/12/4/joe-mcginty-the-loser-s-lounge-abba-tickets-aepzrv5",
+   "source": "DoNYC",
+   "near": "NoHo",
+   "category": "Performing Arts"
   },
   {
    "name": "Arguments and Grievances",
@@ -3458,7 +3392,7 @@
   },
   {
    "name": "Continental Shelf | Charity Run | a Glass Box",
-   "start": "2026-12-14T19:30:00-05:00",
+   "start": "2026-12-14T20:00:00-05:00",
    "end": null,
    "venue": "Bowery Palace",
    "address": "",
@@ -4582,6 +4516,17 @@
    "url": "https://ra.co/events/2582291",
    "source": "Resident Advisor",
    "near": "",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "THE Y2K Parrty at the Legendary Mehanata NYC",
+   "start": "2026-12-25T22:00:00-05:00",
+   "end": "2026-12-26T04:00:00-05:00",
+   "venue": "Mehanata Bar",
+   "address": "113 Ludlow St",
+   "url": "https://ra.co/events/2509664",
+   "source": "Resident Advisor",
+   "near": "3 min walk",
    "category": "DJ / Parties"
   }
  ]
