@@ -18,7 +18,18 @@ HORIZON = NOW + dt.timedelta(days=21)
 UA = 'Mozilla/5.0 (compatible; RivingtonRobot/1.0; weekly neighborhood calendar)'
 
 # Neighborhoods counted as "near" on DoNYC (its own district names).
-NEAR_DISTRICTS = ('lower east side', 'east village', 'chinatown', 'nolita', 'little italy', 'soho', 'noho', 'bowery', 'two bridges')
+# Neighborhoods within ~10 min walk OR ~10 min subway of 8 Rivington St.
+# Walking-reach (always-on): LES, EV, Chinatown, Nolita, Little Italy, SoHo,
+# NoHo, Bowery, Two Bridges, FiDi edges.
+# Subway-reach (10 min on the J/Z/F/M/6/B/D): West Village, Greenwich Village,
+# Flatiron, Union Square, Chelsea, Tribeca, Financial District, Williamsburg
+# (first L/J stops like Marcy, Bedford).
+NEAR_DISTRICTS = (
+    'lower east side', 'east village', 'chinatown', 'nolita', 'little italy',
+    'soho', 'noho', 'bowery', 'two bridges', 'financial district',
+    'west village', 'greenwich village', 'flatiron', 'union square',
+    'chelsea', 'tribeca', 'williamsburg', 'gramercy',
+)
 SOURCES = [
     dict(name='Bowery Ballroom', url='https://www.boweryballroom.com/events', kind='mercuryeast', venue='Bowery Ballroom',
          address='6 Delancey St', near='2 min walk'),
@@ -86,25 +97,68 @@ NEARBY_VENUES = {
 }
 # Street-name tokens that mean an address is within our walking circle. Used
 # when RA gives us an address but the venue name isn't in the list above.
-NEAR_STREETS = re.compile(
+NEAR_STREETS_WALK = re.compile(
     r'\b('
+    # LES/Chinatown core
     r'rivington|orchard|ludlow|stanton|clinton|attorney|ridge|pitt|essex|norfolk|suffolk|eldridge|allen|forsyth|'
-    r'chrystie|bowery|elizabeth|mott|mulberry|kenmare|prince|spring|broome|grand|hester|canal|delancey|'
+    r'chrystie|bowery|elizabeth|mott|mulberry|kenmare|prince|spring|broome|grand|hester|canal|delancey|division|'
+    # NoHo/NoLiTa/Bond
     r'bleecker|bond|great jones|lafayette|crosby|cooper sq|astor pl|st marks|freeman al|freeman alley|'
+    # East Village numbered streets + avenues
     r'(?:e(?:ast)?\.?\s*)?(?:1st|2nd|3rd|4th|5th|6th|7th|8th|9th|10th|11th|12th|13th|14th)\s+st|'
     r'ave(?:nue)?\s*[abcd]\b|'
-    r'e\s*houston|east\s*houston|w\s*houston|west\s*houston|houston\s+st'
+    r'e\s*houston|east\s*houston|w\s*houston|west\s*houston|houston\s+st|'
+    # SoHo (short walk)
+    r'west\s+broadway|wooster|greene|mercer|howard'
     r')\b',
     re.I,
 )
+NEAR_STREETS_SUBWAY = re.compile(
+    r'\b('
+    # West Village / Greenwich Village
+    r'christopher\s+st|w\s+4th|west\s+4th|waverly\s+pl|mcdougal|macdougal|thompson|sullivan|'
+    r'bedford\s+st|hudson\s+st|perry\s+st|charles\s+st|barrow\s+st|morton\s+st|'
+    # Tribeca
+    r'franklin\s+st|white\s+st|walker\s+st|lispenard|hubert|thomas\s+st|duane\s+st|reade\s+st|chambers\s+st|'
+    # Flatiron / Union Square / Chelsea
+    r'(?:w(?:est)?\.?\s*)?(?:15th|16th|17th|18th|19th|20th|21st|22nd|23rd)\s+st|'
+    r'union\s+sq|7th\s+ave|6th\s+ave|8th\s+ave|park\s+ave|5th\s+ave|'
+    # Williamsburg (first L/J stops)
+    r'bedford\s+ave\s*,?\s*brooklyn|driggs|wythe|berry\s+st|n\s+\d(?:th)?\s+st|s\s+\d(?:th)?\s+st|'
+    r'metropolitan\s+ave|grand\s+st\s*,?\s*brooklyn'
+    r')\b',
+    re.I,
+)
+# Combined matcher for the "is this address in our ring at all?" check.
+NEAR_STREETS = re.compile('(?:' + NEAR_STREETS_WALK.pattern + '|' + NEAR_STREETS_SUBWAY.pattern + ')', re.I)
+
+
+def _near_label(vaddr):
+    """Return a short 'near' label ('' = walkable but unknown time,
+    '~10 min subway' = subway-reach) for an address that already matched
+    NEAR_STREETS, or None if it should be dropped."""
+    if NEAR_STREETS_WALK.search(vaddr):
+        return ''  # within walking ring; main loop can leave blank
+    if NEAR_STREETS_SUBWAY.search(vaddr):
+        return '~10 min subway'
+    return None
 # RA area 8 is "New York" (confirmed by probing 2026-12-03). If that ever
 # stops looking like NYC — RA has renumbered areas in the past — we fall
 # back to sweeping 1-200 for an id whose first result reads as NY.
 RA_AREA_NYC = 8
 RA_AREA_SCAN = [i for i in range(1, 200) if i != RA_AREA_NYC]
-# Addresses containing any of these strings are outside our walking circle
-# even when a street-name token (Grand, Houston, etc.) matches.
-RA_OUTER_BOROUGH = re.compile(r'\b(brooklyn|queens|bronx|staten island|ridgewood|yonkers|jersey|hoboken)\b', re.I)
+# Addresses outside our walking + short-subway ring, even when a street-name
+# token matches. We still allow Williamsburg (first L/J stops, ~10 min on
+# transit), so only harder-outer-borough / out-of-town keywords block.
+RA_TOO_FAR = re.compile(
+    r'\b(bushwick|bed[- ]?stuy|bedford[- ]?stuyvesant|crown heights|prospect heights|park slope|'
+    r'gowanus|carroll gardens|cobble hill|boerum hill|red hook|sunset park|windsor terrace|'
+    r'greenpoint|ridgewood|astoria|long island city|flushing|queens|bronx|staten island|'
+    r'yonkers|jersey|hoboken|newark|east new york|canarsie)\b',
+    re.I,
+)
+# Back-compat alias for any place in the file still using the old name.
+RA_OUTER_BOROUGH = RA_TOO_FAR
 RA_PAGE_SIZE = 100
 RA_MAX_PAGES = 20
 
@@ -151,6 +205,9 @@ def walk(o):
 
 MONTHS = {m: i for i, m in enumerate(['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september',
                                       'october', 'november', 'december'], 1)}
+# Also accept 3-letter abbreviations ("Dec 20", "Jan 5", "Sep 12") that
+# sources like Dice and some venue sites use on card listings.
+MONTHS.update({m[:3]: i for m, i in list(MONTHS.items())})
 
 
 def from_mercuryeast(src, page):
@@ -312,8 +369,8 @@ def from_ra(src, _page):
                 addr, walk = nearby
                 if not walk:
                     continue  # name-only entries kept to block Brooklyn/Ridgewood look-alikes
-            elif vaddr and NEAR_STREETS.search(vaddr) and not RA_OUTER_BOROUGH.search(vaddr):
-                addr, walk = vaddr, ''
+            elif vaddr and NEAR_STREETS.search(vaddr) and not RA_TOO_FAR.search(vaddr):
+                addr, walk = vaddr, (_near_label(vaddr) or '')
             else:
                 continue
             start_dt = when(ev.get('startTime') or ev.get('date'))
@@ -520,8 +577,8 @@ def from_dice(src, _page):
             addr, walk_time = nearby
             if not walk_time:
                 continue
-        elif vaddr and NEAR_STREETS.search(vaddr) and not RA_OUTER_BOROUGH.search(vaddr):
-            addr, walk_time = vaddr, ''
+        elif vaddr and NEAR_STREETS.search(vaddr) and not RA_TOO_FAR.search(vaddr):
+            addr, walk_time = vaddr, (_near_label(vaddr) or '')
         else:
             # Dice often gives venue lat/lng too; keep it if it's close enough
             loc = (venue.get('location') or venue.get('coords') or {})
