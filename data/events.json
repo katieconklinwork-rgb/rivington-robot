@@ -1,12 +1,15 @@
 {
- "built": "2026-12-04T22:50-05:00",
+ "built": "2026-12-04T23:01-05:00",
  "sources_ok": [
   "Bowery Ballroom",
   "Mercury Lounge",
   "DoNYC",
-  "Resident Advisor"
+  "Resident Advisor",
+  "Dice"
  ],
- "sources_failed": [],
+ "sources_failed": [
+  "Posh"
+ ],
  "events": [
   {
    "name": "Foxtail’s Holiday Hideaway",
@@ -72,17 +75,6 @@
    "url": "https://donyc.com/events/2026/12/4/tgif-with-duchovny-olestra-tickets",
    "source": "DoNYC",
    "near": "Williamsburg / Greenpoint",
-   "category": "Comedy"
-  },
-  {
-   "name": "Lower East Stories",
-   "start": "2026-12-04T18:30:00-05:00",
-   "end": "2026-12-04T20:00:00-05:00",
-   "venue": "P&T Knitwear Books & Podcasts",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/4/lower-east-stories-tickets",
-   "source": "DoNYC",
-   "near": "Chinatown",
    "category": "Comedy"
   },
   {
@@ -174,17 +166,6 @@
    "category": "Music"
   },
   {
-   "name": "Julien Baker",
-   "start": "2026-12-04T20:00:00-05:00",
-   "end": null,
-   "venue": "Music Hall of Williamsburg",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/4/julien-baker-tickets",
-   "source": "DoNYC",
-   "near": "Williamsburg / Greenpoint",
-   "category": "Music"
-  },
-  {
    "name": "Piano Karaoke with Stefan Kukurugya",
    "start": "2026-12-04T20:00:00-05:00",
    "end": "2026-12-05T01:00:00-05:00",
@@ -196,72 +177,6 @@
    "category": "Karaoke"
   },
   {
-   "name": "Cindy Blackman Santana",
-   "start": "2026-12-04T20:00:00-05:00",
-   "end": null,
-   "venue": "Blue Note Jazz Club",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/4/cindy-blackman-santana-tickets",
-   "source": "DoNYC",
-   "near": "Greenwich Village / NYU Area",
-   "category": "Music"
-  },
-  {
-   "name": "Kyle Gordon",
-   "start": "2026-12-04T20:00:00-05:00",
-   "end": null,
-   "venue": "Racket",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/4/kyle-gordon-tickets",
-   "source": "DoNYC",
-   "near": "Meatpacking District",
-   "category": "Music"
-  },
-  {
-   "name": "Rejects Anonymous",
-   "start": "2026-12-04T20:00:00-05:00",
-   "end": null,
-   "venue": "The PIT Loft",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/4/rejects-anonymous-tickets",
-   "source": "DoNYC",
-   "near": "Chelsea",
-   "category": "Comedy"
-  },
-  {
-   "name": "Live Band Country Karaoke",
-   "start": "2026-12-04T20:00:00-05:00",
-   "end": null,
-   "venue": "Lucinda’s",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/4/live-band-country-karaoke-tickets",
-   "source": "DoNYC",
-   "near": "Alphabet City",
-   "category": "Music"
-  },
-  {
-   "name": "The Slipper Room Show!",
-   "start": "2026-12-04T20:00:00-05:00",
-   "end": null,
-   "venue": "The Slipper Room",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/4/the-slipper-room-show-tickets",
-   "source": "DoNYC",
-   "near": "East Village",
-   "category": "Burlesque"
-  },
-  {
-   "name": "New York Comedy Club Presents",
-   "start": "2026-12-04T20:00:00-05:00",
-   "end": null,
-   "venue": "NEW YORK COMEDY CLUB EAST VILLAGE",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/4/new-york-comedy-club-presents-tickets-NlRDVVa",
-   "source": "DoNYC",
-   "near": "East Village",
-   "category": "Comedy"
-  },
-  {
    "name": "Stand-Up Comedy Brooklyn",
    "start": "2026-12-04T20:00:00-05:00",
    "end": "2026-12-04T21:30:00-05:00",
@@ -271,17 +186,6 @@
    "source": "DoNYC",
    "near": "Williamsburg / Greenpoint",
    "category": "Comedy"
-  },
-  {
-   "name": "Somewhere Funny, Nowhere Serious!",
-   "start": "2026-12-04T20:00:00-05:00",
-   "end": null,
-   "venue": "Somewhere Nowhere",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/4/somewhere-funny-nowhere-serious-tickets",
-   "source": "DoNYC",
-   "near": "Chelsea",
-   "category": "DJ / Parties"
   },
   {
    "name": "FUNNY PEOPLE Live",
@@ -470,6 +374,17 @@
    "category": "DJ / Parties"
   },
   {
+   "name": "New York Comedy Club Presents",
+   "start": "2026-12-04T21:15:00-05:00",
+   "end": null,
+   "venue": "New York Comedy Club Midtown",
+   "address": "",
+   "url": "https://donyc.com/events/2026/12/4/new-york-comedy-club-presents-tickets-8amw66L",
+   "source": "DoNYC",
+   "near": "Gramercy / Kips Bay",
+   "category": "Comedy"
+  },
+  {
    "name": "Joe McGinty & The Loser’s Lounge: ABBA",
    "start": "2026-12-04T21:30:00-05:00",
    "end": null,
@@ -602,6 +517,28 @@
    "category": "DJ / Parties"
   },
   {
+   "name": "Batu All Night",
+   "start": "2026-12-04T22:00:00-05:00",
+   "end": "2026-12-05T06:00:00-05:00",
+   "venue": "Nowadays",
+   "address": "56-06 Cooper Ave, Ridgewood",
+   "url": "https://ra.co/events/2573653",
+   "source": "Resident Advisor",
+   "near": "~20 min subway",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "House of Grooves: Eli Escobar All Night + Sissies of Mercy — Eli Escobar, Sissies of Mercy",
+   "start": "2026-12-04T22:00:00-05:00",
+   "end": "2026-12-05T04:00:00-05:00",
+   "venue": "House of Yes",
+   "address": "2 Wyckoff Ave, Brooklyn",
+   "url": "https://ra.co/events/2471768",
+   "source": "Resident Advisor",
+   "near": "~15 min subway",
+   "category": "DJ / Parties"
+  },
+  {
    "name": "Into:Haven - Sounds So Sweet Addition — Freaky Frank",
    "start": "2026-12-04T22:00:00-05:00",
    "end": "2026-12-05T04:00:00-05:00",
@@ -687,6 +624,39 @@
    "url": "https://donyc.com/events/2026/12/4/michael-simpson-tickets",
    "source": "DoNYC",
    "near": "Chelsea",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "GiGi FM, Mui Mui / Markus Suckut, Julia Govor / e-Lite — GiGi FM, Mui Mui, Markus Suckut, Julia Govor",
+   "start": "2026-12-04T23:00:00-05:00",
+   "end": "2026-12-05T04:00:00-05:00",
+   "venue": "public records",
+   "address": "233 Butler St, Brooklyn",
+   "url": "https://ra.co/events/2579511",
+   "source": "Resident Advisor",
+   "near": "~15 min subway",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "Laylit — Mansaf Mama, Nadim Maghzal, MNSA, BRiAN (2)",
+   "start": "2026-12-04T23:00:00-05:00",
+   "end": "2026-12-05T04:00:00-05:00",
+   "venue": "Elsewhere",
+   "address": "599 Johnson Ave, Brooklyn",
+   "url": "https://ra.co/events/2547796",
+   "source": "Resident Advisor",
+   "near": "~15 min subway",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "Home & Abroad",
+   "start": "2026-12-04T23:00:00-05:00",
+   "end": "2026-12-05T04:00:00-05:00",
+   "venue": "The Sultan Room",
+   "address": "234 Starr St, Brooklyn",
+   "url": "https://ra.co/events/2594268",
+   "source": "Resident Advisor",
+   "near": "~15 min subway",
    "category": "DJ / Parties"
   },
   {
@@ -908,6 +878,17 @@
    "source": "DoNYC",
    "near": "Chelsea",
    "category": "Other/Fun/Deals"
+  },
+  {
+   "name": "Waxed Record Fair — Private Press, Adam X, Frankie Bones, Rose Kourts",
+   "start": "2026-12-05T12:30:00-05:00",
+   "end": "2026-12-05T20:00:00-05:00",
+   "venue": "Nowadays",
+   "address": "56-06 Cooper Ave, Ridgewood",
+   "url": "https://ra.co/events/2573668",
+   "source": "Resident Advisor",
+   "near": "~20 min subway",
+   "category": "DJ / Parties"
   },
   {
    "name": "Crash Course: East Coast Club with SYD — Syd (US)",
@@ -1558,6 +1539,17 @@
    "category": "Music"
   },
   {
+   "name": "Malibu, Kelly Moran",
+   "start": "2026-12-05T19:00:00-05:00",
+   "end": "2026-12-06T22:30:00-05:00",
+   "venue": "Elsewhere",
+   "address": "599 Johnson Ave, Brooklyn",
+   "url": "https://ra.co/events/2546013",
+   "source": "Resident Advisor",
+   "near": "~15 min subway",
+   "category": "DJ / Parties"
+  },
+  {
    "name": "The 8 Nights of Hanukkah with Yo La Tengo",
    "start": "2026-12-05T19:30:00-05:00",
    "end": null,
@@ -1774,6 +1766,17 @@
    "url": "https://ra.co/events/2578669",
    "source": "Resident Advisor",
    "near": "",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "Timmy Regisford, Lovie / GE-OLOGY",
+   "start": "2026-12-05T20:00:00-05:00",
+   "end": null,
+   "venue": "Public Records",
+   "address": "233 Butler St, Brooklyn",
+   "url": "https://dice.fm/event/6aed1037bc599a00012b5461",
+   "source": "Dice",
+   "near": "~15 min subway",
    "category": "DJ / Parties"
   },
   {
@@ -2062,6 +2065,28 @@
    "category": "Music"
   },
   {
+   "name": "9th Anniversary Nonstop: Aurora Halal b2b OK Williams, DJ TOOL, Paula Tape, Sedef Adasï — Yibing, Paula Tape, Eamon Harkin, Matas",
+   "start": "2026-12-05T22:00:00-05:00",
+   "end": "2026-12-06T22:00:00-05:00",
+   "venue": "Nowadays",
+   "address": "56-06 Cooper Ave, Ridgewood",
+   "url": "https://ra.co/events/2573660",
+   "source": "Resident Advisor",
+   "near": "~20 min subway",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "Snow Ball: Eelke Kleijn (LiVE), Alice Iguchi & Sanvero — Eelke Kleijn, Alice Iguchi",
+   "start": "2026-12-05T22:00:00-05:00",
+   "end": "2026-12-06T04:00:00-05:00",
+   "venue": "House of Yes",
+   "address": "2 Wyckoff Ave, Brooklyn",
+   "url": "https://ra.co/events/2502844",
+   "source": "Resident Advisor",
+   "near": "~15 min subway",
+   "category": "DJ / Parties"
+  },
+  {
    "name": "Joonbug Presents: MOEAIKE & Guests 12/05 by Unveiled",
    "start": "2026-12-05T22:00:00-05:00",
    "end": "2026-12-06T04:00:00-05:00",
@@ -2150,6 +2175,17 @@
    "category": "Music"
   },
   {
+   "name": "DOST Elsewhere TAKEOVER — DJ ing, ARINI, Dipto, ur kanmani",
+   "start": "2026-12-05T22:30:00-05:00",
+   "end": "2026-12-06T04:00:00-05:00",
+   "venue": "Elsewhere",
+   "address": "599 Johnson Ave, Brooklyn",
+   "url": "https://ra.co/events/2589434",
+   "source": "Resident Advisor",
+   "near": "~15 min subway",
+   "category": "DJ / Parties"
+  },
+  {
    "name": "Off The Record at PUBLIC Hotel",
    "start": "2026-12-05T22:30:00-05:00",
    "end": "2026-12-06T04:00:00-05:00",
@@ -2202,6 +2238,17 @@
    "url": "https://donyc.com/events/2026/12/5/haus-of-joon-hvmza-with-ardeshir-and-shnkr-tickets",
    "source": "DoNYC",
    "near": "Chelsea",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "Psychic Reader presents: Indonesian Vinyl Night feat. Psychic Reader & Disconesia",
+   "start": "2026-12-05T23:00:00-05:00",
+   "end": "2026-12-06T04:00:00-05:00",
+   "venue": "The Sultan Room",
+   "address": "234 Starr St, Brooklyn",
+   "url": "https://ra.co/events/2589753",
+   "source": "Resident Advisor",
+   "near": "~15 min subway",
    "category": "DJ / Parties"
   },
   {
@@ -2632,6 +2679,17 @@
    "source": "DoNYC",
    "near": "Chelsea",
    "category": "Comedy"
+  },
+  {
+   "name": "Diva Diva: Jeffrey Sfire & Scotia, Love Letters, performance by Kandi Milk — Jeffrey Sfire, Scotia, Love Letters, Kandi Milk",
+   "start": "2026-12-06T16:00:00-05:00",
+   "end": "2026-12-06T22:00:00-05:00",
+   "venue": "public records",
+   "address": "233 Butler St, Brooklyn",
+   "url": "https://ra.co/events/2578736",
+   "source": "Resident Advisor",
+   "near": "~15 min subway",
+   "category": "DJ / Parties"
   },
   {
    "name": "Guest Event: Jolly Follies: Christmas on the Sliver Screen.",
@@ -3126,6 +3184,17 @@
    "source": "DoNYC",
    "near": "Chinatown",
    "category": "Comedy"
+  },
+  {
+   "name": "daine w/ Eilish Constance",
+   "start": "2026-12-06T19:00:00-05:00",
+   "end": "2026-12-06T22:00:00-05:00",
+   "venue": "Elsewhere",
+   "address": "599 Johnson Ave, Brooklyn",
+   "url": "https://ra.co/events/2598804",
+   "source": "Resident Advisor",
+   "near": "~15 min subway",
+   "category": "DJ / Parties"
   },
   {
    "name": "The 8 Nights of Hanukkah with Yo La Tengo",
@@ -6877,6 +6946,17 @@
    "category": "Comedy"
   },
   {
+   "name": "Palestine Forever and DJs Against Apartheid present: Thawra ثورة — ARCHANGEL (US), Loris, Nanoos, Omar Ahmad",
+   "start": "2026-12-10T20:00:00-05:00",
+   "end": "2026-12-11T04:00:00-05:00",
+   "venue": "Nowadays",
+   "address": "56-06 Cooper Ave, Ridgewood",
+   "url": "https://ra.co/events/2576555",
+   "source": "Resident Advisor",
+   "near": "~20 min subway",
+   "category": "DJ / Parties"
+  },
+  {
    "name": "Outer Heaven presents: Eric Duncan",
    "start": "2026-12-10T20:00:00-05:00",
    "end": "2026-12-11T04:00:00-05:00",
@@ -7897,6 +7977,17 @@
    "category": "DJ / Parties"
   },
   {
+   "name": "Disco Chalet",
+   "start": "2026-12-11T20:00:00-05:00",
+   "end": null,
+   "venue": "Public Hotel Rooftop",
+   "address": "215 Chrystie St",
+   "url": "https://dice.fm/event/6b0b78dffa635d0001e39796",
+   "source": "Dice",
+   "near": "3 min walk",
+   "category": "DJ / Parties"
+  },
+  {
    "name": "Tenure",
    "start": "2026-12-11T20:15:00-05:00",
    "end": "2026-12-11T21:45:00-05:00",
@@ -8204,6 +8295,28 @@
    "category": "Comedy"
   },
   {
+   "name": "Antal All Night",
+   "start": "2026-12-11T22:00:00-05:00",
+   "end": "2026-12-12T06:00:00-05:00",
+   "venue": "Nowadays",
+   "address": "56-06 Cooper Ave, Ridgewood",
+   "url": "https://ra.co/events/2514899",
+   "source": "Resident Advisor",
+   "near": "~20 min subway",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "Glitterbox:Inner City(DJ)(Kevin Saunderson+Dantiez), Catz 'N Dogz, k.tea, Honey Bun, SilkyBlack — Inner City, Kevin Saunderson, Dantiez, Catz 'N Dogz",
+   "start": "2026-12-11T22:00:00-05:00",
+   "end": "2026-12-12T04:00:00-05:00",
+   "venue": "House of Yes",
+   "address": "2 Wyckoff Ave, Brooklyn",
+   "url": "https://ra.co/events/2557200",
+   "source": "Resident Advisor",
+   "near": "~15 min subway",
+   "category": "DJ / Parties"
+  },
+  {
    "name": "THE Y2K Parrty at the Legendary Mehanata NYC",
    "start": "2026-12-11T22:00:00-05:00",
    "end": "2026-12-12T04:00:00-05:00",
@@ -8224,6 +8337,17 @@
    "source": "DoNYC",
    "near": "West Village",
    "category": "Music"
+  },
+  {
+   "name": "Only Fire, Reysha Rami (Live), Angel Money (DJ Set), flirty800, LIFE AFTER TRANCE — Only Fire, Reysha Rami, Angel Money, flirty800",
+   "start": "2026-12-11T22:30:00-05:00",
+   "end": "2026-12-12T04:00:00-05:00",
+   "venue": "Elsewhere",
+   "address": "599 Johnson Ave, Brooklyn",
+   "url": "https://ra.co/events/2564759",
+   "source": "Resident Advisor",
+   "near": "~15 min subway",
+   "category": "DJ / Parties"
   },
   {
    "name": "Nightmare Before Xmas",
@@ -8289,6 +8413,28 @@
    "url": "https://donyc.com/events/2026/12/11/ej-the-dj-tickets",
    "source": "DoNYC",
    "near": "Chelsea",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "Byron The Aquarius, Marco Weibel / Jadon, Infinite Jess / Zotos — Byron The Aquarius, Marco Weibel, Playr1, Infinite Jess",
+   "start": "2026-12-11T23:00:00-05:00",
+   "end": "2026-12-12T04:00:00-05:00",
+   "venue": "public records",
+   "address": "233 Butler St, Brooklyn",
+   "url": "https://ra.co/events/2578739",
+   "source": "Resident Advisor",
+   "near": "~15 min subway",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "BOOTS! 60s Holiday Dance Party",
+   "start": "2026-12-11T23:00:00-05:00",
+   "end": "2026-12-12T04:00:00-05:00",
+   "venue": "The Sultan Room",
+   "address": "234 Starr St, Brooklyn",
+   "url": "https://ra.co/events/2589774",
+   "source": "Resident Advisor",
+   "near": "~15 min subway",
    "category": "DJ / Parties"
   },
   {
@@ -8488,6 +8634,17 @@
    "source": "DoNYC",
    "near": "West Village",
    "category": "Music"
+  },
+  {
+   "name": "Synth Library NYC Celebrates 5 Years - A Benefit Fundraiser — cry$cross, Rage.inald, Haruka (US), Heidi Sabertooth",
+   "start": "2026-12-12T14:00:00-05:00",
+   "end": "2026-12-12T21:00:00-05:00",
+   "venue": "Nowadays",
+   "address": "56-06 Cooper Ave, Ridgewood",
+   "url": "https://ra.co/events/2577934",
+   "source": "Resident Advisor",
+   "near": "~20 min subway",
+   "category": "DJ / Parties"
   },
   {
    "name": "SANKA - Ryan Castro Concert After Party",
@@ -9455,6 +9612,17 @@
    "category": "Comedy"
   },
   {
+   "name": "Nonstop: Avalon Emerson, Darwin, gyrofield, MZ3, Priori, Tiga, x3butterfly — Mz3 (1), gyrofield, Darwin, x3butterfly",
+   "start": "2026-12-12T22:00:00-05:00",
+   "end": "2026-12-13T15:00:00-05:00",
+   "venue": "Nowadays",
+   "address": "56-06 Cooper Ave, Ridgewood",
+   "url": "https://ra.co/events/2575376",
+   "source": "Resident Advisor",
+   "near": "~20 min subway",
+   "category": "DJ / Parties"
+  },
+  {
    "name": "Pablo Fierro w. Luna Mar, ASMOT, & Kassin — Pablo Fierro, Luna Mar, ASMOT",
    "start": "2026-12-12T22:00:00-05:00",
    "end": "2026-12-13T04:00:00-05:00",
@@ -9463,6 +9631,17 @@
    "url": "https://ra.co/events/2531275",
    "source": "Resident Advisor",
    "near": "",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "Inner Sin: Oliver Koletzki, Jenia Tarsol, Blokhina, Chaske, Hoss, Yamach — Oliver Koletzki, Jenia Tarsol, Hoss",
+   "start": "2026-12-12T22:00:00-05:00",
+   "end": "2026-12-13T04:00:00-05:00",
+   "venue": "House of Yes",
+   "address": "2 Wyckoff Ave, Brooklyn",
+   "url": "https://ra.co/events/2579426",
+   "source": "Resident Advisor",
+   "near": "~15 min subway",
    "category": "DJ / Parties"
   },
   {
@@ -9595,6 +9774,17 @@
    "url": "https://donyc.com/events/2026/12/12/haus-of-joon-tickets",
    "source": "DoNYC",
    "near": "Chelsea",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "Moxie & Shanti Celeste / Frank & Tony / A lana — Moxie, Shanti Celeste, Frank & Tony, A lana",
+   "start": "2026-12-12T23:00:00-05:00",
+   "end": "2026-12-13T04:00:00-05:00",
+   "venue": "public records",
+   "address": "233 Butler St, Brooklyn",
+   "url": "https://ra.co/events/2578742",
+   "source": "Resident Advisor",
+   "near": "~15 min subway",
    "category": "DJ / Parties"
   },
   {
@@ -11881,6 +12071,17 @@
    "category": "Comedy"
   },
   {
+   "name": "Techno Yoga with Yaya Flows & Preacher's Daughter — Yaya Flows, Preacher's Daughter",
+   "start": "2026-12-15T19:00:00-05:00",
+   "end": "2026-12-15T21:00:00-05:00",
+   "venue": "Nowadays",
+   "address": "56-06 Cooper Ave, Ridgewood",
+   "url": "https://ra.co/events/2576561",
+   "source": "Resident Advisor",
+   "near": "~20 min subway",
+   "category": "DJ / Parties"
+  },
+  {
    "name": "Holiday Jazz Cruise",
    "start": "2026-12-15T19:15:00-05:00",
    "end": "2026-12-15T20:45:00-05:00",
@@ -13727,6 +13928,17 @@
    "category": "Comedy"
   },
   {
+   "name": "Body Hack",
+   "start": "2026-12-17T20:00:00-05:00",
+   "end": "2026-12-18T04:00:00-05:00",
+   "venue": "Nowadays",
+   "address": "56-06 Cooper Ave, Ridgewood",
+   "url": "https://ra.co/events/2575379",
+   "source": "Resident Advisor",
+   "near": "~20 min subway",
+   "category": "DJ / Parties"
+  },
+  {
    "name": "Not So Static (re)launch: Ky William",
    "start": "2026-12-17T20:00:00-05:00",
    "end": "2026-12-18T04:00:00-05:00",
@@ -13958,6 +14170,17 @@
    "category": "Music"
   },
   {
+   "name": "Echo Chamber S1.E05: Sam Binga",
+   "start": "2026-12-17T22:30:00-05:00",
+   "end": "2026-12-18T02:30:00-05:00",
+   "venue": "public records",
+   "address": "233 Butler St, Brooklyn",
+   "url": "https://ra.co/events/2585212",
+   "source": "Resident Advisor",
+   "near": "~15 min subway",
+   "category": "DJ / Parties"
+  },
+  {
    "name": "Vinyl After Hours",
    "start": "2026-12-17T23:30:00-05:00",
    "end": null,
@@ -14034,6 +14257,17 @@
    "category": "DJ / Parties"
   },
   {
+   "name": "Kilopatrah Jones Invites: AK, Niyah West, Stacey Hotwaxx Hale — Kilopatrah Jones, A K, Niyah West, Stacey Hotwaxx Hale",
+   "start": "2026-12-18T22:00:00-05:00",
+   "end": "2026-12-19T06:00:00-05:00",
+   "venue": "Nowadays",
+   "address": "56-06 Cooper Ave, Ridgewood",
+   "url": "https://ra.co/events/2576528",
+   "source": "Resident Advisor",
+   "near": "~20 min subway",
+   "category": "DJ / Parties"
+  },
+  {
    "name": "THE Y2K Parrty at the Legendary Mehanata NYC",
    "start": "2026-12-18T22:00:00-05:00",
    "end": "2026-12-19T04:00:00-05:00",
@@ -14045,6 +14279,28 @@
    "category": "DJ / Parties"
   },
   {
+   "name": "Shabe Yalda with Club Joon — Marjan",
+   "start": "2026-12-18T22:30:00-05:00",
+   "end": "2026-12-19T02:00:00-05:00",
+   "venue": "Elsewhere",
+   "address": "599 Johnson Ave, Brooklyn",
+   "url": "https://ra.co/events/2580517",
+   "source": "Resident Advisor",
+   "near": "~15 min subway",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "Andy Martin, Iggy Nuclear / Insolate / Mr. Murray — Andy Martin, Iggy Nuclear, Insolate, Mr. Murray",
+   "start": "2026-12-18T23:00:00-05:00",
+   "end": "2026-12-19T04:00:00-05:00",
+   "venue": "public records",
+   "address": "233 Butler St, Brooklyn",
+   "url": "https://ra.co/events/2578744",
+   "source": "Resident Advisor",
+   "near": "~15 min subway",
+   "category": "DJ / Parties"
+  },
+  {
    "name": "The Golden Age of EDM Party",
    "start": "2026-12-18T23:00:00-05:00",
    "end": "2026-12-19T04:00:00-05:00",
@@ -14053,6 +14309,17 @@
    "url": "https://ra.co/events/2591999",
    "source": "Resident Advisor",
    "near": "14 min walk",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "Uplifted: BRIDGE All Day — BRIDGE (NY)",
+   "start": "2026-12-19T15:00:00-05:00",
+   "end": "2026-12-19T21:00:00-05:00",
+   "venue": "Nowadays",
+   "address": "56-06 Cooper Ave, Ridgewood",
+   "url": "https://ra.co/events/2577422",
+   "source": "Resident Advisor",
+   "near": "~20 min subway",
    "category": "DJ / Parties"
   },
   {
@@ -14121,6 +14388,17 @@
    "category": "DJ / Parties"
   },
   {
+   "name": "Focus: Techno Origins with Akua b2b 1morning, Jay Denham, Juno — Akua, 1morning, Jay Denham, Juno (NY)",
+   "start": "2026-12-19T22:00:00-05:00",
+   "end": "2026-12-20T06:00:00-05:00",
+   "venue": "Nowadays",
+   "address": "56-06 Cooper Ave, Ridgewood",
+   "url": "https://ra.co/events/2576535",
+   "source": "Resident Advisor",
+   "near": "~20 min subway",
+   "category": "DJ / Parties"
+  },
+  {
    "name": "THE Y2K Parrty at the Legendary Mehanata NYC",
    "start": "2026-12-19T22:00:00-05:00",
    "end": "2026-12-20T04:00:00-05:00",
@@ -14143,6 +14421,17 @@
    "category": "DJ / Parties"
   },
   {
+   "name": "Perreo Intenso: Noche Buena",
+   "start": "2026-12-19T22:30:00-05:00",
+   "end": "2026-12-20T03:00:00-05:00",
+   "venue": "Elsewhere",
+   "address": "599 Johnson Ave, Brooklyn",
+   "url": "https://ra.co/events/2580897",
+   "source": "Resident Advisor",
+   "near": "~15 min subway",
+   "category": "DJ / Parties"
+  },
+  {
    "name": "Off The Record",
    "start": "2026-12-19T22:30:00-05:00",
    "end": "2026-12-20T04:00:00-05:00",
@@ -14154,6 +14443,17 @@
    "category": "DJ / Parties"
   },
   {
+   "name": "Simone de Kunovich / CARISTA, Rose Kourts / Justin Strauss — Simone de Kunovich, CARISTA, Rose Kourts, Justin Strauss",
+   "start": "2026-12-19T23:00:00-05:00",
+   "end": "2026-12-20T04:00:00-05:00",
+   "venue": "public records",
+   "address": "233 Butler St, Brooklyn",
+   "url": "https://ra.co/events/2578748",
+   "source": "Resident Advisor",
+   "near": "~15 min subway",
+   "category": "DJ / Parties"
+  },
+  {
    "name": "The Disco Express: NYC — Bustin' Loose, Roland & Brother Rich",
    "start": "2026-12-19T23:59:00-05:00",
    "end": "2026-12-20T04:00:00-05:00",
@@ -14162,6 +14462,39 @@
    "url": "https://ra.co/events/2571536",
    "source": "Resident Advisor",
    "near": "",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "Bad Habit by HARDER",
+   "start": "2026-12-20T14:00:00-05:00",
+   "end": "2026-12-20T22:00:00-05:00",
+   "venue": "Elsewhere",
+   "address": "599 Johnson Ave, Brooklyn",
+   "url": "https://ra.co/events/2574896",
+   "source": "Resident Advisor",
+   "near": "~15 min subway",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "Public Service Holiday Party — Ferias, Mickey Perez, Toribio",
+   "start": "2026-12-20T15:00:00-05:00",
+   "end": "2026-12-20T23:00:00-05:00",
+   "venue": "Nowadays",
+   "address": "56-06 Cooper Ave, Ridgewood",
+   "url": "https://ra.co/events/2577416",
+   "source": "Resident Advisor",
+   "near": "~20 min subway",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "Shelter: A Trip Down Memory Lane — Timmy Regisford",
+   "start": "2026-12-20T15:00:00-05:00",
+   "end": "2026-12-21T00:00:00-05:00",
+   "venue": "public records",
+   "address": "233 Butler St, Brooklyn",
+   "url": "https://ra.co/events/2578754",
+   "source": "Resident Advisor",
+   "near": "~15 min subway",
    "category": "DJ / Parties"
   },
   {
