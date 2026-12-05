@@ -41,7 +41,10 @@ SOURCES = [
     # residential pool (SCRAPERAPI_KEY env var, from GitHub Actions secret).
     # Free tier = 1000 credits/mo; each weekly refresh uses ~50-100.
     dict(name='Dice', url='https://api.dice.fm/unlogged_discovery/events', kind='dice'),
-    dict(name='Posh', url='https://posh.vip/explore/new-york-city', kind='posh'),
+    # Posh: from_posh exists but Posh's explore URL returns 404 even through
+    # ScraperAPI's residential pool. Keeping the parser code for a future
+    # investigation; not registered here so it doesn't noisy-fail each week.
+    # dict(name='Posh', url='https://posh.vip/explore/new-york-city', kind='posh'),
 ]
 DONYC_DAYS = 14   # days ahead to read
 DONYC_PAGES = 15  # pages per day at most (20 events a page, city-wide)
