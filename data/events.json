@@ -1,5 +1,5 @@
 {
- "built": "2026-12-04T22:07-05:00",
+ "built": "2026-12-04T22:13-05:00",
  "sources_ok": [
   "Bowery Ballroom",
   "Mercury Lounge",
@@ -10,17 +10,6 @@
   "Dice"
  ],
  "events": [
-  {
-   "name": "Foxtail’s Holiday Hideaway",
-   "start": "2026-12-04T17:00:00-05:00",
-   "end": "2026-12-04T23:30:00-05:00",
-   "venue": "Arlo Hotel Soho",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/4/foxtail-s-holiday-hideaway-tickets",
-   "source": "DoNYC",
-   "near": "SoHo",
-   "category": "DJ / Parties"
-  },
   {
    "name": "Reggaeton on Houston - Latin & Reggaeton Party NYC",
    "start": "2026-12-04T17:00:00-05:00",
@@ -44,39 +33,6 @@
    "category": "DJ / Parties"
   },
   {
-   "name": "Salsa Groove: Dance Class & Happy Hour",
-   "start": "2026-12-04T18:00:00-05:00",
-   "end": "2026-12-04T23:00:00-05:00",
-   "venue": "SOB's",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/4/salsa-groove-dance-class-happy-hour-tickets",
-   "source": "DoNYC",
-   "near": "SoHo",
-   "category": "Music"
-  },
-  {
-   "name": "The Descendant",
-   "start": "2026-12-04T18:00:00-05:00",
-   "end": "2026-12-04T19:30:00-05:00",
-   "venue": "Italian American Museum",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/4/the-descendant-tickets",
-   "source": "DoNYC",
-   "near": "Little Italy",
-   "category": "Comedy"
-  },
-  {
-   "name": "Lower East Stories",
-   "start": "2026-12-04T18:30:00-05:00",
-   "end": "2026-12-04T20:00:00-05:00",
-   "venue": "P&T Knitwear Books & Podcasts",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/4/lower-east-stories-tickets",
-   "source": "DoNYC",
-   "near": "Chinatown",
-   "category": "Comedy"
-  },
-  {
    "name": "One Record At A Time w/ Onakan Disko",
    "start": "2026-12-04T19:00:00-05:00",
    "end": "2026-12-04T23:00:00-05:00",
@@ -98,61 +54,6 @@
    "near": "2 min walk"
   },
   {
-   "name": "Shintaro Sakamoto",
-   "start": "2026-12-04T19:30:00-05:00",
-   "end": null,
-   "venue": "Webster Hall",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/4/shintaro-sakamoto-tickets",
-   "source": "DoNYC",
-   "near": "East Village",
-   "category": "Music"
-  },
-  {
-   "name": "The Current | Kamila Kay",
-   "start": "2026-12-04T19:30:00-05:00",
-   "end": null,
-   "venue": "Bowery Palace",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/4/the-current-kamila-kay-tickets",
-   "source": "DoNYC",
-   "near": "East Village",
-   "category": "Music"
-  },
-  {
-   "name": "Live Band Country Karaoke",
-   "start": "2026-12-04T20:00:00-05:00",
-   "end": null,
-   "venue": "Lucinda’s",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/4/live-band-country-karaoke-tickets",
-   "source": "DoNYC",
-   "near": "Alphabet City",
-   "category": "Music"
-  },
-  {
-   "name": "The Slipper Room Show!",
-   "start": "2026-12-04T20:00:00-05:00",
-   "end": null,
-   "venue": "The Slipper Room",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/4/the-slipper-room-show-tickets",
-   "source": "DoNYC",
-   "near": "East Village",
-   "category": "Burlesque"
-  },
-  {
-   "name": "New York Comedy Club Presents",
-   "start": "2026-12-04T20:00:00-05:00",
-   "end": null,
-   "venue": "NEW YORK COMEDY CLUB EAST VILLAGE",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/4/new-york-comedy-club-presents-tickets-NlRDVVa",
-   "source": "DoNYC",
-   "near": "East Village",
-   "category": "Comedy"
-  },
-  {
    "name": "Outer Heaven presents: AGELESS — AGELESS, DLR (nyc)",
    "start": "2026-12-04T20:00:00-05:00",
    "end": "2026-12-05T04:00:00-05:00",
@@ -172,105 +73,6 @@
    "url": "https://mercuryeastpresents.com/tm-event/toona-kingsland/",
    "source": "Mercury Lounge",
    "near": "4 min walk"
-  },
-  {
-   "name": "Trust The DJ w/ Blakito",
-   "start": "2026-12-04T21:00:00-05:00",
-   "end": null,
-   "venue": "Deluxx Fluxx",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/4/trust-the-dj-w-blakito-tickets",
-   "source": "DoNYC",
-   "near": "East Village",
-   "category": "Music"
-  },
-  {
-   "name": "Asssscat Ny",
-   "start": "2026-12-04T21:00:00-05:00",
-   "end": null,
-   "venue": "Upright Citizens Brigade (UCB)",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/4/asssscat-ny-tickets",
-   "source": "DoNYC",
-   "near": "East Village",
-   "category": "Comedy"
-  },
-  {
-   "name": "Joe McGinty & The Loser’s Lounge: ABBA",
-   "start": "2026-12-04T21:30:00-05:00",
-   "end": null,
-   "venue": "Joe's Pub",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/4/joe-mcginty-the-loser-s-lounge-abba-tickets-aepzrv5",
-   "source": "DoNYC",
-   "near": "NoHo",
-   "category": "Performing Arts"
-  },
-  {
-   "name": "Arguments and Grievances",
-   "start": "2026-12-04T21:30:00-05:00",
-   "end": null,
-   "venue": "Caveat",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/4/arguments-and-grievances-tickets",
-   "source": "DoNYC",
-   "near": "East Village",
-   "category": "Comedy"
-  },
-  {
-   "name": "La Sécurité, Yuvees",
-   "start": "2026-12-04T22:00:00-05:00",
-   "end": null,
-   "venue": "Night Club 101",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/4/la-securite-yuvees-tickets",
-   "source": "DoNYC",
-   "near": "Alphabet City",
-   "category": "Music"
-  },
-  {
-   "name": "Pop Off with DJ E.N",
-   "start": "2026-12-04T22:00:00-05:00",
-   "end": "2026-12-05T03:00:00-05:00",
-   "venue": "Club Cumming",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/4/pop-off-with-dj-e-n-tickets",
-   "source": "DoNYC",
-   "near": "Alphabet City",
-   "category": "LGBTQ+"
-  },
-  {
-   "name": "Friendsgiving with Cuffing Season",
-   "start": "2026-12-04T22:00:00-05:00",
-   "end": null,
-   "venue": "Deluxx Fluxx",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/4/friendsgiving-with-cuffing-season-tickets",
-   "source": "DoNYC",
-   "near": "East Village",
-   "category": "Music"
-  },
-  {
-   "name": "Detty December at SOB's",
-   "start": "2026-12-04T23:00:00-05:00",
-   "end": "2026-12-05T04:00:00-05:00",
-   "venue": "SOB's",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/4/detty-december-at-sob-s-tickets",
-   "source": "DoNYC",
-   "near": "SoHo",
-   "category": "Music"
-  },
-  {
-   "name": "Guest Event: Kit & Caboodle's Tropical Holiday Special.",
-   "start": "2026-12-04T23:30:00-05:00",
-   "end": null,
-   "venue": "The Slipper Room",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/4/guest-event-kit-caboodle-s-tropical-holiday-special-tickets",
-   "source": "DoNYC",
-   "near": "East Village",
-   "category": "Burlesque"
   },
   {
    "name": "Tea Time with Tom Peters",
