@@ -1,97 +1,54 @@
 {
- "built": "2026-12-04",
+ "built": "2026-12-05",
  "sources_ok": [
-  "The Lo-Down",
   "EV Grieve",
-  "The Village Sun"
+  "The Lo-Down",
+  "The Village Sun",
+  "Secret NYC"
  ],
- "sources_failed": [
-  "Bowery Boogie"
- ],
+ "sources_failed": [],
  "news": [
+  {
+   "title": "At Metrograph, a Japanese Christmas movie with younger readers in mind",
+   "url": "http://evgrieve.com/2026/12/at-metrograph-japanese-christmas-movie.html",
+   "source": "EV Grieve",
+   "date": "Sat Dec 5",
+   "blurb": "Metrograph is taking a different approach to making international films accessible to younger moviegoers. On Sunday, Dec. 13, at 11 a.m., the theater will premiere an Easy Reader Version of \" Rex: A Dinosaur's Story ,\"…"
+  },
+  {
+   "title": "The ‘Painted Village in the Sky’ is 2 hours from Manhattan: a technicolor Main Street, frozen waterfall views and an annual ice sculpture festival",
+   "url": "https://secretnyc.co/painted-village-sky-winter-technicolor-tannersville/",
+   "source": "Secret NYC",
+   "date": "Sat Dec 5",
+   "blurb": "Why Main Street looks like a paint box Winter hiking, skiing and snow tubing Where to eat and stay How to get there and what to time Don’t miss out! Follow us on Facebook, Instagram, and now on WhatsApp, too! See also:…"
+  },
+  {
+   "title": "A Katinka sidewalk sale today on 9th Street",
+   "url": "http://evgrieve.com/2026/12/a-katinka-sidewalk-sale-today-on-9th.html",
+   "source": "EV Grieve",
+   "date": "Sat Dec 5",
+   "blurb": "Photo from 2024 A familiar presence returns to Ninth Street today as Katinka hosts another sidewalk sale outside its former home at 303 E. Ninth St., just east of Second Avenue. The sale runs from 2 to 5:30 p.m., with…"
+  },
+  {
+   "title": "Tucked in a snowy valley 2.5 hours from NYC, this 1898 lodge feels like a Nordic retreat — with outdoor cedar tubs & an Estonian sauna",
+   "url": "https://secretnyc.co/tucked-snowy-valley-2-5-hours-nyc-1898-nordic-estonian/",
+   "source": "Secret NYC",
+   "date": "Sat Dec 5",
+   "blurb": "Step onto your private wooden deck in the middle of a Catskills snowfall, lift the cover off a steaming cedar soaking tub, and listen to an icy mountain creek rush past 200 acres of silent pine forest. At Urban Cowboy…"
+  },
+  {
+   "title": "America’s ‘Little Finland’ has steaming canal-side saunas, warm cardamom bakeries, and a midwinter festival straight out of Helsinki",
+   "url": "https://secretnyc.co/hancock-michigan-little-finland-getaway/",
+   "source": "Secret NYC",
+   "date": "Sat Dec 5",
+   "blurb": "The post America’s ‘Little Finland’ has steaming canal-side saunas, warm cardamom bakeries, and a midwinter festival straight out of Helsinki appeared first on Secret NYC ."
+  },
   {
    "title": "An EVG Friday-at-5 record of the year: PISS",
    "url": "http://evgrieve.com/2026/12/an-evg-friday-at-5-record-of-year-piss.html",
    "source": "EV Grieve",
    "date": "Fri Dec 4",
    "blurb": "This month ( December! ), we'll devote our longstanding Fridays-at-5 video series to a few of our favorite records from 2026. First up, the Vancouver, B.C.-based genre-bending PISS with the you made me / skin on linen…"
-  },
-  {
-   "title": "Remembering John Roman: A memorial Saturday at Bin 141",
-   "url": "http://evgrieve.com/2026/12/remembering-john-roman-memorial.html",
-   "source": "EV Grieve",
-   "date": "Fri Dec 4",
-   "blurb": "Reporting by Stacie Joy Photo courtesy of @bin141eastvillage Friends and neighbors will gather tomorrow (Saturday) evening at Bin 141 on Avenue A and Third Street to remember John Roman, the longtime East Village…"
-  },
-  {
-   "title": "How would you spend $1 million to improve the neighborhood?",
-   "url": "http://evgrieve.com/2026/12/how-would-you-spend-1-million-to.html",
-   "source": "EV Grieve",
-   "date": "Fri Dec 4",
-   "blurb": "City Council Member Harvey Epstein is seeking ideas from the community on how to spend $1 million in city funds to improve District 2. As part of the participatory budgeting process, Epstein's office is hosting an…"
-  },
-  {
-   "title": "On St. Mark's Place, 2 Bros. Pizza raised its price for a slice from $1.50 to $2.50",
-   "url": "http://evgrieve.com/2026/12/on-st-marks-place-2-bros-pizza-raised.html",
-   "source": "EV Grieve",
-   "date": "Fri Dec 4",
-   "blurb": "Photo by Steven While passing the original 2 Bros. Pizza on St. Mark's Place last night, we witnessed a moment of slice-price sticker shock. A young man, looking bewildered by the signage, asked someone standing nearby…"
-  },
-  {
-   "title": "Signage alert: Headroom on 9th Street",
-   "url": "http://evgrieve.com/2026/12/signage-alert-headroom-on-9th-street.html",
-   "source": "EV Grieve",
-   "date": "Fri Dec 4",
-   "blurb": "Photos by Stacie Joy Signage is up for Headroom , an audio post-production studio moving from its longtime home on East 26th Street to Ninth Street between Avenue A and First Avenue. In business since 1997, Headroom…"
-  },
-  {
-   "title": "Sun sets on Miami Convenience",
-   "url": "http://evgrieve.com/2026/12/sun-sets-on-miami-convenience.html",
-   "source": "EV Grieve",
-   "date": "Fri Dec 4",
-   "blurb": "Photos by Stacie Joy Miami Convenience has closed at 106 Avenue B between Sixth Street and Seventh Street... rather abruptly, too, given the state of the interior... The shop opened in February... with new ownership…"
-  },
-  {
-   "title": "Thursday's parting shot",
-   "url": "http://evgrieve.com/2026/12/thursdays-parting-shot.html",
-   "source": "EV Grieve",
-   "date": "Thu Dec 3",
-   "blurb": "Always a favorite view from Tompkins Square Park..."
-  },
-  {
-   "title": "A call for East Village designers to come together",
-   "url": "http://evgrieve.com/2026/12/a-call-for-east-village-designers-to.html",
-   "source": "EV Grieve",
-   "date": "Thu Dec 3",
-   "blurb": "A group of East Village designers is looking to establish a neighborhood design collective ahead of NYCxDESIGN , the city's annual design festival taking place next May 13-20. Industrial and interior designer Harry…"
-  },
-  {
-   "title": "New murals mark a new chapter for the former CHARAS-El Bohío community center",
-   "url": "http://evgrieve.com/2026/12/new-murals-mark-new-chapter-for-former.html",
-   "source": "EV Grieve",
-   "date": "Thu Dec 3",
-   "blurb": "Photos and reporting by Stacie Joy Community leaders, artists, and neighborhood residents gathered yesterday outside the former P.S. 64/CHARAS-El Bohío community center to unveil five murals on the historic property on…"
-  },
-  {
-   "title": "Storefront signage comes and goes at 99 2nd Avenue",
-   "url": "http://evgrieve.com/2026/12/storefront-signage-comes-and-goes-at-99.html",
-   "source": "EV Grieve",
-   "date": "Thu Dec 3",
-   "blurb": "Workers removed the Calexico signage from 99 Second Ave. between Fifth Street and Sixth Street yesterday ... revealing some recent ghost signage in the process. ( Thanks to EVG reader Ben Lebovitz for the photo! ) A few…"
-  },
-  {
-   "title": "Wednesday's parting playlist",
-   "url": "http://evgrieve.com/2026/12/wednesdays-parting-playlist.html",
-   "source": "EV Grieve",
-   "date": "Wed Dec 2",
-   "blurb": "Spotify Wrapped 2026 is officially out today ... a holy day of obligation to overshare. An EVG reader passed along their top playlists, and we were delighted to see EVG Loves Key Food edge out \"cleaning dance party 🙌\"…"
-  },
-  {
-   "title": "A deep dive with the new owner of Gotham Divers",
-   "url": "http://evgrieve.com/2026/12/a-deep-dive-with-new-owner-of-gotham.html",
-   "source": "EV Grieve",
-   "date": "Wed Dec 2",
-   "blurb": "Photos and interview by Stacie Joy After 25 years in education, Robert Getz is embarking on a different kind of teaching adventure as the new owner of Gotham Divers , the longtime scuba diving shop on Fourth Street…"
   }
  ]
 }
