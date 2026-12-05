@@ -1,5 +1,5 @@
 {
- "built": "2026-12-04T22:20-05:00",
+ "built": "2026-12-04T22:27-05:00",
  "sources_ok": [
   "Bowery Ballroom",
   "Mercury Lounge",
@@ -273,6 +273,17 @@
    "category": "Burlesque"
   },
   {
+   "name": "Crash Course: East Coast Club with SYD — Syd (US)",
+   "start": "2026-12-05T13:00:00-05:00",
+   "end": "2026-12-05T16:00:00-05:00",
+   "venue": "Silence Please",
+   "address": "132 Bowery Floor 2, New York, NY 10013",
+   "url": "https://ra.co/events/2592928",
+   "source": "Resident Advisor",
+   "near": "",
+   "category": "DJ / Parties"
+  },
+  {
    "name": "Tea Time with Tom Peters",
    "start": "2026-12-05T13:00:00-05:00",
    "end": "2026-12-05T16:00:00-05:00",
@@ -293,17 +304,6 @@
    "source": "DoNYC",
    "near": "East Village",
    "category": "Comedy"
-  },
-  {
-   "name": "Crash Course: East Coast Club with SYD — Syd (US)",
-   "start": "2026-12-05T15:00:00-05:00",
-   "end": "2026-12-05T18:00:00-05:00",
-   "venue": "Silence Please",
-   "address": "132 Bowery Floor 2, New York, NY 10013",
-   "url": "https://ra.co/events/2592928",
-   "source": "Resident Advisor",
-   "near": "",
-   "category": "DJ / Parties"
   },
   {
    "name": "Romy & Michele's Afternoon Tea Dance",
