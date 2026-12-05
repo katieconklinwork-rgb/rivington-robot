@@ -1,12 +1,13 @@
-"""Gather hyperlocal LES/East Village news for the weekly roundup.
+"""Gather hyperlocal LES/East Village news for the Herald.
 
 Usage: python3 tools/refresh/news.py [out=data/news.json]
 
-Pulls the RSS feeds of four local blogs (The Lo-Down, EV Grieve,
-Bowery Boogie, The Village Sun), keeps posts from the last ~7 days,
-and writes a short list with title, url, source, date and blurb.
+Pulls the RSS feeds of several local blogs, keeps posts from the last ~5
+days, and writes a short list with title, url, source, date and blurb.
 Each source is tried on its own; one that fails is skipped and named
-in the file so the rest still come through.
+in the file so the rest still come through. The output is capped at
+PER_SOURCE items per source so one high-volume blog (EV Grieve posts
+multiple times a day) can't drown out the quieter ones.
 """
 import datetime as dt, html, json, re, sys, urllib.request, xml.etree.ElementTree as ET
 from zoneinfo import ZoneInfo
@@ -14,15 +15,20 @@ from zoneinfo import ZoneInfo
 OUT = sys.argv[1] if len(sys.argv) > 1 else 'data/news.json'
 NY = ZoneInfo('America/New_York')
 NOW = dt.datetime.now(NY)
-DAYS = 8  # a little slack past 7 so items on the edge still make it in
-UA = 'Mozilla/5.0 (compatible; RivingtonRobot/1.0; weekly neighborhood roundup)'
+DAYS = 5  # short window keeps the Herald fresh when it runs daily
+PER_SOURCE = 3  # max items per source after sorting, to force diversity
+TOTAL_CAP = 15
+UA = 'Mozilla/5.0 (compatible; RivingtonRobot/1.0; LES news aggregator)'
 
 SOURCES = [
-    dict(name='The Lo-Down',    url='https://www.thelodownny.com/leslog/feed'),
-    dict(name='EV Grieve',      url='https://evgrieve.com/feeds/posts/default?alt=rss'),
-    dict(name='Bowery Boogie',  url='https://www.boweryboogie.com/feed/'),
+    dict(name='EV Grieve',       url='https://evgrieve.com/feeds/posts/default?alt=rss'),
+    dict(name='The Lo-Down',     url='https://www.thelodownny.com/leslog/feed'),
     dict(name='The Village Sun', url='https://thevillagesun.com/feed'),
+    dict(name='Secret NYC',      url='https://secretnyc.co/feed/'),
 ]
+# Dropped since the 2026 check: Bowery Boogie retired, Jeremiah's Vanishing NY
+# stopped updating in 2021, Bedford + Bowery stopped 2021. The hyperlocal LES
+# blog scene has thinned out.
 
 
 def get(url):
@@ -142,10 +148,18 @@ def main():
         except Exception as e:  # network blip, 403, bad XML — skip but keep going
             failed.append(src['name'])
             print(src['name'], 'FAIL', repr(e))
-    # newest first, then take up to 12 across all sources — enough for a weekly
-    # read without overwhelming the roundup page.
+    # Diversity-cap per source: sort by date, keep at most PER_SOURCE newest
+    # per source, then re-sort by date and cap at TOTAL_CAP overall. Stops a
+    # high-volume source (EV Grieve) from swamping the Herald.
     everything.sort(key=lambda r: r['date_iso'], reverse=True)
-    trimmed = everything[:12]
+    by_source = {}
+    for r in everything:
+        by_source.setdefault(r['source'], []).append(r)
+    diversified = []
+    for src_name, rows in by_source.items():
+        diversified.extend(rows[:PER_SOURCE])
+    diversified.sort(key=lambda r: r['date_iso'], reverse=True)
+    trimmed = diversified[:TOTAL_CAP]
     for r in trimmed:
         r.pop('date_iso', None)
     out = {'built': NOW.date().isoformat(), 'sources_ok': ok, 'sources_failed': failed, 'news': trimmed}

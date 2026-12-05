@@ -1,0 +1,42 @@
+name: Daily news (Herald) refresh
+
+# Runs every morning at 6 AM New York time (11:00 UTC; 7 AM in summer),
+# pulls fresh LES/EV blog posts into data/news.json, and commits the
+# change straight to main. No PR — news is low-stakes and the churn is
+# small, so merging through a PR every day would be noise.
+#
+# Also triggerable via workflow_dispatch.
+on:
+  schedule:
+    - cron: '0 11 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-news
+  cancel-in-progress: false
+
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Refresh news
+        run: python3 tools/refresh/news.py data/news.json
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- data/news.json; then
+            echo "No news changes."
+            exit 0
+          fi
+          git config user.name "Rivington Robot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/news.json
+          git commit -m "Daily Herald refresh: $(TZ=America/New_York date '+%b %-d')"
+          git push origin HEAD:main
