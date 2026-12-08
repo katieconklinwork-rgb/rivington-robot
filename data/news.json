@@ -1,54 +1,34 @@
 {
- "built": "2026-12-06",
+ "built": "2026-12-07",
  "sources_ok": [
   "EV Grieve",
   "The Lo-Down",
-  "The Village Sun",
+  "The Village Sun"
+ ],
+ "sources_failed": [
   "Secret NYC"
  ],
- "sources_failed": [],
  "news": [
   {
-   "title": "Inside The Rabbit Books and Bar in NYC’s East Village",
-   "url": "https://secretnyc.co/inside-the-rabbit-books-and-bar-in-nycs-east-village/",
-   "source": "Secret NYC",
-   "date": "Sun Dec 6",
-   "blurb": "The post Inside The Rabbit Books and Bar in NYC’s East Village appeared first on Secret NYC ."
-  },
-  {
-   "title": "EV Grieve's East Village Week in Review",
-   "url": "http://evgrieve.com/2026/12/ev-grieves-east-village-week-in-review.html",
+   "title": "A bookstore, a bar and a place for debate: A Q&A with the founders of Partisan",
+   "url": "http://evgrieve.com/2026/12/a-bookstore-bar-and-place-for-debate-q.html",
    "source": "EV Grieve",
-   "date": "Sun Dec 6",
-   "blurb": "Posts this past week include (with a photo from Avenue D near 10th Street)... • East Village resident dies after hit-and-run on the Lower East Side ( Dec. 1 ... Dec. 4 ) • CB3 backs Tompkins Square Park recreation…"
+   "date": "Mon Dec 7",
+   "blurb": "Photos and interview by Stacie Joy The East Village's bookstore renaissance continues, with another addition in the works for Avenue C. Partisan, a combination bookstore, café, bar, event space and lending library, is…"
   },
   {
-   "title": "The fourth-generation family behind Japan’s Michelin-listed Fukiya Ryokan is opening a Greenwich Village bathhouse that bans talking in the sauna and baths, with 90-minute visits from $65",
-   "url": "https://secretnyc.co/silent-japanese-bathhouse-greenwich-village-furoya/",
-   "source": "Secret NYC",
-   "date": "Sun Dec 6",
-   "blurb": "Silence in the water, conversation in the lounge A ryokan family behind the doors How to get in early Don’t miss out! Follow us on Facebook, Instagram, and now on WhatsApp, too! See also: The 16 most festive things to…"
-  },
-  {
-   "title": "Reminder: Tree and menorah lightings today in Tompkins Square Park",
-   "url": "http://evgrieve.com/2026/12/reminder-tree-and-menorah-lightings.html",
+   "title": "All aboard for flat-pan barbecue at The Station",
+   "url": "http://evgrieve.com/2026/12/all-aboard-for-flat-pan-barbecue-at.html",
    "source": "EV Grieve",
-   "date": "Sun Dec 6",
-   "blurb": "The 35th annual holiday tree lighting in Tompkins Square Park takes place today (Sunday, Dec. 6) from 5-6 p.m. This will be the first lighting without the event's founder, Albert Fabozzi, who died in May at age 85 .…"
+   "date": "Mon Dec 7",
+   "blurb": "The Station, a Northeastern Chinese barbecue restaurant with a Flushing location, is opening an outpost at 24 St. Mark's Place between Second Avenue and Third Avenue. The Flushing location features an interior…"
   },
   {
-   "title": "This stunning Nordic spa 90-minutes from NYC unveils a $22M expansion next week — doubling in size with a steaming thermal lazy river in the snow & Epsom salt floatation baths",
-   "url": "https://secretnyc.co/stunning-nordic-spa-90-minute-flight-nyc-unveils-22m-epsom/",
-   "source": "Secret NYC",
-   "date": "Sun Dec 6",
-   "blurb": "Imagine drifting weightlessly through steaming, mineral-rich water as snow falls silently through towering Laurentian pines—without ever swimming a stroke. Starting Tuesday, December 9, 2026, that exact winter daydream…"
-  },
-  {
-   "title": "Saturday's parting shot",
-   "url": "http://evgrieve.com/2026/12/saturdays-parting-shot.html",
+   "title": "Developing story: A photo booth storefront comes into view on 10th Street",
+   "url": "http://evgrieve.com/2026/12/developing-story-photo-booth-storefront.html",
    "source": "EV Grieve",
-   "date": "Sat Dec 5",
-   "blurb": "Photo by Stacie Joy Noted, on Second Avenue at St. Mark's Place..."
+   "date": "Mon Dec 7",
+   "blurb": "Photo by Steven Renovations continue at 159 Second Ave. at 10th Street, where a photo booth-focused storefront is in development. As seen in the photo above, a vintage-style photo booth is now in place at the storefront…"
   }
  ]
 }
