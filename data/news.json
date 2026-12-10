@@ -1,34 +1,54 @@
 {
- "built": "2026-12-08",
+ "built": "2026-12-09",
  "sources_ok": [
   "EV Grieve",
   "The Lo-Down",
-  "The Village Sun"
- ],
- "sources_failed": [
+  "The Village Sun",
   "Secret NYC"
  ],
+ "sources_failed": [],
  "news": [
   {
-   "title": "From Tompkins Square Park to the stage at La MaMa",
-   "url": "http://evgrieve.com/2026/12/from-tompkins-square-park-to-stage-at.html",
-   "source": "EV Grieve",
-   "date": "Tue Dec 8",
-   "blurb": "Photos and story by Stacie Joy A Tompkins Square Park playground provides the setting for a new play by longtime East Village resident Andy Bragen. \" To the Playground ,\" directed by Carolyn Cantor, is making its world…"
+   "title": "Brooklyn Brewery’s huge new Williamsburg home opens New Year’s Eve with a DJ dance party, champagne toast and $2 beers",
+   "url": "https://secretnyc.co/brooklyn-brewery-new-home-1-wythe-avenue-opening-new-years-eve/",
+   "source": "Secret NYC",
+   "date": "Wed Dec 9",
+   "blurb": "Four months after pouring its last beer on North 11th Street, Brooklyn Brewery is ready to open the doors to its new Williamsburg home, and it’s going big. The brewery’s new space at 1 Wythe Avenue, just four blocks…"
   },
   {
-   "title": "Pookie Bakery bringing its cookies to 1st Avenue",
-   "url": "http://evgrieve.com/2026/12/pookie-bakery-bringing-its-cookies-to.html",
-   "source": "EV Grieve",
-   "date": "Tue Dec 8",
-   "blurb": "Photo by Steven The recently closed SKWR space at 137 First Ave. between St. Mark's Place and Ninth Street won't be vacant for long. Workers are renovating the interior, where the Pookie Bakery name is now visible. The…"
+   "title": "This $68 winter train ride from NYC takes you 460 miles straight to an ice-covered Niagara Falls — passing snowy wine country, Hudson River towns, & frozen gorges",
+   "url": "https://secretnyc.co/scenic-winter-train-nyc-to-niagara-falls-amtrak-maple-leaf/",
+   "source": "Secret NYC",
+   "date": "Wed Dec 9",
+   "blurb": "A front row seat to rolling Hudson Valley hills, snowy wine country, and the shimmering waters of Lake Ontario Pro tip: If you’re only riding to the U.S. side of Niagara Falls, you don’t need a passport. If you plan to…"
   },
   {
-   "title": "The medium was the message on 3rd Street",
-   "url": "http://evgrieve.com/2026/12/the-medium-was-message-on-3rd-street.html",
+   "title": "From favorite Rochester Italian restaurants to opening for John Legend: How New York made singer Austin Giorgio",
+   "url": "https://secretnyc.co/austin-giorgio-interview-rochester-new-york/",
+   "source": "Secret NYC",
+   "date": "Wed Dec 9",
+   "blurb": "Before making the move to Nashville, crooner and singer-songwriter Austin Giorgio built a musical foundation rooted in the quiet freedom of upstate New York and the electric energy of Manhattan. Growing up in Rochester,…"
+  },
+  {
+   "title": "Updated: Holiday shopping at Howl! Arts",
+   "url": "http://evgrieve.com/2026/12/holiday-shopping-at-howl-arts.html",
    "source": "EV Grieve",
-   "date": "Tue Dec 8",
-   "blurb": "EVG reader Felton Davis reports that a city marshal has taken possession of the storefront housing Psychic Readings by Samantha at 60 E. Third St. between First Avenue and Second Avenue. The business had been here for…"
+   "date": "Wed Dec 9",
+   "blurb": "The HOWLiDAY pop-up shop at Howl! Arts kicks off today (Dec. 9!) and runs through Sunday. This year's sale includes a selection of vinyl records in near-mint condition and a dozen different rare posters, all available…"
+  },
+  {
+   "title": "Not even a federal fraud indictment can stop SantaCon from returning this Saturday",
+   "url": "http://evgrieve.com/2026/12/not-even-federal-fraud-indictment-can.html",
+   "source": "EV Grieve",
+   "date": "Wed Dec 9",
+   "blurb": "Photo from 2024 by Stacie Joy Apparently, not even a federal fraud indictment can end SantaCon. The annual bar crawl returns to NYC this Saturday (Dec. 12) from 9 a.m. to 9 p.m., albeit under new management following…"
+  },
+  {
+   "title": "Partial reveal at 220 E. 9th St.",
+   "url": "http://evgrieve.com/2026/12/partial-reveal-at-220-e-9th-st.html",
+   "source": "EV Grieve",
+   "date": "Wed Dec 9",
+   "blurb": "Workers have removed the construction netting from 220 E. Ninth St., an 18-unit luxury condoplex in the works here at the former Little Man Parking garage (aka LaSalle Parking) between Second Avenue and Third Avenue...…"
   }
  ]
 }
