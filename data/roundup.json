@@ -1,116 +1,116 @@
 {
- "edition": "2026-12-04",
+ "edition": "2026-12-13",
  "new_count": 0,
  "gone_count": 0,
  "new": [],
  "gone": [],
  "events": [
   {
+   "name": "Doubleheader: Tommy Phillips x Cam Stockman",
+   "start": "2026-12-13T14:00:00-05:00",
+   "end": "2026-12-13T22:00:00-05:00",
+   "venue": "Superior Ingredients",
+   "address": "",
+   "url": "https://donyc.com/events/2026/12/13/doubleheader-tommy-phillips-x-cam-stockman-tickets",
+   "source": "DoNYC",
+   "near": "Williamsburg / Greenpoint",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "Tommy Phillips *Extended Set*",
+   "start": "2026-12-13T14:00:00-05:00",
+   "end": "2026-12-13T22:00:00-05:00",
+   "venue": "Superior Ingredients",
+   "address": "74 Wythe Avenue, Brooklyn, NY 11249",
+   "url": "https://ra.co/events/2538369",
+   "source": "Resident Advisor",
+   "near": "~10 min subway",
+   "category": "DJ / Parties"
+  },
+  {
    "name": "Foxtail’s Holiday Hideaway",
-   "start": "2026-12-04T17:00:00-05:00",
-   "end": "2026-12-04T23:30:00-05:00",
+   "start": "2026-12-13T17:00:00-05:00",
+   "end": "2026-12-13T23:30:00-05:00",
    "venue": "Arlo Hotel Soho",
    "address": "",
-   "url": "https://donyc.com/events/2026/12/4/foxtail-s-holiday-hideaway-tickets",
+   "url": "https://donyc.com/events/2026/12/13/foxtail-s-holiday-hideaway-tickets",
    "source": "DoNYC",
    "near": "SoHo",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "The Y2k Parrty- Can you hear me now? Classics Cocktail Bar",
+   "start": "2026-12-13T17:00:00-05:00",
+   "end": "2026-12-14T03:00:00-05:00",
+   "venue": "San Antonios",
+   "address": "247 Eldridge St, New York, NY 10002, US",
+   "url": "https://ra.co/events/2546086",
+   "source": "Resident Advisor",
+   "near": "",
    "category": "DJ / Parties"
   },
   {
    "name": "Reggaeton on Houston - Latin & Reggaeton Party NYC",
-   "start": "2026-12-04T17:00:00-05:00",
-   "end": "2026-12-05T03:00:00-05:00",
+   "start": "2026-12-13T17:00:00-05:00",
+   "end": "2026-12-14T03:00:00-05:00",
    "venue": "San Antonios",
    "address": "247 Eldridge St, New York, NY 10002, US",
-   "url": "https://ra.co/events/2549155",
+   "url": "https://ra.co/events/2549217",
    "source": "Resident Advisor",
    "near": "",
    "category": "DJ / Parties"
   },
   {
-   "name": "Medellin Fridays - Colombian Latin & Reggaeton Party NYC",
-   "start": "2026-12-04T17:00:00-05:00",
-   "end": "2026-12-05T03:00:00-05:00",
+   "name": "Body Heat — Parais, KirkatNight",
+   "start": "2026-12-13T17:00:00-05:00",
+   "end": "2026-12-13T23:59:00-05:00",
+   "venue": "Gabriela",
+   "address": "90 Wythe Ave, Brooklyn, NY 11249",
+   "url": "https://ra.co/events/2588762",
+   "source": "Resident Advisor",
+   "near": "~10 min subway",
+   "category": "DJ / Parties"
+  },
+  {
+   "name": "2-for-1 in San Juan - Latin Sunday Party at Reggaeton Bar San Antonios",
+   "start": "2026-12-13T17:00:00-05:00",
+   "end": "2026-12-14T02:00:00-05:00",
    "venue": "San Antonios",
    "address": "247 Eldridge St, New York, NY 10002, US",
-   "url": "https://ra.co/events/2531534",
+   "url": "https://ra.co/events/2450289",
    "source": "Resident Advisor",
    "near": "",
    "category": "DJ / Parties"
   },
   {
-   "name": "Salsa Groove: Dance Class & Happy Hour",
-   "start": "2026-12-04T18:00:00-05:00",
-   "end": "2026-12-04T23:00:00-05:00",
-   "venue": "SOB's",
+   "name": "New York City Lights Holiday Cocoa Cruise",
+   "start": "2026-12-13T17:45:00-05:00",
+   "end": "2026-12-13T19:15:00-05:00",
+   "venue": "Chelsea Piers",
    "address": "",
-   "url": "https://donyc.com/events/2026/12/4/salsa-groove-dance-class-happy-hour-tickets",
+   "url": "https://donyc.com/events/2026/12/13/new-york-city-lights-holiday-cocoa-cruise-tickets",
    "source": "DoNYC",
-   "near": "SoHo",
-   "category": "Music"
+   "near": "Chelsea",
+   "category": "Other/Fun/Deals"
   },
   {
-   "name": "Lower East Stories",
-   "start": "2026-12-04T18:30:00-05:00",
-   "end": "2026-12-04T20:00:00-05:00",
-   "venue": "P&T Knitwear Books & Podcasts",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/4/lower-east-stories-tickets",
-   "source": "DoNYC",
-   "near": "Chinatown",
-   "category": "Comedy"
-  },
-  {
-   "name": "One Record At A Time w/ Onakan Disko",
-   "start": "2026-12-04T19:00:00-05:00",
-   "end": "2026-12-04T23:00:00-05:00",
-   "venue": "Colbo Next Door",
-   "address": "50 Allen St, New York, NY 10002, USA",
-   "url": "https://ra.co/events/2575202",
+   "name": "Weird Science with Jon K, Maroje T, Amourette",
+   "start": "2026-12-13T18:00:00-05:00",
+   "end": "2026-12-14T01:00:00-05:00",
+   "venue": "Nightmoves",
+   "address": "295 grand street, brooklyn ny 11211",
+   "url": "https://ra.co/events/2581178",
    "source": "Resident Advisor",
    "near": "",
    "category": "DJ / Parties"
   },
   {
-   "name": "Live Band Country Karaoke",
-   "start": "2026-12-04T20:00:00-05:00",
-   "end": null,
-   "venue": "Lucinda’s",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/4/live-band-country-karaoke-tickets",
-   "source": "DoNYC",
-   "near": "Alphabet City",
-   "category": "Music"
-  },
-  {
-   "name": "The Slipper Room Show!",
-   "start": "2026-12-04T20:00:00-05:00",
-   "end": null,
-   "venue": "The Slipper Room",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/4/the-slipper-room-show-tickets",
-   "source": "DoNYC",
-   "near": "East Village",
-   "category": "Burlesque"
-  },
-  {
-   "name": "New York Comedy Club Presents",
-   "start": "2026-12-04T20:00:00-05:00",
-   "end": null,
-   "venue": "NEW YORK COMEDY CLUB EAST VILLAGE",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/4/new-york-comedy-club-presents-tickets-NlRDVVa",
-   "source": "DoNYC",
-   "near": "East Village",
-   "category": "Comedy"
-  },
-  {
-   "name": "Outer Heaven presents: AGELESS — AGELESS, DLR (nyc)",
-   "start": "2026-12-04T20:00:00-05:00",
-   "end": "2026-12-05T04:00:00-05:00",
-   "venue": "Outer Heaven",
-   "address": "191 Chrystie Street, New York, NY 10002",
-   "url": "https://ra.co/events/2578668",
+   "name": "Latin Music Concert in Brooklyn – Juan Gabriel & Rocío Dúrcal",
+   "start": "2026-12-13T18:00:00-05:00",
+   "end": "2026-12-13T23:00:00-05:00",
+   "venue": "Viva Toro Nightclub",
+   "address": "Viva Toro - 987 Grand Street",
+   "url": "https://ra.co/events/2603695",
    "source": "Resident Advisor",
    "near": "",
    "category": "DJ / Parties"
@@ -118,88 +118,46 @@
  ],
  "news": [
   {
-   "title": "An EVG Friday-at-5 record of the year: PISS",
-   "url": "http://evgrieve.com/2026/12/an-evg-friday-at-5-record-of-year-piss.html",
+   "title": "SantaCon in the East Village: Less mayhem, more 'No Santa' signs.",
+   "url": "http://evgrieve.com/2026/12/santacon-in-east-village-less-mayhem.html",
    "source": "EV Grieve",
-   "date": "Fri Dec 4",
-   "blurb": "This month ( December! ), we'll devote our longstanding Fridays-at-5 video series to a few of our favorite records from 2026. First up, the Vancouver, B.C.-based genre-bending PISS with the you made me / skin on linen…"
+   "date": "Sun Dec 13",
+   "blurb": "Photos and reporting by Stacie Joy By SantaCon standards, Saturday was relatively subdued in the East Village. During several hours of making the rounds yesterday, we found many bars — including some on the official…"
   },
   {
-   "title": "Remembering John Roman: A memorial Saturday at Bin 141",
-   "url": "http://evgrieve.com/2026/12/remembering-john-roman-memorial.html",
-   "source": "EV Grieve",
-   "date": "Fri Dec 4",
-   "blurb": "Reporting by Stacie Joy Photo courtesy of @bin141eastvillage Friends and neighbors will gather tomorrow (Saturday) evening at Bin 141 on Avenue A and Third Street to remember John Roman, the longtime East Village…"
+   "title": "America’s ‘Little Iceland’ is a 2-hour trip from NYC; inside, a boutique hotel spa offers private infrared sauna suites for two and cold rain showers from $100",
+   "url": "https://secretnyc.co/astraea-spa-longfellow-portland-maine-iceland/",
+   "source": "Secret NYC",
+   "date": "Sun Dec 13",
+   "blurb": "If you are looking for the ultimate winter wellness escape outside the city, we have good news! Tucked inside America’s ‘Little Iceland’ is a serene boutique spa that just unveiled an expanded menu of facials, rituals,…"
   },
   {
-   "title": "How would you spend $1 million to improve the neighborhood?",
-   "url": "http://evgrieve.com/2026/12/how-would-you-spend-1-million-to.html",
+   "title": "EV Grieve's East Village Week in Review",
+   "url": "http://evgrieve.com/2026/12/ev-grieves-east-village-week-in-review_01451416751.html",
    "source": "EV Grieve",
-   "date": "Fri Dec 4",
-   "blurb": "City Council Member Harvey Epstein is seeking ideas from the community on how to spend $1 million in city funds to improve District 2. As part of the participatory budgeting process, Epstein's office is hosting an…"
+   "date": "Sun Dec 13",
+   "blurb": "Posts this past week included (with a construction photo from 50-64 Third Ave. by EVG reader Bettina)... • Remembering Michael Sean Edwards, a photographer who never stopped roaming ( Dec. 10 ) • A bookstore, a bar and…"
   },
   {
-   "title": "On St. Mark's Place, 2 Bros. Pizza raised its price for a slice from $1.50 to $2.50",
-   "url": "http://evgrieve.com/2026/12/on-st-marks-place-2-bros-pizza-raised.html",
+   "title": "DOT extends deadline for feedback on 3 Lower East Side Open Streets",
+   "url": "http://evgrieve.com/2026/12/dot-extends-deadline-for-feedback-on-3.html",
    "source": "EV Grieve",
-   "date": "Fri Dec 4",
-   "blurb": "Photo by Steven While passing the original 2 Bros. Pizza on St. Mark's Place last night, we witnessed a moment of slice-price sticker shock. A young man, looking bewildered by the signage, asked someone standing nearby…"
+   "date": "Sun Dec 13",
+   "blurb": "The NYC Department of Transportation is STILL seeking community feedback on three Open Streets corridors on the Lower East Side. The survey covers: • Orchard Street between Delancey and Grand Streets • Broome Street…"
   },
   {
-   "title": "Signage alert: Headroom on 9th Street",
-   "url": "http://evgrieve.com/2026/12/signage-alert-headroom-on-9th-street.html",
-   "source": "EV Grieve",
-   "date": "Fri Dec 4",
-   "blurb": "Photos by Stacie Joy Signage is up for Headroom , an audio post-production studio moving from its longtime home on East 26th Street to Ninth Street between Avenue A and First Avenue. In business since 1997, Headroom…"
+   "title": "Not Lake Placid, not Ithaca: Lake George is New York’s best small town for a family Christmas, ranked 21st in the US out of 2,286 towns",
+   "url": "https://secretnyc.co/lake-george-family-christmas-small-town/",
+   "source": "Secret NYC",
+   "date": "Sun Dec 13",
+   "blurb": "How Lake George scored Start with a sleigh ride Lights, sweaters and a heated igloo Two events to save for next year Don’t miss out! Follow us on Facebook, Instagram, and now on WhatsApp, too! See also: The 19 most…"
   },
   {
-   "title": "Sun sets on Miami Convenience",
-   "url": "http://evgrieve.com/2026/12/sun-sets-on-miami-convenience.html",
-   "source": "EV Grieve",
-   "date": "Fri Dec 4",
-   "blurb": "Photos by Stacie Joy Miami Convenience has closed at 106 Avenue B between Sixth Street and Seventh Street... rather abruptly, too, given the state of the interior... The shop opened in February... with new ownership…"
-  },
-  {
-   "title": "Thursday's parting shot",
-   "url": "http://evgrieve.com/2026/12/thursdays-parting-shot.html",
-   "source": "EV Grieve",
-   "date": "Thu Dec 3",
-   "blurb": "Always a favorite view from Tompkins Square Park..."
-  },
-  {
-   "title": "A call for East Village designers to come together",
-   "url": "http://evgrieve.com/2026/12/a-call-for-east-village-designers-to.html",
-   "source": "EV Grieve",
-   "date": "Thu Dec 3",
-   "blurb": "A group of East Village designers is looking to establish a neighborhood design collective ahead of NYCxDESIGN , the city's annual design festival taking place next May 13-20. Industrial and interior designer Harry…"
-  },
-  {
-   "title": "New murals mark a new chapter for the former CHARAS-El Bohío community center",
-   "url": "http://evgrieve.com/2026/12/new-murals-mark-new-chapter-for-former.html",
-   "source": "EV Grieve",
-   "date": "Thu Dec 3",
-   "blurb": "Photos and reporting by Stacie Joy Community leaders, artists, and neighborhood residents gathered yesterday outside the former P.S. 64/CHARAS-El Bohío community center to unveil five murals on the historic property on…"
-  },
-  {
-   "title": "Storefront signage comes and goes at 99 2nd Avenue",
-   "url": "http://evgrieve.com/2026/12/storefront-signage-comes-and-goes-at-99.html",
-   "source": "EV Grieve",
-   "date": "Thu Dec 3",
-   "blurb": "Workers removed the Calexico signage from 99 Second Ave. between Fifth Street and Sixth Street yesterday ... revealing some recent ghost signage in the process. ( Thanks to EVG reader Ben Lebovitz for the photo! ) A few…"
-  },
-  {
-   "title": "Wednesday's parting playlist",
-   "url": "http://evgrieve.com/2026/12/wednesdays-parting-playlist.html",
-   "source": "EV Grieve",
-   "date": "Wed Dec 2",
-   "blurb": "Spotify Wrapped 2026 is officially out today ... a holy day of obligation to overshare. An EVG reader passed along their top playlists, and we were delighted to see EVG Loves Key Food edge out \"cleaning dance party 🙌\"…"
-  },
-  {
-   "title": "A deep dive with the new owner of Gotham Divers",
-   "url": "http://evgrieve.com/2026/12/a-deep-dive-with-new-owner-of-gotham.html",
-   "source": "EV Grieve",
-   "date": "Wed Dec 2",
-   "blurb": "Photos and interview by Stacie Joy After 25 years in education, Robert Getz is embarking on a different kind of teaching adventure as the new owner of Gotham Divers , the longtime scuba diving shop on Fourth Street…"
+   "title": "Just 2 hours from NYC, America’s ‘Little Switzerland’ is a snowy Victorian village — with glass-dome mountain trains, Gilded Age mansions, & cozy inns",
+   "url": "https://secretnyc.co/americas-little-switzerland-jim-thorpe-pennsylvania/",
+   "source": "Secret NYC",
+   "date": "Sun Dec 13",
+   "blurb": "What sets Jim Thorpe apart from other Poconos towns is its dramatic verticality. Built directly into the steep walls of the Lehigh River Gorge, the town’s pastel storefronts, clock tower, and ornate Gilded Age estates…"
   }
  ]
 }
