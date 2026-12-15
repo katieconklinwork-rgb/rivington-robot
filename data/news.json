@@ -1,54 +1,34 @@
 {
- "built": "2026-12-13",
+ "built": "2026-12-15",
  "sources_ok": [
   "EV Grieve",
   "The Lo-Down",
-  "The Village Sun",
+  "The Village Sun"
+ ],
+ "sources_failed": [
   "Secret NYC"
  ],
- "sources_failed": [],
  "news": [
   {
-   "title": "SantaCon in the East Village: Less mayhem, more 'No Santa' signs.",
-   "url": "http://evgrieve.com/2026/12/santacon-in-east-village-less-mayhem.html",
+   "title": "Monday's parting shot",
+   "url": "http://evgrieve.com/2026/12/mondays-parting-shot.html",
    "source": "EV Grieve",
-   "date": "Sun Dec 13",
-   "blurb": "Photos and reporting by Stacie Joy By SantaCon standards, Saturday was relatively subdued in the East Village. During several hours of making the rounds yesterday, we found many bars — including some on the official…"
+   "date": "Mon Dec 14",
+   "blurb": "One of our favorite buildings this time of year... Fifth Street between First Avenue and Second Avenue..."
   },
   {
-   "title": "America’s ‘Little Iceland’ is a 2-hour trip from NYC; inside, a boutique hotel spa offers private infrared sauna suites for two and cold rain showers from $100",
-   "url": "https://secretnyc.co/astraea-spa-longfellow-portland-maine-iceland/",
-   "source": "Secret NYC",
-   "date": "Sun Dec 13",
-   "blurb": "If you are looking for the ultimate winter wellness escape outside the city, we have good news! Tucked inside America’s ‘Little Iceland’ is a serene boutique spa that just unveiled an expanded menu of facials, rituals,…"
-  },
-  {
-   "title": "EV Grieve's East Village Week in Review",
-   "url": "http://evgrieve.com/2026/12/ev-grieves-east-village-week-in-review_01451416751.html",
+   "title": "Chippy's Fish & Chips eyes an opening this week on 7th Street",
+   "url": "http://evgrieve.com/2026/12/chippys-fish-chips-eyes-opening-this.html",
    "source": "EV Grieve",
-   "date": "Sun Dec 13",
-   "blurb": "Posts this past week included (with a construction photo from 50-64 Third Ave. by EVG reader Bettina)... • Remembering Michael Sean Edwards, a photographer who never stopped roaming ( Dec. 10 ) • A bookstore, a bar and…"
+   "date": "Mon Dec 14",
+   "blurb": "Photos and reporting by Stacie Joy Chippy's Fish & Chips is getting ready to open this week at 21 E. Seventh St. between Second Avenue and Cooper Square. ( First mentioned here . ) As previously reported, Chippy's is…"
   },
   {
-   "title": "DOT extends deadline for feedback on 3 Lower East Side Open Streets",
-   "url": "http://evgrieve.com/2026/12/dot-extends-deadline-for-feedback-on-3.html",
+   "title": "Community update set for Wednesday on the former P.S. 64/CHARAS building",
+   "url": "http://evgrieve.com/2026/12/community-update-set-for-wednesday-on.html",
    "source": "EV Grieve",
-   "date": "Sun Dec 13",
-   "blurb": "The NYC Department of Transportation is STILL seeking community feedback on three Open Streets corridors on the Lower East Side. The survey covers: • Orchard Street between Delancey and Grand Streets • Broome Street…"
-  },
-  {
-   "title": "Not Lake Placid, not Ithaca: Lake George is New York’s best small town for a family Christmas, ranked 21st in the US out of 2,286 towns",
-   "url": "https://secretnyc.co/lake-george-family-christmas-small-town/",
-   "source": "Secret NYC",
-   "date": "Sun Dec 13",
-   "blurb": "How Lake George scored Start with a sleigh ride Lights, sweaters and a heated igloo Two events to save for next year Don’t miss out! Follow us on Facebook, Instagram, and now on WhatsApp, too! See also: The 19 most…"
-  },
-  {
-   "title": "Just 2 hours from NYC, America’s ‘Little Switzerland’ is a snowy Victorian village — with glass-dome mountain trains, Gilded Age mansions, & cozy inns",
-   "url": "https://secretnyc.co/americas-little-switzerland-jim-thorpe-pennsylvania/",
-   "source": "Secret NYC",
-   "date": "Sun Dec 13",
-   "blurb": "What sets Jim Thorpe apart from other Poconos towns is its dramatic verticality. Built directly into the steep walls of the Lehigh River Gorge, the town’s pastel storefronts, clock tower, and ornate Gilded Age estates…"
+   "date": "Mon Dec 14",
+   "blurb": "El Bohío Inc. , the nonprofit formed in January to help restore the former P.S. 64/CHARAS building, is hosting a community update this Wednesday evening (Dec. 16). The meeting will give residents an opportunity to hear…"
   }
  ]
 }
