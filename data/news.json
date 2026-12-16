@@ -3,32 +3,52 @@
  "sources_ok": [
   "EV Grieve",
   "The Lo-Down",
-  "The Village Sun"
- ],
- "sources_failed": [
+  "The Village Sun",
   "Secret NYC"
  ],
+ "sources_failed": [],
  "news": [
   {
-   "title": "Monday's parting shot",
-   "url": "http://evgrieve.com/2026/12/mondays-parting-shot.html",
+   "title": "Tuesday's parting shot",
+   "url": "http://evgrieve.com/2026/12/tuesdays-parting-shot_02046345490.html",
    "source": "EV Grieve",
-   "date": "Mon Dec 14",
-   "blurb": "One of our favorite buildings this time of year... Fifth Street between First Avenue and Second Avenue..."
+   "date": "Tue Dec 15",
+   "blurb": "Photo by Stacie Joy Checking out the Christmas lights outside 7B/Vazac's/Horseshoe Bar on Seventh Street and Avenue B. (It's a Winter Wonderland of decorations inside, too.)"
   },
   {
-   "title": "Chippy's Fish & Chips eyes an opening this week on 7th Street",
-   "url": "http://evgrieve.com/2026/12/chippys-fish-chips-eyes-opening-this.html",
-   "source": "EV Grieve",
-   "date": "Mon Dec 14",
-   "blurb": "Photos and reporting by Stacie Joy Chippy's Fish & Chips is getting ready to open this week at 21 E. Seventh St. between Second Avenue and Cooper Square. ( First mentioned here . ) As previously reported, Chippy's is…"
+   "title": "What stores are open on Christmas Day 2026 in NYC? Here’s where to shop on December 25",
+   "url": "https://secretnyc.co/stores-open-christmas-day-2026-nyc-shop-december-25/",
+   "source": "Secret NYC",
+   "date": "Tue Dec 15",
+   "blurb": "Christmas Day 2026 falls on Friday, December 25, and if you’re hoping to squeeze in one last shopping trip, you’ll want to plan ahead. Most major retailers and big-box stores across NYC—including Trader Joe’s, Whole…"
   },
   {
-   "title": "Community update set for Wednesday on the former P.S. 64/CHARAS building",
-   "url": "http://evgrieve.com/2026/12/community-update-set-for-wednesday-on.html",
+   "title": "For just $5.25, a 20-minute train from Grand Central takes you to NYC’s 35-year-old holiday train show, where model trains wind past nearly 200 landmarks made of bark, pinecones and cinnamon sticks",
+   "url": "https://secretnyc.co/nybg-holiday-train-show-2026/",
+   "source": "Secret NYC",
+   "date": "Tue Dec 15",
+   "blurb": "A miniature Brooklyn Bridge made of bark, a Radio City Music Hall built from seeds and twigs, and model trains chugging through it all inside a glowing Victorian-style glasshouse. Just 20 minutes from Grand Central, the…"
+  },
+  {
+   "title": "Hudson Valley’s largest open-air ice rink is just over an hour from NYC — with $5 admission, a carousel, & snow-dusted mountain views",
+   "url": "https://secretnyc.co/bear-mountain-ice-rink-hudson-valley-largest-open-air-ice-rink/",
+   "source": "Secret NYC",
+   "date": "Tue Dec 15",
+   "blurb": "Hudson Valley’s largest open-air rink with 360-degree winter views Forget skating in circles surrounded by towering skyscrapers–Bear Mountain Ice Rink unfolds completely in the open air. Nestled against Bear Mountain,…"
+  },
+  {
+   "title": "Keeping the Bowery beat alive with Marky Ramone and Jesse Diaz",
+   "url": "http://evgrieve.com/2026/12/keeping-bowery-beat-alive-with-marky.html",
    "source": "EV Grieve",
-   "date": "Mon Dec 14",
-   "blurb": "El Bohío Inc. , the nonprofit formed in January to help restore the former P.S. 64/CHARAS building, is hosting a community update this Wednesday evening (Dec. 16). The meeting will give residents an opportunity to hear…"
+   "date": "Tue Dec 15",
+   "blurb": "Photos and interview by Stacie Joy A year after launching the Bowery Beat Foundation, Ramones drummer Marky Ramone and Dark Matter Coffee founder and CEO Jesse Diaz have raised more than $25,000 to help both preserve…"
+  },
+  {
+   "title": "The first Dolliday without Dolly",
+   "url": "http://evgrieve.com/2026/12/the-first-dolliday-without-dolly.html",
+   "source": "EV Grieve",
+   "date": "Tue Dec 15",
+   "blurb": "Photos and story by Brienna Carter The first official Dolliday took place in 2015, a year after Em Miller and Kris Grey got the idea for a Dolly Parton-themed holiday party while watching her film \"A Smoky Mountain…"
   }
  ]
 }
