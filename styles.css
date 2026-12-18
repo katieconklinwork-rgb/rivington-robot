@@ -1005,3 +1005,5 @@ section:last-of-type { border-bottom: none; }
 .roundup-date { font-size: 12px; letter-spacing: 1px; color: var(--orange-800); text-transform: uppercase; }
 .roundup-list { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.7; }
 #cal-list, #roundup-body { text-align: left; width: 100%; }
+
+.roundup-weekly-title { font-family: Georgia, 'Times New Roman', serif; font-size: 26px; margin: 28px 0 2px; border-top: 3px double var(--ink); padding-top: 14px; }
