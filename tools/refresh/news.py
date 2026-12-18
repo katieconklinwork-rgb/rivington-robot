@@ -25,6 +25,10 @@ SOURCES = [
     dict(name='The Lo-Down',     url='https://www.thelodownny.com/leslog/feed'),
     dict(name='The Village Sun', url='https://thevillagesun.com/feed'),
     dict(name='Secret NYC',      url='https://secretnyc.co/feed/'),
+    # Added Dec 17. URLs couldn't be tested from the sandbox; if either fails
+    # it shows up in sources_failed in data/news.json and is simply skipped.
+    dict(name='ILoveTheLES',     url='https://www.ilovetheles.com/feed/'),
+    dict(name='Curbed NY',       url='https://www.curbed.com/rss/index.xml'),
 ]
 # Dropped since the 2026 check: Bowery Boogie retired, Jeremiah's Vanishing NY
 # stopped updating in 2021, Bedford + Bowery stopped 2021. The hyperlocal LES
