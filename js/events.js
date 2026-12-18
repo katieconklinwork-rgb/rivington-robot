@@ -336,24 +336,57 @@
     }).catch(() => { /* no edition yet: the page keeps its "first edition" note */ });
   }
 
-  // Calendar page: a horizontal 7-column weekly-plan grid. Looks like a
-  // printable weekly planner — title on top, 7 day columns with events as
-  // little sticky notes stacked inside each column. Takes an optional
-  // chipsId to render category filter chips above it.
+  // Calendar page: pick a day, then browse it by time of day. Five bands cover
+  // the full 24 hours (After midnight, Morning, Afternoon, Evening, Night);
+  // inside each band events are grouped under an hour heading. Takes optional
+  // chipsId / reachId for the kind and reach filters.
+  function nyHour(d) {
+    return parseInt(new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: '2-digit', hourCycle: 'h23' }).format(d), 10);
+  }
+  function hourLabel(h) { return (h % 12 || 12) + (h < 12 ? ' AM' : ' PM'); }
+  const BANDS = [
+    { id: 'late',  name: 'After midnight', range: '12–6 AM',  from: 0,  to: 6 },
+    { id: 'morn',  name: 'Morning',        range: '6 AM–12',  from: 6,  to: 12 },
+    { id: 'aft',   name: 'Afternoon',      range: '12–5 PM',  from: 12, to: 17 },
+    { id: 'eve',   name: 'Evening',        range: '5–9 PM',   from: 17, to: 21 },
+    { id: 'night', name: 'Night',          range: '9 PM–12',  from: 21, to: 24 }
+  ];
+
+  function slotEvent(e) {
+    const url = safeUrl(e.url);
+    const kind = eventKindLabel(e);
+    const t = timeLabel(e.s);
+    const until = e.e2 && e.e2 > e.s ? ' – ' + timeLabel(e.e2) : '';
+    const links = [];
+    if (url) links.push('<a class="plan-ev-tix" href="' + esc(url) + '" target="_blank" rel="noopener">Tickets &amp; info</a>');
+    links.push('<a href="' + esc(googleUrl(e)) + '" target="_blank" rel="noopener">+ Google</a>');
+    links.push('<a href="' + esc(icsHref(e)) + '" download="event.ics">+ Apple</a>');
+    const sub = [e.venue, e.near && /min/.test(e.near) ? e.near : ''].filter(Boolean).join(' · ');
+    return '<details class="plan-ev slot-ev">' +
+      '<summary class="plan-ev-summary">' +
+        '<span class="plan-ev-time">' + esc(t + until) + '</span>' +
+        '<span class="slot-ev-main"><span class="plan-ev-name">' + esc(e.name) + '</span>' +
+        (sub ? '<span class="slot-ev-sub">' + esc(sub) + '</span>' : '') + '</span>' +
+      '</summary>' +
+      '<div class="plan-ev-extra">' +
+        (kind ? '<div class="plan-ev-kind-row"><span class="plan-ev-kind">' + esc(kind) + '</span></div>' : '') +
+        '<div class="plan-ev-links">' + links.join('') + '</div>' +
+      '</div></details>';
+  }
+
   function initPlanner(opts) {
     const host = document.getElementById(opts.listId);
     if (!host) return;
     const days = opts.days || 7;
-    const perDay = opts.perDay || 50;
     const chipsEl = opts.chipsId && document.getElementById(opts.chipsId);
     const reachEl = opts.reachId && document.getElementById(opts.reachId);
     getJson('data/events.json').then(d => {
       const allEv = upcoming(d);
       const today = new Date();
       const todayKey = dayKey(today);
-
       const kinds = chipsEl ? buildKindChips(chipsEl, allEv) : null;
       const reach = reachEl ? buildReachChips(reachEl) : null;
+      let selected = 0;
 
       function render() {
         let ev = kinds ? kinds.filter(allEv) : allEv;
@@ -361,37 +394,51 @@
         const buckets = [];
         for (let i = 0; i < days; i++) {
           const dt = new Date(today.getTime() + i * 86400000);
-          const k = dayKey(dt);
           const parts = nyParts(dt);
-          buckets.push({
-            key: k, slug: 'd' + i,
-            dayNum: parts.day, weekday: parts.weekday, month: parts.month,
-            isToday: k === todayKey, events: []
-          });
+          buckets.push({ key: dayKey(dt), dayNum: parts.day, weekday: parts.weekday, month: parts.month, isToday: dayKey(dt) === todayKey, events: [] });
         }
-        ev.forEach(e => {
-          const k = dayKey(e.s);
-          const b = buckets.find(x => x.key === k);
-          if (b) b.events.push(e);
-        });
-        const cols = buckets.map(b => {
-          const cls = ['plan-col'];
-          if (b.isToday) cls.push('today');
-          const head = '<div class="plan-col-head">' +
-            '<div class="plan-col-dow">' + esc(b.weekday.toLowerCase()) + '</div>' +
-            '<div class="plan-col-date">' + esc(b.month) + ' ' + esc(b.dayNum) + '</div>' +
-            (b.isToday ? '<div class="plan-col-today-tag">TODAY</div>' : '') +
-            '</div>';
-          const evs = b.events.slice(0, perDay).map(e => planEvent(e)).join('')
-            || '<div class="plan-col-empty">—</div>';
-          return '<div class="' + cls.join(' ') + '">' + head +
-            '<div class="plan-col-events">' + evs + '</div></div>';
-        }).join('');
+        ev.forEach(e => { const b = buckets.find(x => x.key === dayKey(e.s)); if (b) b.events.push(e); });
 
-        host.innerHTML = '<div class="weekly-plan">' +
-          '<h2 class="weekly-plan-title">weekly plan</h2>' +
-          '<div class="weekly-plan-wrap"><div class="weekly-plan-grid">' + cols + '</div></div>' +
-          '</div>';
+        const tabs = buckets.map((b, i) =>
+          '<button type="button" class="day-tab' + (i === selected ? ' active' : '') + (b.isToday ? ' today' : '') + '" data-day="' + i + '">' +
+            '<span class="day-tab-dow">' + esc(b.isToday ? 'Today' : b.weekday) + '</span>' +
+            '<span class="day-tab-date">' + esc(b.month) + ' ' + esc(b.dayNum) + '</span>' +
+            '<span class="day-tab-count">' + b.events.length + '</span>' +
+          '</button>').join('');
+
+        const b = buckets[selected];
+        const tba = b.events.filter(e => timeLabel(e.s) === 'All day');
+        const timed = b.events.filter(e => timeLabel(e.s) !== 'All day');
+        let body = '';
+        if (tba.length) {
+          body += '<section class="slot-band"><h3 class="slot-band-title">All day / time TBA</h3>' + tba.map(slotEvent).join('') + '</section>';
+        }
+        BANDS.forEach(band => {
+          const inBand = timed.filter(e => { const h = nyHour(e.s); return h >= band.from && h < band.to; });
+          body += '<section class="slot-band"><h3 class="slot-band-title">' + esc(band.name) +
+            ' <span class="slot-band-range">' + esc(band.range) + '</span>' +
+            '<span class="slot-band-count">' + (inBand.length ? inBand.length + ' event' + (inBand.length === 1 ? '' : 's') : '') + '</span></h3>';
+          if (!inBand.length) {
+            body += '<p class="slot-empty">Nothing listed in this window.</p>';
+          } else {
+            let lastH = -1;
+            inBand.forEach(e => {
+              const h = nyHour(e.s);
+              if (h !== lastH) { body += '<h4 class="slot-hour">' + esc(hourLabel(h)) + '</h4>'; lastH = h; }
+              body += slotEvent(e);
+            });
+          }
+          body += '</section>';
+        });
+
+        host.innerHTML = '<div class="day-planner">' +
+          '<div class="day-tabs" role="tablist">' + tabs + '</div>' +
+          '<h2 class="day-title">' + esc(b.isToday ? 'Today' : b.weekday) + ', ' + esc(b.month) + ' ' + esc(b.dayNum) +
+            '<span class="day-title-count">' + b.events.length + ' events</span></h2>' + body + '</div>';
+        host.querySelectorAll('.day-tab').forEach(btn => btn.addEventListener('click', () => {
+          selected = +btn.getAttribute('data-day'); render();
+          const t = host.querySelector('.day-tab.active'); if (t && t.scrollIntoView) t.scrollIntoView({ block: 'nearest', inline: 'center' });
+        }));
       }
       render();
       if (kinds) kinds.onChange(render);
