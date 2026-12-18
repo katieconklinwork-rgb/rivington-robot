@@ -1007,3 +1007,28 @@ section:last-of-type { border-bottom: none; }
 #cal-list, #roundup-body { text-align: left; width: 100%; }
 
 .roundup-weekly-title { font-family: Georgia, 'Times New Roman', serif; font-size: 26px; margin: 28px 0 2px; border-top: 3px double var(--ink); padding-top: 14px; }
+
+/* ============ DAY + TIME-SLOT CALENDAR (calendar.html) ============ */
+.day-planner { background: white; border: 1.5px solid var(--ink); border-radius: 6px; margin: 10px 0 24px; overflow: hidden; box-shadow: 0 4px 14px rgba(44,42,36,.08); }
+.day-tabs { display: flex; gap: 0; overflow-x: auto; border-bottom: 1px solid var(--ink); background: #FDFBF4; scrollbar-width: thin; }
+.day-tab { flex: 1 0 84px; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 6px 8px; border: 0; border-right: 1px solid var(--rule); background: transparent; cursor: pointer; font-family: var(--sans); color: var(--ink-2); }
+.day-tab:last-child { border-right: 0; }
+.day-tab-dow { font-family: var(--serif); font-style: italic; font-size: 15px; color: var(--pink); }
+.day-tab-date { font-size: 12px; font-weight: 600; }
+.day-tab-count { font-size: 10px; font-weight: 700; background: var(--rule); color: var(--ink-2); border-radius: 10px; padding: 1px 8px; margin-top: 2px; }
+.day-tab.today .day-tab-dow { color: var(--blue-800); }
+.day-tab.active { background: var(--blue-50); box-shadow: inset 0 -3px 0 var(--blue); color: var(--blue-800); }
+.day-tab.active .day-tab-count { background: var(--blue); color: white; }
+.day-title { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 30px; color: var(--blue); margin: 0; padding: 14px 16px 6px; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.day-title-count { font-family: var(--sans); font-style: normal; font-size: 12px; color: var(--ink-3); letter-spacing: .5px; }
+.slot-band { padding: 4px 16px 12px; border-top: 1px solid var(--rule); }
+.slot-band-title { font-family: var(--serif); font-size: 18px; margin: 10px 0 6px; color: var(--ink); display: flex; align-items: baseline; gap: 8px; }
+.slot-band-range { font-family: var(--sans); font-size: 11px; color: var(--ink-3); letter-spacing: .5px; font-weight: 500; }
+.slot-band-count { margin-left: auto; font-family: var(--sans); font-size: 11px; color: var(--orange-800); font-weight: 600; }
+.slot-hour { font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--pink-800); margin: 12px 0 5px; padding-bottom: 3px; border-bottom: 1px dashed var(--rule); }
+.slot-empty { font-size: 12px; font-style: italic; color: var(--ink-3); margin: 2px 0 4px; opacity: .8; }
+.slot-ev { margin-bottom: 5px; }
+.slot-ev .plan-ev-time { min-width: 74px; }
+.slot-ev-main { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.slot-ev-sub { font-size: 11px; color: var(--ink-3); margin-top: 1px; }
+@media (min-width: 900px) { .day-planner { max-width: 860px; } }
