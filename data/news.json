@@ -4,30 +4,61 @@
   "EV Grieve",
   "The Lo-Down",
   "The Village Sun",
-  "Secret NYC"
+  "Secret NYC",
+  "Curbed NY"
  ],
- "sources_failed": [],
+ "sources_failed": [
+  "ILoveTheLES"
+ ],
  "news": [
   {
-   "title": "Outside New York City, Mike Tyson and 50 Cent’s former 21-bedroom mansion has seven kitchens, a nightclub room, an indoor pool, and a $9.9 million price tag",
-   "url": "https://secretnyc.co/mike-tyson-50-cent-farmington-connecticut-mansion-sale/",
-   "source": "Secret NYC",
+   "title": "Thursday's parting shot",
+   "url": "http://evgrieve.com/2026/12/thursdays-parting-shot_0870168063.html",
+   "source": "EV Grieve",
    "date": "Thu Dec 17",
-   "blurb": "Seven kitchens and a private nightclub room A year on the market, waiting for the right buyer Don’t miss out! Follow us on Facebook, Instagram, and now on WhatsApp, too! See also: In 2008, Hugh Jackman and Deborra-Lee…"
+   "blurb": "When we left the neighborhood for a bit this morning and took a photo of the Manhattan Bridge from Pike Street and Cherry..."
   },
   {
-   "title": "A historic 1920s New England mountain inn is transforming into a 12-room Nordic spa retreat in 2027 — with wood-fired saunas & open-air baths",
-   "url": "https://secretnyc.co/fara-lodge-nordic-spa-rangeley-maine-2027/",
+   "title": "Empire Merchants plans to close for good by Feb. 28, 2027, as the NYC Hospitality Alliance says the emergency handoff helps prevent holiday price hikes",
+   "url": "https://secretnyc.co/empire-merchants-closure-nyc-bars-liquor-prices/",
    "source": "Secret NYC",
    "date": "Thu Dec 17",
-   "blurb": "If your ideal winter escape looks less like a crowded mega-resort and more like steaming in a cedar tub while snow falls over the pines, Maine’s next boutique opening belongs on your radar. Slated to debut in late 2027,…"
+   "blurb": "What is confirmed What to watch in 2027 Don’t miss out! Follow us on Facebook, Instagram, and now on WhatsApp, too! See also: Fifth Avenue sidewalks to expand to 21.8 feet with hundreds of new trees, a raised bike lane…"
   },
   {
-   "title": "6 NYC restaurants just earned their first-ever Michelin star—including a former Brooklyn laundromat",
-   "url": "https://secretnyc.co/michelin-guide-2026-northeast-selections-6-nyc-restaurants-first-star/",
+   "title": "Central Park’s Wollman Rink is trying to host the world’s largest ice skating lesson next month, and joining is free",
+   "url": "https://secretnyc.co/wollman-rink-world-record-ice-skating-lesson-world-ice-skating-day/",
    "source": "Secret NYC",
    "date": "Thu Dec 17",
-   "blurb": "See also: New York’s only floating Nordic sauna is a winter getaway 3 hours from NYC — with a 230°F wood-fired cabin, icy lake plunges, & $30 sessions The post 6 NYC restaurants just earned their first-ever Michelin…"
+   "blurb": "Lace up, New York: you could be about to make history. Central Park’s beloved Wollman Rink is attempting to break the Guinness World Record for the world’s largest ice skating lesson on Saturday, January 9, and it needs…"
+  },
+  {
+   "title": "MTA commits $350M to add new fare gates at 200 more NYC subway stations",
+   "url": "https://secretnyc.co/350-million-dollar-new-fare-gates-200-nyc-subway-stations/",
+   "source": "Secret NYC",
+   "date": "Thu Dec 17",
+   "blurb": "Where the new MTA fare gates are going This will bring these modern gates to yet another 50 stations. That means in just a couple of short years—and we’re speeding it up—200 stations will have these modern gates serving…"
+  },
+  {
+   "title": "The Super-Skinny Tower Blocking the Empire State Building Finds its First Buyer",
+   "url": "http://www.curbed.com/article/nomad-tower-blocking-empire-state-building-find-buyer.html?utm_source=rss&utm_medium=social_acct&utm_campaign=feed-part",
+   "source": "Curbed NY",
+   "date": "Thu Dec 17",
+   "blurb": "After two years and zero units sold, the notorious 262 Fifth makes a little progress."
+  },
+  {
+   "title": "A Vibrating Sanctuary for the Lonely in Morningside Heights",
+   "url": "http://www.curbed.com/article/preview-guadalupe-maravilla-consejos-de-la-estrellas-creative-time.html?utm_source=rss&utm_medium=social_acct&utm_campaign=feed-part",
+   "source": "Curbed NY",
+   "date": "Thu Dec 17",
+   "blurb": "Artist Guadalupe Maravilla has filled a hall at St. John the Divine with his arresting creations and invited the community to come inside and heal."
+  },
+  {
+   "title": "Curbed’s 20 Most-Read Stories of 2026",
+   "url": "http://www.curbed.com/article/curbed-top-20-most-read-stories-epstein-whole-foods-jail-dogs.html?utm_source=rss&utm_medium=social_acct&utm_campaign=feed-part",
+   "source": "Curbed NY",
+   "date": "Thu Dec 17",
+   "blurb": "Including long-hidden secrets of Jeffrey Epstein’s condo building, a mystery unearthed at the Flatiron, and the discourse on dogs in public spaces."
   },
   {
    "title": "Large tree falls in Tompkins Square Park, damaging parked cars on Avenue B at 9th Street",
@@ -42,13 +73,6 @@
    "source": "EV Grieve",
    "date": "Thu Dec 17",
    "blurb": "Photos and reporting by Stacie Joy Family members, elected officials and small business advocates gathered yesterday morning at the northeast corner of 13th Street and Avenue B for a street co-naming ceremony honoring…"
-  },
-  {
-   "title": "For Outlet Arts Collective, the East Village is one big family reunion",
-   "url": "http://evgrieve.com/2026/12/for-outlet-arts-collective-east-village.html",
-   "source": "EV Grieve",
-   "date": "Thu Dec 17",
-   "blurb": "Photos and reporting by Stacie Joy For Marnie Ann Joyce, co-founder of the nonprofit Outlet Arts Collective , the idea was to create community theater within a theater community. Joyce (below ), who has worked in…"
   }
  ]
 }
