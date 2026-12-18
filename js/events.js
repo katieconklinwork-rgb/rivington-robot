@@ -275,10 +275,11 @@
     ]).then(([r, nj]) => {
       if (nj && nj.news && nj.news.length) { r.news = nj.news; r.newsBuilt = nj.built; }
       const d = new Date(r.edition + 'T12:00:00');
-      const parts = ['<p class="roundup-date">Edition of ' + esc(DAYS[d.getDay()].charAt(0) + DAYS[d.getDay()].slice(1).toLowerCase()) + ' ' + esc(MONTHS[d.getMonth()]) + ' ' + d.getDate() + '</p>'];
+      const parts = [];
+      const weekly = ['<h2 class="roundup-weekly-title">The Weekly Roundup</h2><p class="roundup-date">Sunday edition · ' + esc(MONTHS[d.getMonth()]) + ' ' + d.getDate() + ' · updates every Sunday</p>'];
       const place = p => '<li><b>' + esc(p.n) + '</b>' + (p.k ? ' · ' + esc(String(p.k).replace(/_/g, ' ')) : '') + (p.a ? ' · ' + esc(p.a) : '') + (p.m ? ' · ' + p.m + ' min walk' : '') + '</li>';
-      parts.push('<h3 class="cal-day">New on the map</h3>' + (r.new && r.new.length ? '<ul class="roundup-list">' + r.new.map(place).join('') + '</ul>' + (r.new_count > r.new.length ? '<p class="event-empty">and ' + (r.new_count - r.new.length) + ' more</p>' : '') : '<p class="event-empty">Nothing new this week.</p>'));
-      if (r.gone && r.gone.length) parts.push('<h3 class="cal-day">No longer listed</h3><ul class="roundup-list">' + r.gone.map(place).join('') + '</ul>');
+      weekly.push('<h3 class="cal-day">New on the map</h3>' + (r.new && r.new.length ? '<ul class="roundup-list">' + r.new.map(place).join('') + '</ul>' + (r.new_count > r.new.length ? '<p class="event-empty">and ' + (r.new_count - r.new.length) + ' more</p>' : '') : '<p class="event-empty">Nothing new this week.</p>'));
+      if (r.gone && r.gone.length) weekly.push('<h3 class="cal-day">No longer listed</h3><ul class="roundup-list">' + r.gone.map(place).join('') + '</ul>');
 
       // Hyperlocal news as a vintage newspaper front page.
       if (r.news && r.news.length) {
@@ -323,6 +324,7 @@
         );
       }
 
+      parts.push(weekly.join(''));
       // Weekly events live on the Calendar page now — just link there.
       parts.push('<a class="roundup-cal-link" href="calendar.html">' +
         '<div class="rc-eyebrow">THIS WEEK’S EVENTS</div>' +
