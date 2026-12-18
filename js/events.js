@@ -267,7 +267,13 @@
   function initRoundup(opts) {
     const el = document.getElementById(opts.bodyId);
     if (!el) return;
-    getJson('data/roundup.json').then(r => {
+    // The Herald reads the daily news file; the weekly roundup's own copy of
+    // the news is only a fallback if the daily file is missing or empty.
+    Promise.all([
+      getJson('data/roundup.json'),
+      getJson('data/news.json').catch(() => null)
+    ]).then(([r, nj]) => {
+      if (nj && nj.news && nj.news.length) { r.news = nj.news; r.newsBuilt = nj.built; }
       const d = new Date(r.edition + 'T12:00:00');
       const parts = ['<p class="roundup-date">Edition of ' + esc(DAYS[d.getDay()].charAt(0) + DAYS[d.getDay()].slice(1).toLowerCase()) + ' ' + esc(MONTHS[d.getMonth()]) + ' ' + d.getDate() + '</p>'];
       const place = p => '<li><b>' + esc(p.n) + '</b>' + (p.k ? ' · ' + esc(String(p.k).replace(/_/g, ' ')) : '') + (p.a ? ' · ' + esc(p.a) : '') + (p.m ? ' · ' + p.m + ' min walk' : '') + '</li>';
@@ -276,7 +282,7 @@
 
       // Hyperlocal news as a vintage newspaper front page.
       if (r.news && r.news.length) {
-        const ed = new Date(r.edition + 'T12:00:00');
+        const ed = new Date((r.newsBuilt || r.edition) + 'T12:00:00');
         const dateStr = DAYS[ed.getDay()] + ', ' + MONTHS[ed.getMonth()].toUpperCase() + ' ' + ed.getDate() + ', ' + ed.getFullYear();
         const [lead, ...rest] = r.news;
 
@@ -300,7 +306,7 @@
           '<section class="herald">' +
           '<div class="herald-masthead">' +
             '<div class="herald-rule-top"></div>' +
-            '<div class="herald-meta-top"><span>EST. 2026</span><span>WEEKLY EDITION</span><span>PRICE: FREE</span></div>' +
+            '<div class="herald-meta-top"><span>EST. 2026</span><span>DAILY EDITION</span><span>PRICE: FREE</span></div>' +
             '<h1 class="herald-title">The Rivington Herald</h1>' +
             '<div class="herald-strap">"All the news from your 10-minute walk"</div>' +
             '<div class="herald-rule-mid"></div>' +
