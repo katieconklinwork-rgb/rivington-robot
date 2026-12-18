@@ -344,18 +344,31 @@
     return parseInt(new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: '2-digit', hourCycle: 'h23' }).format(d), 10);
   }
   function hourLabel(h) { return (h % 12 || 12) + (h < 12 ? ' AM' : ' PM'); }
+  // A calendar "day" runs 6 AM to 6 AM, so Friday night keeps going through
+  // the small hours into Saturday morning instead of being cut at midnight.
+  const DAY_START_HOUR = 6;
   const BANDS = [
-    { id: 'late',  name: 'After midnight', range: '12–6 AM',  from: 0,  to: 6 },
     { id: 'morn',  name: 'Morning',        range: '6 AM–12',  from: 6,  to: 12 },
     { id: 'aft',   name: 'Afternoon',      range: '12–5 PM',  from: 12, to: 17 },
     { id: 'eve',   name: 'Evening',        range: '5–9 PM',   from: 17, to: 21 },
-    { id: 'night', name: 'Night',          range: '9 PM–12',  from: 21, to: 24 }
+    { id: 'night', name: 'Night',          range: '9 PM–12',  from: 21, to: 24 },
+    { id: 'late',  name: 'After midnight', range: '12–6 AM',  from: 0,  to: 6 }
   ];
+  function logicalKey(d) { return dayKey(new Date(d.getTime() - DAY_START_HOUR * 3600 * 1000)); }
+  // A 12:00 AM start with no real time is "all day"; but a midnight start that
+  // ends in the small hours (or comes from a club listing) is a real late party.
+  function isAllDay(e) {
+    if (timeLabel(e.s) !== 'All day') return false;
+    if (e.source === 'Resident Advisor') return false;
+    if (e.e2 && e.e2 > e.s && nyHour(e.e2) < 8 && dayKey(e.e2) === dayKey(e.s)) return false;
+    return true;
+  }
+  function evTime(e) { return isAllDay(e) ? 'All day' : (timeLabel(e.s) === 'All day' ? '12am' : timeLabel(e.s)); }
 
   function slotEvent(e) {
     const url = safeUrl(e.url);
     const kind = eventKindLabel(e);
-    const t = timeLabel(e.s);
+    const t = evTime(e);
     const until = e.e2 && e.e2 > e.s ? ' – ' + timeLabel(e.e2) : '';
     const links = [];
     if (url) links.push('<a class="plan-ev-tix" href="' + esc(url) + '" target="_blank" rel="noopener">Tickets &amp; info</a>');
@@ -382,7 +395,7 @@
     const reachEl = opts.reachId && document.getElementById(opts.reachId);
     getJson('data/events.json').then(d => {
       const allEv = upcoming(d);
-      const today = new Date();
+      const today = new Date(Date.now() - DAY_START_HOUR * 3600 * 1000);  // before 6 AM it is still "last night"
       const todayKey = dayKey(today);
       const kinds = chipsEl ? buildKindChips(chipsEl, allEv) : null;
       const reach = reachEl ? buildReachChips(reachEl) : null;
@@ -397,7 +410,7 @@
           const parts = nyParts(dt);
           buckets.push({ key: dayKey(dt), dayNum: parts.day, weekday: parts.weekday, month: parts.month, isToday: dayKey(dt) === todayKey, events: [] });
         }
-        ev.forEach(e => { const b = buckets.find(x => x.key === dayKey(e.s)); if (b) b.events.push(e); });
+        ev.forEach(e => { const b = buckets.find(x => x.key === (isAllDay(e) ? dayKey(e.s) : logicalKey(e.s))); if (b) b.events.push(e); });
 
         const tabs = buckets.map((b, i) =>
           '<button type="button" class="day-tab' + (i === selected ? ' active' : '') + (b.isToday ? ' today' : '') + '" data-day="' + i + '">' +
@@ -407,20 +420,30 @@
           '</button>').join('');
 
         const b = buckets[selected];
-        const tba = b.events.filter(e => timeLabel(e.s) === 'All day');
-        const timed = b.events.filter(e => timeLabel(e.s) !== 'All day');
+        const tba = b.events.filter(isAllDay);
+        const timed = b.events.filter(e => !isAllDay(e));
         let body = '';
         if (tba.length) {
           body += '<section class="slot-band"><h3 class="slot-band-title">All day / time TBA</h3>' + tba.map(slotEvent).join('') + '</section>';
         }
+        const nextDow = nyParts(new Date(today.getTime() + (selected + 1) * 86400000)).weekday;
         BANDS.forEach(band => {
-          const inBand = timed.filter(e => { const h = nyHour(e.s); return h >= band.from && h < band.to; });
-          body += '<section class="slot-band"><h3 class="slot-band-title">' + esc(band.name) +
-            ' <span class="slot-band-range">' + esc(band.range) + '</span>' +
-            '<span class="slot-band-count">' + (inBand.length ? inBand.length + ' event' + (inBand.length === 1 ? '' : 's') : '') + '</span></h3>';
-          if (!inBand.length) {
+          let inBand = timed.filter(e => { const h = nyHour(e.s); return h >= band.from && h < band.to; });
+          // Parties that started earlier in the evening and are still going after midnight.
+          const going = band.id !== 'late' ? [] : timed.filter(e => {
+            const h = nyHour(e.s);
+            return h >= DAY_START_HOUR && e.e2 && dayKey(e.e2) !== dayKey(e.s) && nyHour(e.e2) < DAY_START_HOUR + 1;
+          });
+          const count = inBand.length + going.length;
+          body += '<section class="slot-band slot-' + band.id + '"><h3 class="slot-band-title">' + esc(band.name) +
+            ' <span class="slot-band-range">' + esc(band.range) + (band.id === 'late' ? ' · into ' + esc(nextDow) : '') + '</span>' +
+            '<span class="slot-band-count">' + (count ? count + ' event' + (count === 1 ? '' : 's') : '') + '</span></h3>';
+          if (!count) {
             body += '<p class="slot-empty">Nothing listed in this window.</p>';
           } else {
+            if (going.length) {
+              body += '<h4 class="slot-hour">Still going</h4>' + going.map(slotEvent).join('');
+            }
             let lastH = -1;
             inBand.forEach(e => {
               const h = nyHour(e.s);

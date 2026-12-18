@@ -1032,3 +1032,7 @@ section:last-of-type { border-bottom: none; }
 .slot-ev-main { display: flex; flex-direction: column; min-width: 0; flex: 1; }
 .slot-ev-sub { font-size: 11px; color: var(--ink-3); margin-top: 1px; }
 @media (min-width: 900px) { .day-planner { max-width: 860px; } }
+
+.slot-late { background: linear-gradient(180deg, #F3EEF9 0%, #FFFFFF 70%); }
+.slot-late .slot-band-title::before { content: '🌙'; }
+.slot-night .slot-band-title::before { content: '✨'; }
