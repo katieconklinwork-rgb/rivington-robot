@@ -1,43 +1,43 @@
 {
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "sources_ok": [
   "EV Grieve",
   "The Lo-Down",
   "The Village Sun",
-  "Secret NYC",
   "Curbed NY"
  ],
  "sources_failed": [
+  "Secret NYC",
   "ILoveTheLES"
  ],
  "news": [
   {
-   "title": "Exploring the cultural history of the Bowery at the New Museum",
-   "url": "http://evgrieve.com/2026/12/exploring-cultural-history-of-bowery-at.html",
+   "title": "And now, dumplings at Ray's Candy Store",
+   "url": "http://evgrieve.com/2026/12/and-now-dumplings-at-rays-candy-store.html",
+   "source": "EV Grieve",
+   "date": "Sat Dec 19",
+   "blurb": "EVG reader Peter Brownscombe reports that Ray's Candy Store, 113 Avenue A near Seventh Street, has added dumplings to its menu. Both meat and vegetable varieties are available (ideal, Peter notes, after a few beers).…"
+  },
+  {
+   "title": "Saturday's opening shot",
+   "url": "http://evgrieve.com/2026/12/saturdays-opening-shot_0606735571.html",
+   "source": "EV Grieve",
+   "date": "Sat Dec 19",
+   "blurb": "Photo by Stacie Joy A holiday scene on Fifth Street between First and Second Avenues. And if you want to see it in action... Beautiful little air-conditioner-topped animated Christmas scene on 5th Street in the East…"
+  },
+  {
+   "title": "An EVG Friday-at-5 record of the year: Nothing",
+   "url": "http://evgrieve.com/2026/12/an-evg-friday-at-5-record-of-year.html",
    "source": "EV Grieve",
    "date": "Fri Dec 18",
-   "blurb": "Photos by Stacie Joy On view through Jan. 31 at the New Museum, \" The Bowery: Devil's Mile \" explores the cultural history of New York City's oldest thoroughfare. We finally had a chance to see it. The exhibition, which…"
+   "blurb": "And now! Another favorite 2026 album here in the EVG Fridays-at-5 series. Today's selection is the song \"toothless coal\" by the Philadelphia-based band Nothing from A Short History of Decay. Previously : Dec. 4: PISS…"
   },
   {
-   "title": "Time is running out to experience Harry Potter’s Forbidden Forest near NYC before it closes in early January, featuring 4,000+ lights and life-sized creatures",
-   "url": "https://secretnyc.co/forbidden-forest-experience-westchester-new-york/",
-   "source": "Secret NYC",
+   "title": "Ayat is Fighting to Stay at Its East Village Location",
+   "url": "http://www.curbed.com/article/ayat-suing-east-village-landlord.html?utm_source=rss&utm_medium=social_acct&utm_campaign=feed-part",
+   "source": "Curbed NY",
    "date": "Fri Dec 18",
-   "blurb": "The post Time is running out to experience Harry Potter’s Forbidden Forest near NYC before it closes in early January, featuring 4,000+ lights and life-sized creatures appeared first on Secret NYC ."
-  },
-  {
-   "title": "Pop Mart opens its first U.S. global flagship at 680 Fifth Ave today at 10 am: 7,000 sq ft over two floors, a ribbon-cutting and exclusive drops all weekend",
-   "url": "https://secretnyc.co/pop-mart-first-us-global-flagship-fifth-avenue-nyc/",
-   "source": "Secret NYC",
-   "date": "Fri Dec 18",
-   "blurb": "Inside the 7,000-square-foot Fifth Avenue flagship Opening weekend events and artist signings More NYC flagships coming in 2027 Don’t miss out! Follow us on Facebook, Instagram, and now on WhatsApp, too! See also:…"
-  },
-  {
-   "title": "The aftermath of a fallen American elm in Tompkins Square Park",
-   "url": "http://evgrieve.com/2026/12/the-aftermath-of-fallen-american-elm-in.html",
-   "source": "EV Grieve",
-   "date": "Fri Dec 18",
-   "blurb": "Top photo from Wednesday night by Darrin Arremony As we reported ... Wednesday evening at 9, a large tree fell from just inside the fence of Tompkins Square Park at Avenue B and Ninth Street, crashing across the avenue…"
+   "blurb": "The Palestinian restaurant chain says its landlord is asking for double the rent to put up some tables and chairs."
   },
   {
    "title": "The Millionaire’s Holdout on Billionaires’ Row",
@@ -52,27 +52,6 @@
    "source": "Curbed NY",
    "date": "Fri Dec 18",
    "blurb": "This week’s worth-it New York City apartment listings."
-  },
-  {
-   "title": "Thursday's parting shot",
-   "url": "http://evgrieve.com/2026/12/thursdays-parting-shot_0870168063.html",
-   "source": "EV Grieve",
-   "date": "Thu Dec 17",
-   "blurb": "When we left the neighborhood for a bit this morning and took a photo of the Manhattan Bridge from Pike Street and Cherry..."
-  },
-  {
-   "title": "Empire Merchants plans to close for good by Feb. 28, 2027, as the NYC Hospitality Alliance says the emergency handoff helps prevent holiday price hikes",
-   "url": "https://secretnyc.co/empire-merchants-closure-nyc-bars-liquor-prices/",
-   "source": "Secret NYC",
-   "date": "Thu Dec 17",
-   "blurb": "What is confirmed What to watch in 2027 Don’t miss out! Follow us on Facebook, Instagram, and now on WhatsApp, too! See also: Fifth Avenue sidewalks to expand to 21.8 feet with hundreds of new trees, a raised bike lane…"
-  },
-  {
-   "title": "The Super-Skinny Tower Blocking the Empire State Building Finds its First Buyer",
-   "url": "http://www.curbed.com/article/nomad-tower-blocking-empire-state-building-find-buyer.html?utm_source=rss&utm_medium=social_acct&utm_campaign=feed-part",
-   "source": "Curbed NY",
-   "date": "Thu Dec 17",
-   "blurb": "After two years and zero units sold, the notorious 262 Fifth makes a little progress."
   }
  ]
 }
