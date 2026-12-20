@@ -1,16 +1,44 @@
 {
- "built": "2026-12-19",
+ "built": "2026-12-20",
  "sources_ok": [
   "EV Grieve",
   "The Lo-Down",
   "The Village Sun",
+  "Secret NYC",
   "Curbed NY"
  ],
  "sources_failed": [
-  "Secret NYC",
   "ILoveTheLES"
  ],
  "news": [
+  {
+   "title": "EV Grieve's East Village Week in Review",
+   "url": "http://evgrieve.com/2026/12/ev-grieves-east-village-week-in-review_01465729658.html",
+   "source": "EV Grieve",
+   "date": "Sun Dec 20",
+   "blurb": "Posts this past week included (with an early discard on 7th Street via Derek Berg ) • Honoring Abdul Saleh with a street co-naming on 13th Street and Avenue B ( Dec. 17 ) • 50 years of Fun City Tattoo and a changing…"
+  },
+  {
+   "title": "An 11-hour direct Amtrak winter train from NYC drops you right across from ‘America’s Resort’ with a Cold War bunker, daily afternoon tea, and sulphur baths",
+   "url": "https://secretnyc.co/nyc-white-sulphur-springs-amtrak-cardinal-greenbrier-winter-train/",
+   "source": "Secret NYC",
+   "date": "Sun Dec 20",
+   "blurb": "When the Cardinal runs and where it stops Why the ride is half the trip Arriving at The Greenbrier Don’t miss out! Follow us on Facebook, Instagram, and now on WhatsApp, too! See also: From $54, this 178-mile Amtrak…"
+  },
+  {
+   "title": "Just 40 miles from NYC, a Metro-North train gets you to this Christmas light trail with 11 holiday zones, a lakeside light walk, a heated cocoa igloo and free photos with Santa",
+   "url": "https://secretnyc.co/twinkle-tinsel-christmas-light-trail-monroe-ny-zones-tickets/",
+   "source": "Secret NYC",
+   "date": "Sun Dec 20",
+   "blurb": "Skip the traffic this holiday season and start planning the easiest holiday escape you can get to without a car. For just a $28.30 round trip, Metro-North’s Port Jervis Line will carry you from Penn Station up through…"
+  },
+  {
+   "title": "For just $70, this legendary 959-mile overnight train lets you fall asleep in Manhattan and wake up on the Great Lakes — winding past frozen Hudson cliffs, snow-dusted lighthouses, & icy river coves",
+   "url": "https://secretnyc.co/scenic-winter-train-nyc-to-chicago-amtrak-lake-shore-limited/",
+   "source": "Secret NYC",
+   "date": "Sun Dec 20",
+   "blurb": "959 miles of frozen Hudson cliffs, the Erie Canal, and Great Lakes views Daily 3:40 pm departures, wide seats, and cozy private cabins Pro tip: Because the lowest ~$70 coach fares and private roomettes sell out fastest…"
+  },
   {
    "title": "And now, dumplings at Ray's Candy Store",
    "url": "http://evgrieve.com/2026/12/and-now-dumplings-at-rays-candy-store.html",
@@ -24,13 +52,6 @@
    "source": "EV Grieve",
    "date": "Sat Dec 19",
    "blurb": "Photo by Stacie Joy A holiday scene on Fifth Street between First and Second Avenues. And if you want to see it in action... Beautiful little air-conditioner-topped animated Christmas scene on 5th Street in the East…"
-  },
-  {
-   "title": "An EVG Friday-at-5 record of the year: Nothing",
-   "url": "http://evgrieve.com/2026/12/an-evg-friday-at-5-record-of-year.html",
-   "source": "EV Grieve",
-   "date": "Fri Dec 18",
-   "blurb": "And now! Another favorite 2026 album here in the EVG Fridays-at-5 series. Today's selection is the song \"toothless coal\" by the Philadelphia-based band Nothing from A Short History of Decay. Previously : Dec. 4: PISS…"
   },
   {
    "title": "Ayat is Fighting to Stay at Its East Village Location",
