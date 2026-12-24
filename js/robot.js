@@ -231,10 +231,15 @@
         const wrap = document.createElement('div');
         wrap.className = 'map-search';
         wrap.innerHTML =
-          '<span class="map-search-icon" aria-hidden="true">🔍</span>' +
-          '<input type="search" class="map-search-input" autocomplete="off" ' +
-          'placeholder="Search places — tacos, coffee, laundromat, vintage…" aria-label="Search places">' +
-          '<button type="button" class="map-search-clear" aria-label="Clear search" hidden>×</button>';
+          '<div class="map-search-field">' +
+            '<span class="map-search-icon" aria-hidden="true">🔍</span>' +
+            '<input type="search" class="map-search-input" autocomplete="off" ' +
+            'placeholder="Search places — tacos, coffee, laundromat, vintage…" aria-label="Search places">' +
+            '<button type="button" class="map-search-clear" aria-label="Clear search" hidden>×</button>' +
+          '</div>' +
+          '<button type="button" class="filter-toggle" aria-expanded="false" aria-label="Show filters">' +
+            '<span class="filter-toggle-icon" aria-hidden="true">+</span>' +
+          '</button>';
         chipsEl.insertAdjacentElement('beforebegin', wrap);
         const input = wrap.querySelector('.map-search-input');
         const clear = wrap.querySelector('.map-search-clear');
@@ -253,31 +258,27 @@
           input.focus();
         });
 
-        // Collapse the whole chip set behind one toggle, so the top stays the
-        // search bar + a single "Filter by type" button. Starts collapsed; a
-        // dot shows on the button when some categories are switched off so it's
-        // clear filters are applied even while the chips are hidden.
+        // One small +/- button at the end of the search bar collapses or shows
+        // the whole set of colored chips at once. Starts collapsed (shows +).
+        // When open it shows a minus; when some categories are switched off the
+        // button takes a pink accent so it's clear a filter is applied.
         const allCount = on.size;
-        const toggle = document.createElement('button');
-        toggle.type = 'button';
-        toggle.className = 'filter-toggle';
+        const toggle = wrap.querySelector('.filter-toggle');
+        const toggleIcon = toggle.querySelector('.filter-toggle-icon');
         chipsEl.classList.add('collapsed');
         function renderFilterToggle() {
           const open = !chipsEl.classList.contains('collapsed');
           const active = on.size !== allCount;
           toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+          toggle.setAttribute('aria-label', open ? 'Hide filters' : 'Show filters');
           toggle.classList.toggle('open', open);
           toggle.classList.toggle('filtering', active);
-          toggle.innerHTML =
-            '<span class="filter-toggle-main">Filter by type' +
-            (active ? '<span class="filter-toggle-dot" aria-hidden="true"></span>' : '') +
-            '</span><span class="filter-toggle-caret" aria-hidden="true">▾</span>';
+          toggleIcon.textContent = open ? '\u2212' : '+';
         }
         toggle.addEventListener('click', () => {
           chipsEl.classList.toggle('collapsed');
           renderFilterToggle();
         });
-        chipsEl.insertAdjacentElement('beforebegin', toggle);
         state.renderFilterToggle = renderFilterToggle;
         renderFilterToggle();
       }

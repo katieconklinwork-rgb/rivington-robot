@@ -751,13 +751,20 @@ section:last-of-type { border-bottom: none; }
 }
 #map-full { height: calc(100vh - 220px); min-height: 500px; }
 
-/* Search bar that sits right above the filter chips — one combined control:
-   type to narrow the map, tap chips to filter by kind. */
+/* Search row: the search field plus a small +/- button at the right end that
+   shows or hides all the filter chips at once. */
 .map-search {
-  position: relative;
   display: flex;
   align-items: center;
+  gap: 8px;
   margin-bottom: 10px;
+}
+.map-search-field {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
 }
 .map-search-icon {
   position: absolute;
@@ -803,33 +810,28 @@ section:last-of-type { border-bottom: none; }
 }
 .map-search-clear:hover { background: var(--rule); }
 
-/* One button that collapses/expands the whole chip set. */
+/* Small square +/- button — one control for all the filter chips. */
 .filter-toggle {
-  display: inline-flex;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 14px;
-  margin-bottom: 10px;
-  border-radius: 999px;
+  justify-content: center;
+  border-radius: 14px;
   border: 0.5px solid var(--rule);
   background: white;
   color: var(--ink-2);
-  font: 500 13px var(--sans);
   cursor: pointer;
-  user-select: none;
-  transition: background 0.15s ease;
+  box-shadow: 0 1px 3px rgba(44, 42, 36, 0.06);
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 .filter-toggle:hover { background: var(--cream-2); }
-.filter-toggle-main { display: inline-flex; align-items: center; gap: 6px; }
-.filter-toggle-caret { font-size: 11px; transition: transform 0.2s ease; opacity: 0.7; }
-.filter-toggle.open .filter-toggle-caret { transform: rotate(180deg); }
-.filter-toggle.filtering { color: var(--ink); border-color: var(--pink); }
-.filter-toggle-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--pink);
-}
+.filter-toggle-icon { font-size: 22px; line-height: 1; font-weight: 400; }
+.filter-toggle.open { background: var(--cream-2); color: var(--ink); }
+/* Pink accent when some categories are switched off, so it reads as "filtering"
+   even while the chips are hidden. */
+.filter-toggle.filtering { border-color: var(--pink); color: var(--pink-800); background: var(--pink-50); }
 
 .map-filters {
   display: flex;
