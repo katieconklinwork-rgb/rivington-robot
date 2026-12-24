@@ -803,12 +803,41 @@ section:last-of-type { border-bottom: none; }
 }
 .map-search-clear:hover { background: var(--rule); }
 
+/* One button that collapses/expands the whole chip set. */
+.filter-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  margin-bottom: 10px;
+  border-radius: 999px;
+  border: 0.5px solid var(--rule);
+  background: white;
+  color: var(--ink-2);
+  font: 500 13px var(--sans);
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.15s ease;
+}
+.filter-toggle:hover { background: var(--cream-2); }
+.filter-toggle-main { display: inline-flex; align-items: center; gap: 6px; }
+.filter-toggle-caret { font-size: 11px; transition: transform 0.2s ease; opacity: 0.7; }
+.filter-toggle.open .filter-toggle-caret { transform: rotate(180deg); }
+.filter-toggle.filtering { color: var(--ink); border-color: var(--pink); }
+.filter-toggle-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--pink);
+}
+
 .map-filters {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
   margin-bottom: 12px;
 }
+.map-filters.collapsed { display: none; }
 .filter-chip {
   padding: 6px 13px;
   border-radius: 999px;

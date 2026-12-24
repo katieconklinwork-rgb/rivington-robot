@@ -218,7 +218,7 @@
         }
       }
       function fireFilter() { if (opts.onFilter) opts.onFilter(on, state.showAll, state.query); }
-      on = buildChips(document.getElementById(opts.chipsId), d, () => { draw(); fireFilter(); }, state);
+      on = buildChips(document.getElementById(opts.chipsId), d, () => { draw(); fireFilter(); if (state.renderFilterToggle) state.renderFilterToggle(); }, state);
       draw();
       // make the shared `on` set reachable for chip re-renders
       state.on = on;
@@ -252,6 +252,34 @@
           fireFilter();
           input.focus();
         });
+
+        // Collapse the whole chip set behind one toggle, so the top stays the
+        // search bar + a single "Filter by type" button. Starts collapsed; a
+        // dot shows on the button when some categories are switched off so it's
+        // clear filters are applied even while the chips are hidden.
+        const allCount = on.size;
+        const toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.className = 'filter-toggle';
+        chipsEl.classList.add('collapsed');
+        function renderFilterToggle() {
+          const open = !chipsEl.classList.contains('collapsed');
+          const active = on.size !== allCount;
+          toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+          toggle.classList.toggle('open', open);
+          toggle.classList.toggle('filtering', active);
+          toggle.innerHTML =
+            '<span class="filter-toggle-main">Filter by type' +
+            (active ? '<span class="filter-toggle-dot" aria-hidden="true"></span>' : '') +
+            '</span><span class="filter-toggle-caret" aria-hidden="true">▾</span>';
+        }
+        toggle.addEventListener('click', () => {
+          chipsEl.classList.toggle('collapsed');
+          renderFilterToggle();
+        });
+        chipsEl.insertAdjacentElement('beforebegin', toggle);
+        state.renderFilterToggle = renderFilterToggle;
+        renderFilterToggle();
       }
 
       // home on top of everything
