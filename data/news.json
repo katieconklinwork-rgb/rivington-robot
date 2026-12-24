@@ -1,36 +1,71 @@
 {
- "built": "2026-12-23",
+ "built": "2026-12-24",
  "sources_ok": [
   "EV Grieve",
   "The Lo-Down",
+  "The Village Sun",
   "Secret NYC",
   "Curbed NY"
  ],
  "sources_failed": [
-  "The Village Sun",
   "ILoveTheLES"
  ],
  "news": [
   {
-   "title": "This tiny NY village in the ‘Valley of Tumbling Waters’ has a 156-foot waterfall on Main Street — and it freezes into a giant ice curtain each winter",
-   "url": "https://secretnyc.co/montour-falls-ny-frozen-ice-curtain-winter/",
+   "title": "96 years ago, an ignored grocery manager opened America’s first supermarket in a Queens auto garage—drawing crowds from 100 miles away and changing how the world shops",
+   "url": "https://secretnyc.co/king-kullen-queens-first-supermarket/",
    "source": "Secret NYC",
-   "date": "Wed Dec 23",
-   "blurb": "The post This tiny NY village in the ‘Valley of Tumbling Waters’ has a 156-foot waterfall on Main Street — and it freezes into a giant ice curtain each winter appeared first on Secret NYC ."
+   "date": "Thu Dec 24",
+   "blurb": "On August 4, 1930, a new kind of grocery store opened inside a vacant auto repair garage at 171-06 Jamaica Avenue in Queens. There was no clerk reaching for cans on high shelves behind a counter, no complimentary home…"
   },
   {
-   "title": "Reports: Former SantaCon organizer pleads guilty to federal tax charge",
-   "url": "http://evgrieve.com/2026/12/reports-former-santacon-organizer.html",
+   "title": "NYC airport ground stops: What Christmas Eve flyers need to know about JFK, LGA, and Newark delays amid powerful storm",
+   "url": "https://secretnyc.co/nyc-airport-delays-ground-stops-christmas-eve/",
+   "source": "Secret NYC",
+   "date": "Thu Dec 24",
+   "blurb": "Where the delays are worst right now What to do before you head to the airport If you’re scheduled to fly today, transportation officials are urging you to check your flight status constantly—even if it currently shows…"
+  },
+  {
+   "title": "Free trees!",
+   "url": "http://evgrieve.com/2026/12/free-trees.html",
+   "source": "EV Grieve",
+   "date": "Thu Dec 24",
+   "blurb": "If you were waiting until today (Dec. 24!) to get a Christmas tree, good on ya... The Tree Riders left freebies on 10th Street and Second Avenue ( thanks, Choresh Wald, for the pic ). And curbside discards abound...…"
+  },
+  {
+   "title": "NYC Rockefeller Center tree and global Christmas displays",
+   "url": "https://secretnyc.co/nyc-rockefeller-center-tree-and-global-christmas-displays/",
+   "source": "Secret NYC",
+   "date": "Thu Dec 24",
+   "blurb": "The post NYC Rockefeller Center tree and global Christmas displays appeared first on Secret NYC ."
+  },
+  {
+   "title": "All is (mostly) calm, all is bright",
+   "url": "http://evgrieve.com/2026/12/all-is-mostly-calm-all-is-bright.html",
+   "source": "EV Grieve",
+   "date": "Thu Dec 24",
+   "blurb": "Photos by Stacie Joy As the Big Day approaches, here are a few holiday scenes from around the neighborhood ... starting with the Christmas toy giveaway hosted by the 9th Precinct Community Council and Community Affairs…"
+  },
+  {
+   "title": "It Was a Good Year for Tenants",
+   "url": "http://www.curbed.com/article/tenant-mamdani-2026-rent-freeze-ripoff-heat-buyback.html?utm_source=rss&utm_medium=social_acct&utm_campaign=feed-part",
+   "source": "Curbed NY",
+   "date": "Thu Dec 24",
+   "blurb": "And it wasn’t just the rent freeze."
+  },
+  {
+   "title": "Curbed’s 10 Most-Read Listing Stories of 2026",
+   "url": "http://www.curbed.com/article/curbed-top-10-most-read-listings-east-village-cottage-brooklyn-artists-compound-soho-cd-loft.html?utm_source=rss&utm_medium=social_acct&utm_campaign=feed-part",
+   "source": "Curbed NY",
+   "date": "Thu Dec 24",
+   "blurb": "Including a rooftop cottage in the East Village, a tenement stuffed with Victorian flourishes, and a Manhattan Beach château built like a bunker."
+  },
+  {
+   "title": "Wednesday's parting shots",
+   "url": "http://evgrieve.com/2026/12/wednesdays-parting-shots.html",
    "source": "EV Grieve",
    "date": "Wed Dec 23",
-   "blurb": "Photo on Dec. 12 by Stacie Joy Three days before Christmas, the longtime organizer of SantaCon NYC pleaded guilty in Manhattan federal court to filing a false tax return, The New York Times reported . Stefan Pildes, 51,…"
-  },
-  {
-   "title": "Timothée Chalamet is getting his own Knicks bobblehead at MSG tonight — and it’s a ‘Dune’ crossover",
-   "url": "https://secretnyc.co/timothee-chalamet-knicks-bobblehead-msg/",
-   "source": "Secret NYC",
-   "date": "Wed Dec 23",
-   "blurb": "Anyone who experienced the whirlwind that was summer 2026 in New York City likely owns a few shades of blue and orange by now. And if you do, you’re probably familiar with the sea of celebrity superfans who filled…"
+   "blurb": "Reader-submitted photos from today... ( above )... First Avenue between First Street and Second Street... and ( below ) Third Street between First Avenue and Second Avenue...."
   },
   {
    "title": "The Look Book Goes to Marina Abramovic’s 80th-Birthday Party",
@@ -38,41 +73,6 @@
    "source": "Curbed NY",
    "date": "Wed Dec 23",
    "blurb": "The dress code was “Balkan chic with a personal touch” as dinner guests toasted the artist’s eight decades at the Park Avenue Armory."
-  },
-  {
-   "title": "CLAUS CALL! Santa saved in rooftop 'rescue' on the Lower East Side",
-   "url": "http://evgrieve.com/2026/12/claus-call-santa-saved-in-rooftop.html",
-   "source": "EV Grieve",
-   "date": "Wed Dec 23",
-   "blurb": "Photos by Stacie Joy A Christmas catastrophe was averted Saturday on the Lower East Side when Santa Claus apparently crash-landed his sleigh on the roof of the Fort Pitt firehouse. The FDNY sprang into action, deploying…"
-  },
-  {
-   "title": "Manhattan Christmas trees and holiday displays video",
-   "url": "https://secretnyc.co/manhattan-christmas-trees-and-holiday-displays-video/",
-   "source": "Secret NYC",
-   "date": "Wed Dec 23",
-   "blurb": "The post Manhattan Christmas trees and holiday displays video appeared first on Secret NYC ."
-  },
-  {
-   "title": "Do You Cut the Line at Exit 31?",
-   "url": "http://www.curbed.com/article/bqe-exit-31-cutters-waiters-blockers-traffic-pattern-fix.html?utm_source=rss&utm_medium=social_acct&utm_campaign=feed-part",
-   "source": "Curbed NY",
-   "date": "Wed Dec 23",
-   "blurb": "The BQE’s most hated off-ramp is a psychological test for New York City drivers."
-  },
-  {
-   "title": "A New Level of Holiday Hell at Rockefeller Center",
-   "url": "http://www.curbed.com/article/rockefeller-center-crowd-control-2026-christmas-tree-lighting-lines.html?utm_source=rss&utm_medium=social_acct&utm_campaign=feed-part",
-   "source": "Curbed NY",
-   "date": "Wed Dec 23",
-   "blurb": "Crowds seem bigger than ever thanks to mild weather and an ever-expanding list of merry things to do."
-  },
-  {
-   "title": "Dec. 22's parting shot",
-   "url": "http://evgrieve.com/2026/12/dec-22s-parting-shot.html",
-   "source": "EV Grieve",
-   "date": "Tue Dec 22",
-   "blurb": "Joe Strummer (aka John Graham Mellor) died on this day in 2002 at age 50. As always, a photo of Dr. Revolt's mural — the first iteration created in 2004 — outside Niagara on Seventh Street and Avenue A... taken today."
   }
  ]
 }
