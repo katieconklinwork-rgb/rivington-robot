@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Paul & Tina's Rivington Robot</title>
-<link rel="stylesheet" href="styles.css?v=11">
+<link rel="stylesheet" href="styles.css?v=12">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <link rel="icon" type="image/png" href="apple-touch-icon.png?v=1">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=1">
@@ -117,8 +117,11 @@
       <div class="section-bar purple"></div>
       <h2>A quick subway ride away</h2>
       <span class="sub">10-ish minutes from your nearest station</span>
+      <button type="button" class="sec-toggle" data-target="subway-grid" aria-expanded="true" aria-label="Hide section">
+        <span class="sec-toggle-icon" aria-hidden="true">&#8722;</span>
+      </button>
     </div>
-    <div class="reach-grid">
+    <div class="reach-grid" id="subway-grid">
       <div class="reach-card purple">
         <div class="reach-head"><span class="line-bullet line-6">6</span><span class="reach-meta">FROM BLEECKER · 3 MIN</span></div>
         <div class="reach-name">Union Square</div>
@@ -241,13 +244,30 @@
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="js/robot.js?v=11"></script>
-<script src="js/events.js?v=11"></script>
-<script src="js/briefing.js?v=11"></script>
+<script src="js/robot.js?v=12"></script>
+<script src="js/events.js?v=12"></script>
+<script src="js/briefing.js?v=12"></script>
 <script>
 // Each init is wrapped so a hiccup in one (e.g. briefing.js not uploaded)
 // doesn't stop the others from running.
 function safely(fn) { try { fn(); } catch (e) { console.error(e); } }
+safely(() => {
+  // Section collapse toggles: a small +/- button whose data-target names the
+  // element to show/hide. Minus when open, plus when collapsed.
+  document.querySelectorAll('.sec-toggle').forEach(btn => {
+    const target = document.getElementById(btn.dataset.target);
+    if (!target) return;
+    const icon = btn.querySelector('.sec-toggle-icon');
+    const sync = () => {
+      const open = !target.classList.contains('collapsed');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? 'Hide section' : 'Show section');
+      if (icon) icon.textContent = open ? '\u2212' : '+';
+    };
+    btn.addEventListener('click', () => { target.classList.toggle('collapsed'); sync(); });
+    sync();
+  });
+});
 safely(() => RobotBriefing.init());
 safely(() => RobotEvents.initWeek({ listId: 'week-cal', chipsId: 'week-chips', reachId: 'week-reach', days: 2, perDay: 20 }));
 safely(() => Robot.initMap({ mapId: 'map', chipsId: 'map-filters', countId: 'ring-count' }));
