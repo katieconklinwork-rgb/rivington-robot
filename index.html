@@ -233,28 +233,6 @@
     </div>
   </section>
 
-  <!-- ================ AT THE APARTMENT (moved to bottom) ================ -->
-  <section id="home" class="home-sec">
-    <div class="section-head">
-      <div class="section-bar yellow"></div>
-      <h2>At the apartment</h2>
-      <span class="sub">8 Rivington St</span>
-    </div>
-    <div class="ap-grid">
-      <div class="ap-card">
-        <div class="ap-icon">🗑️</div>
-        <div class="ap-title">Trash &amp; recycling</div>
-        <div class="ap-main" id="ap-trash">—</div>
-        <div class="ap-sub" id="ap-trash-sub">Mon / Wed / Fri trash · Thu recycling · set out after 6pm the night before</div>
-      </div>
-      <div class="ap-card ap-stub">
-        <div class="ap-icon">➕</div>
-        <div class="ap-title">More to add</div>
-        <div class="ap-sub">Wi-Fi, laundry room hours, super's number, package room, building rules — drop them in and they'll live here.</div>
-      </div>
-    </div>
-  </section>
-
   <footer class="footer">
     <div class="footer-gradient"></div>
     Made with care for Paul &amp; Tina · 8 Rivington St · Updated every Sunday
@@ -271,7 +249,6 @@
 // doesn't stop the others from running.
 function safely(fn) { try { fn(); } catch (e) { console.error(e); } }
 safely(() => RobotBriefing.init());
-safely(() => RobotBriefing.initApartment());
 safely(() => RobotEvents.initWeek({ listId: 'week-cal', chipsId: 'week-chips', reachId: 'week-reach', days: 2, perDay: 20 }));
 safely(() => Robot.initMap({ mapId: 'map', chipsId: 'map-filters', countId: 'ring-count' }));
 safely(() => Robot.initDice({ btnId: 'roll-btn', vibesId: 'vibes', hintId: 'roll-hint', nameId: 'rr-name', metaId: 'rr-meta', resultId: 'roll-result' }));
