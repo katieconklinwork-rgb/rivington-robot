@@ -751,6 +751,58 @@ section:last-of-type { border-bottom: none; }
 }
 #map-full { height: calc(100vh - 220px); min-height: 500px; }
 
+/* Search bar that sits right above the filter chips — one combined control:
+   type to narrow the map, tap chips to filter by kind. */
+.map-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.map-search-icon {
+  position: absolute;
+  left: 14px;
+  font-size: 15px;
+  pointer-events: none;
+  opacity: 0.55;
+}
+.map-search-input {
+  width: 100%;
+  padding: 12px 40px 12px 40px;
+  border-radius: 14px;
+  border: 0.5px solid var(--rule);
+  background: white;
+  font: 15px var(--sans);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(44, 42, 36, 0.06);
+  -webkit-appearance: none;
+  appearance: none;
+}
+.map-search-input:focus {
+  outline: none;
+  border-color: var(--pink);
+  box-shadow: 0 0 0 3px var(--pink-50);
+}
+.map-search-input::-webkit-search-decoration,
+.map-search-input::-webkit-search-cancel-button { -webkit-appearance: none; }
+.map-search-clear {
+  position: absolute;
+  right: 8px;
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 50%;
+  background: var(--cream-3);
+  color: var(--ink-2);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.map-search-clear:hover { background: var(--rule); }
+
 .map-filters {
   display: flex;
   flex-wrap: wrap;

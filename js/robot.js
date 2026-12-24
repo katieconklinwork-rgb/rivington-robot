@@ -191,12 +191,19 @@
       const layer = L.layerGroup().addTo(map);
       // showAll is now always true — every place is always shown. There is no
       // "less certain listings" toggle anymore.
-      const state = { showAll: true };
+      const state = { showAll: true, query: '' };
       let on;
+      // Free-text search over name, kind, category, address and vibe tags.
+      function matchesQuery(p) {
+        const q = state.query;
+        if (!q) return true;
+        return (p.n + ' ' + (p.k || '') + ' ' + p.cat + ' ' + (p.a || '') + ' ' + (p.v || []).join(' '))
+          .toLowerCase().includes(q);
+      }
       function draw() {
         layer.clearLayers();
         // smaller dots first so picks sit on top
-        const list = d.places.filter(p => on.has(p.c));
+        const list = d.places.filter(p => on.has(p.c) && matchesQuery(p));
         list.sort((a, b) => (a.t === 'p') - (b.t === 'p'));
         list.forEach(p => {
           const pick = p.t === 'p';
@@ -207,17 +214,50 @@
         });
         if (opts.countId) {
           const c = document.getElementById(opts.countId);
-          if (c) c.textContent = list.length.toLocaleString() + ' places';
+          if (c) c.textContent = list.length.toLocaleString() + (state.query ? ' matches' : ' places');
         }
       }
-      on = buildChips(document.getElementById(opts.chipsId), d, () => { draw(); if (opts.onFilter) opts.onFilter(on, state.showAll); }, state);
+      function fireFilter() { if (opts.onFilter) opts.onFilter(on, state.showAll, state.query); }
+      on = buildChips(document.getElementById(opts.chipsId), d, () => { draw(); fireFilter(); }, state);
       draw();
       // make the shared `on` set reachable for chip re-renders
       state.on = on;
+
+      // Search bar, dropped in just above the filter chips so the two read as
+      // one control. Typing filters the dots on the map (and, where a list is
+      // wired up, the list too) by name, kind, address or vibe.
+      const chipsEl = document.getElementById(opts.chipsId);
+      if (chipsEl) {
+        const wrap = document.createElement('div');
+        wrap.className = 'map-search';
+        wrap.innerHTML =
+          '<span class="map-search-icon" aria-hidden="true">🔍</span>' +
+          '<input type="search" class="map-search-input" autocomplete="off" ' +
+          'placeholder="Search places — tacos, coffee, laundromat, vintage…" aria-label="Search places">' +
+          '<button type="button" class="map-search-clear" aria-label="Clear search" hidden>×</button>';
+        chipsEl.insertAdjacentElement('beforebegin', wrap);
+        const input = wrap.querySelector('.map-search-input');
+        const clear = wrap.querySelector('.map-search-clear');
+        input.addEventListener('input', () => {
+          state.query = input.value.trim().toLowerCase();
+          clear.hidden = !input.value;
+          draw();
+          fireFilter();
+        });
+        clear.addEventListener('click', () => {
+          input.value = '';
+          state.query = '';
+          clear.hidden = true;
+          draw();
+          fireFilter();
+          input.focus();
+        });
+      }
+
       // home on top of everything
       L.circleMarker(CENTER, { radius: 9, color: '#E24B4A', weight: 3, fillColor: '#2C2A24', fillOpacity: 1 })
         .addTo(map).bindPopup('<div class="pop-name">8 Rivington St</div><div class="pop-sub">Home base</div>');
-      if (opts.onReady) opts.onReady(d, on, () => state.showAll);
+      if (opts.onReady) opts.onReady(d, on, () => state.showAll, () => state.query);
     }).catch(err => {
       el.insertAdjacentHTML('afterend', '<p class="load-err">The place list didn\'t load. Pull down to refresh.</p>');
       console.error(err);
@@ -230,10 +270,12 @@
     const search = document.getElementById(opts.searchId);
     const more = document.getElementById(opts.moreId);
     if (!box) return;
-    let state = { d: null, on: null, showAll: false, limit: 60 };
+    let state = { d: null, on: null, showAll: false, limit: 60, query: '' };
     function render() {
       if (!state.d) return;
-      const q = (search && search.value || '').trim().toLowerCase();
+      // The list follows the map's search box; if this page still has its own
+      // input, that wins for whatever's typed in it.
+      const q = (search && search.value.trim().toLowerCase()) || state.query || '';
       const rows = state.d.places.filter(p => state.on.has(p.c) &&
         (!q || (p.n + ' ' + (p.k || '') + ' ' + p.cat + ' ' + (p.a || '') + ' ' + (p.v || []).join(' ')).toLowerCase().includes(q)));
       box.innerHTML = rows.slice(0, state.limit).map(p =>
@@ -256,8 +298,16 @@
     if (search) search.addEventListener('input', () => { state.limit = 60; render(); });
     if (more) more.addEventListener('click', () => { state.limit += 120; render(); });
     return {
-      ready(d, on, showAllFn) { state.d = d; state.on = on; state.showAll = showAllFn(); render(); },
-      filter(on, showAll) { state.on = on; state.showAll = showAll; state.limit = 60; render(); }
+      ready(d, on, showAllFn, queryFn) {
+        state.d = d; state.on = on; state.showAll = showAllFn();
+        if (queryFn) state.query = queryFn();
+        render();
+      },
+      filter(on, showAll, query) {
+        state.on = on; state.showAll = showAll;
+        if (query !== undefined) state.query = query;
+        state.limit = 60; render();
+      }
     };
   }
 
