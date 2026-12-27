@@ -1,310 +1,116 @@
 {
- "edition": "2026-12-20",
- "new_count": 798,
- "gone_count": 328,
- "new": [
-  {
-   "n": "Freemans",
-   "k": "Restaurants",
-   "a": "2 Freeman Alley",
-   "m": 1,
-   "y": 40.721984,
-   "x": -73.992446
-  },
-  {
-   "n": "Freeman Alley",
-   "k": "art_gallery",
-   "a": "12 Rivington St",
-   "m": 1,
-   "y": 40.72172,
-   "x": -73.992527
-  },
-  {
-   "n": "The Sunshine Hotel",
-   "k": "hotel",
-   "a": "245 Bowery",
-   "m": 1,
-   "y": 40.722635,
-   "x": -73.992794
-  },
-  {
-   "n": "yellow fever",
-   "k": "clothing_store",
-   "a": "9 Stanton St",
-   "m": 1,
-   "y": 40.722445,
-   "x": -73.99242
-  },
-  {
-   "n": "Paula Rubenstein",
-   "k": "antique_store",
-   "a": "195 Chrystie St",
-   "m": 1,
-   "y": 40.721968,
-   "x": -73.99218
-  },
-  {
-   "n": "Pizza Junkie",
-   "k": "pizza_restaurant",
-   "a": "11 Stanton St",
-   "m": 1,
-   "y": 40.722681,
-   "x": -73.992401
-  },
-  {
-   "n": "Unscripted Ink",
-   "k": "tattoo_and_piercing",
-   "a": "3 Freeman Alley",
-   "m": 1,
-   "y": 40.721886,
-   "x": -73.992809
-  },
-  {
-   "n": "Kitty's Canteen",
-   "k": "southern_american_restaurant",
-   "a": "9 Stanton St",
-   "m": 1,
-   "y": 40.722685,
-   "x": -73.992428
-  },
-  {
-   "n": "Queens Beauty Parlor",
-   "k": "beauty_salon",
-   "a": "203 Chrystie St",
-   "m": 1,
-   "y": 40.722328,
-   "x": -73.991978
-  },
-  {
-   "n": "Lower East Athletic",
-   "k": "gym",
-   "a": "199 Chrystie St",
-   "m": 1,
-   "y": 40.722218,
-   "x": -73.992119
-  },
-  {
-   "n": "PlantShed",
-   "k": "flowers_and_gifts_store",
-   "a": "1 Prince St",
-   "m": 2,
-   "y": 40.722532,
-   "x": -73.993401
-  },
-  {
-   "n": "215 Chrystie",
-   "k": "historic_site",
-   "a": "215 Chrystie St",
-   "m": 2,
-   "y": 40.723043,
-   "x": -73.992016
-  }
- ],
- "gone": [
-  {
-   "n": "Freemans Sporting Club Barbershop",
-   "k": "barber",
-   "a": "10 Rivington St",
-   "m": 1,
-   "y": 40.721491,
-   "x": -73.992718
-  },
-  {
-   "n": "Sunshine Hotel",
-   "k": "hotel",
-   "a": "241 Bowery",
-   "m": 1,
-   "y": 40.722553,
-   "x": -73.992863
-  },
-  {
-   "n": "International Playground",
-   "k": "clothing_store",
-   "a": "13 Stanton St",
-   "m": 1,
-   "y": 40.722445,
-   "x": -73.99242
-  },
-  {
-   "n": "International Center of Photography",
-   "k": "art_gallery",
-   "a": "250 Bowery",
-   "m": 2,
-   "y": 40.723009,
-   "x": -73.993031
-  },
-  {
-   "n": "The Bowery Ballroom",
-   "k": "art_museum",
-   "a": "251 Bowery",
-   "m": 2,
-   "y": 40.723076,
-   "x": -73.992836
-  },
-  {
-   "n": "Off Soho Suites Hotel",
-   "k": "hotel",
-   "a": "11 Rivington St",
-   "m": 2,
-   "y": 40.721315,
-   "x": -73.992702
-  },
-  {
-   "n": "LINES New York",
-   "k": "womens_clothing_store",
-   "a": "21 E 1st St",
-   "m": 2,
-   "y": 40.722919,
-   "x": -73.992779
-  },
-  {
-   "n": "New York City Riverside Park",
-   "k": "park",
-   "a": "New York City Riverside Park",
-   "m": 2,
-   "y": 40.722921,
-   "x": -73.991764
-  },
-  {
-   "n": "Indochina Sino-American Community Center(ISACC)",
-   "k": "community_center",
-   "a": "170 Forsyth St",
-   "m": 2,
-   "y": 40.721178,
-   "x": -73.991238
-  },
-  {
-   "n": "raddbarber",
-   "k": "barber",
-   "a": "184 Forsyth St",
-   "m": 2,
-   "y": 40.721672,
-   "x": -73.990833
-  },
-  {
-   "n": "Bowery Showroom",
-   "k": "nursery_and_gardening_store",
-   "a": "57 Stanton St",
-   "m": 2,
-   "y": 40.721897,
-   "x": -73.990253
-  },
-  {
-   "n": "Public Arts",
-   "k": "music_venue",
-   "a": "215 Chrystie St",
-   "m": 2,
-   "y": 40.723049,
-   "x": -73.991779
-  }
- ],
+ "edition": "2026-12-27",
+ "new_count": 0,
+ "gone_count": 0,
+ "new": [],
+ "gone": [],
  "events": [
   {
-   "name": "Snowy Sunset",
-   "start": "2026-12-20T00:00:00-05:00",
-   "end": "2026-12-20T13:30:00-05:00",
+   "name": "Iridescent Snowdrift",
+   "start": "2026-12-27T00:00:00-05:00",
+   "end": "2026-12-27T13:30:00-05:00",
    "venue": "Muse Paintbar - Tribeca",
    "address": "",
-   "url": "https://donyc.com/events/2026/12/20/snowy-sunset-tickets",
-   "source": "DoNYC",
-   "near": "Tribeca",
-   "category": "Art"
-  },
-  {
-   "name": "Cabin in the Snow",
-   "start": "2026-12-20T00:00:00-05:00",
-   "end": "2026-12-20T13:30:00-05:00",
-   "venue": "Muse Paintbar - Tribeca",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/20/cabin-in-the-snow-tickets",
+   "url": "https://donyc.com/events/2026/12/27/iridescent-snowdrift-tickets",
    "source": "DoNYC",
    "near": "Tribeca",
    "category": "Art"
   },
   {
    "name": "Statue & Skyline Holiday Cocoa Cruise",
-   "start": "2026-12-20T09:00:00-05:00",
-   "end": "2026-12-20T11:15:00-05:00",
+   "start": "2026-12-27T09:45:00-05:00",
+   "end": "2026-12-27T11:15:00-05:00",
    "venue": "Chelsea Piers",
    "address": "",
-   "url": "https://donyc.com/events/2026/12/20/statue-skyline-holiday-cocoa-cruise-tickets",
+   "url": "https://donyc.com/events/2026/12/27/statue-skyline-holiday-cocoa-cruise-tickets",
    "source": "DoNYC",
    "near": "Chelsea",
    "category": "Other/Fun/Deals"
   },
   {
    "name": "Around Manhattan Holiday Brunch Cruise",
-   "start": "2026-12-20T10:00:00-05:00",
-   "end": "2026-12-20T12:45:00-05:00",
+   "start": "2026-12-27T10:00:00-05:00",
+   "end": "2026-12-27T12:45:00-05:00",
    "venue": "Chelsea Piers",
    "address": "",
-   "url": "https://donyc.com/events/2026/12/20/around-manhattan-holiday-brunch-cruise-tickets",
+   "url": "https://donyc.com/events/2026/12/27/around-manhattan-holiday-brunch-cruise-tickets",
    "source": "DoNYC",
    "near": "Chelsea",
    "category": "Other/Fun/Deals"
   },
   {
-   "name": "GATHERNYC Timo Andres, piano + friends: Andres & Bacewicz",
-   "start": "2026-12-20T11:00:00-05:00",
+   "name": "It’s a Wonderful Life",
+   "start": "2026-12-27T11:00:00-05:00",
+   "end": null,
+   "venue": "Nitehawk Cinema - Williamsburg",
+   "address": "",
+   "url": "https://donyc.com/events/2026/12/27/it-s-a-wonderful-life-tickets",
+   "source": "DoNYC",
+   "near": "Williamsburg / Greenpoint",
+   "category": "Film"
+  },
+  {
+   "name": "GatherNYC — program TBA",
+   "start": "2026-12-27T11:00:00-05:00",
    "end": null,
    "venue": "Smalls Jazz Club",
    "address": "",
-   "url": "https://donyc.com/events/2026/12/20/gathernyc-timo-andres-piano-friends-andres-bacewicz-tickets",
+   "url": "https://donyc.com/events/2026/12/27/gathernyc-program-tba-tickets",
    "source": "DoNYC",
    "near": "West Village",
    "category": "Music"
   },
   {
-   "name": "Spoons Toons & Booze Christmas Special",
-   "start": "2026-12-20T11:20:00-05:00",
+   "name": "Jingle All the Way",
+   "start": "2026-12-27T11:15:00-05:00",
    "end": null,
    "venue": "Nitehawk Cinema - Williamsburg",
    "address": "",
-   "url": "https://donyc.com/events/2026/12/20/spoons-toons-booze-christmas-special-tickets",
+   "url": "https://donyc.com/events/2026/12/27/jingle-all-the-way-tickets",
    "source": "DoNYC",
    "near": "Williamsburg / Greenpoint",
    "category": "Film"
   },
   {
-   "name": "The Preacher’s Wife",
-   "start": "2026-12-20T11:30:00-05:00",
+   "name": "The Rock And Roll Playhouse Plays: Music of Olivia Rodrigo for Kids",
+   "start": "2026-12-27T12:00:00-05:00",
    "end": null,
-   "venue": "Nitehawk Cinema - Williamsburg",
+   "venue": "Brooklyn Bowl",
    "address": "",
-   "url": "https://donyc.com/events/2026/12/20/the-preacher-s-wife-tickets",
+   "url": "https://donyc.com/events/2026/12/27/the-rock-and-roll-playhouse-plays-music-of-olivia-rodrigo-for-kids-tickets",
    "source": "DoNYC",
    "near": "Williamsburg / Greenpoint",
-   "category": "Film"
+   "category": "Music"
+  },
+  {
+   "name": "AIANY Architecture Boat Tour",
+   "start": "2026-12-27T12:00:00-05:00",
+   "end": "2026-12-27T14:45:00-05:00",
+   "venue": "Chelsea Piers",
+   "address": "",
+   "url": "https://donyc.com/events/2026/12/27/aiany-architecture-boat-tour-tickets",
+   "source": "DoNYC",
+   "near": "Chelsea",
+   "category": "Other/Fun/Deals"
   },
   {
    "name": "Songwriters Open Mic",
-   "start": "2026-12-20T12:30:00-05:00",
+   "start": "2026-12-27T12:30:00-05:00",
    "end": null,
    "venue": "Lucinda’s",
    "address": "",
-   "url": "https://donyc.com/events/2026/12/20/songwriters-open-mic-tickets",
+   "url": "https://donyc.com/events/2026/12/27/songwriters-open-mic-tickets",
    "source": "DoNYC",
    "near": "Alphabet City",
    "category": "Music"
   },
   {
-   "name": "The World Famous Harlem Gospel Choir",
-   "start": "2026-12-20T13:00:00-05:00",
-   "end": null,
-   "venue": "Blue Note Jazz Club",
-   "address": "",
-   "url": "https://donyc.com/events/2026/12/20/the-world-famous-harlem-gospel-choir-tickets",
-   "source": "DoNYC",
-   "near": "Greenwich Village / NYU Area",
-   "category": "Music"
-  },
-  {
    "name": "Cocoa & Carols \"Sing-Along\" Holiday Cruise",
-   "start": "2026-12-20T13:45:00-05:00",
-   "end": "2026-12-20T15:15:00-05:00",
+   "start": "2026-12-27T12:30:00-05:00",
+   "end": "2026-12-27T14:00:00-05:00",
    "venue": "Chelsea Piers",
    "address": "",
-   "url": "https://donyc.com/events/2026/12/20/cocoa-carols-sing-along-holiday-cruise-tickets",
+   "url": "https://donyc.com/events/2026/12/27/cocoa-carols-sing-along-holiday-cruise-tickets",
    "source": "DoNYC",
    "near": "Chelsea",
    "category": "Other/Fun/Deals"
@@ -312,67 +118,67 @@
  ],
  "news": [
   {
+   "title": "Bushwick locals line up for soup at The Little Bookshop",
+   "url": "https://secretnyc.co/bushwick-locals-line-up-for-soup-at-the-little-bookshop/",
+   "source": "Secret NYC",
+   "date": "Sun Dec 27",
+   "blurb": "The post Bushwick locals line up for soup at The Little Bookshop appeared first on Secret NYC ."
+  },
+  {
    "title": "EV Grieve's East Village Week in Review",
-   "url": "http://evgrieve.com/2026/12/ev-grieves-east-village-week-in-review_01465729658.html",
+   "url": "http://evgrieve.com/2026/12/ev-grieves-east-village-week-in-review_01887385193.html",
    "source": "EV Grieve",
-   "date": "Sun Dec 20",
-   "blurb": "Posts this past week included (with an early discard on 7th Street via Derek Berg ) • Honoring Abdul Saleh with a street co-naming on 13th Street and Avenue B ( Dec. 17 ) • 50 years of Fun City Tattoo and a changing…"
+   "date": "Sun Dec 27",
+   "blurb": "Posts from this past holiday week included (with a mural by @inkman00 in Freemans Alley)... • Restoring the former P.S. 64: Aaron Sosnick on the realities of an ambitious undertaking ( Dec. 21 ) ... At the former P.S.…"
   },
   {
-   "title": "An 11-hour direct Amtrak winter train from NYC drops you right across from ‘America’s Resort’ with a Cold War bunker, daily afternoon tea, and sulphur baths",
-   "url": "https://secretnyc.co/nyc-white-sulphur-springs-amtrak-cardinal-greenbrier-winter-train/",
+   "title": "This 3-hour Amtrak train from Manhattan takes you near New England’s largest winter festival from $18 one-way, with 150+ events, a chili cook-off, and Gilded Age mansions",
+   "url": "https://secretnyc.co/amtrak-nyc-newport-winter-festival-rhode-island-train/",
    "source": "Secret NYC",
-   "date": "Sun Dec 20",
-   "blurb": "When the Cardinal runs and where it stops Why the ride is half the trip Arriving at The Greenbrier Don’t miss out! Follow us on Facebook, Instagram, and now on WhatsApp, too! See also: From $54, this 178-mile Amtrak…"
+   "date": "Sun Dec 27",
+   "blurb": "What is on the 2027 calendar Where to stay and what to pair with your weekend Don’t miss out! Follow us on Facebook, Instagram, and now on WhatsApp, too! See also: This direct Amtrak train from Manhattan takes you to…"
   },
   {
-   "title": "Just 40 miles from NYC, a Metro-North train gets you to this Christmas light trail with 11 holiday zones, a lakeside light walk, a heated cocoa igloo and free photos with Santa",
-   "url": "https://secretnyc.co/twinkle-tinsel-christmas-light-trail-monroe-ny-zones-tickets/",
+   "title": "This sprawling ‘Thermal City’ sits at the foot of a mountain just 90 minutes from NYC — with steaming Icelandic-style baths, theatrical sauna rituals, & unlimited-time passes",
+   "url": "https://secretnyc.co/forena-cite-thermale-mont-saint-bruno-quebec-canada/",
    "source": "Secret NYC",
-   "date": "Sun Dec 20",
-   "blurb": "Skip the traffic this holiday season and start planning the easiest holiday escape you can get to without a car. For just a $28.30 round trip, Metro-North’s Port Jervis Line will carry you from Penn Station up through…"
+   "date": "Sun Dec 27",
+   "blurb": "The post This sprawling ‘Thermal City’ sits at the foot of a mountain just 90 minutes from NYC — with steaming Icelandic-style baths, theatrical sauna rituals, & unlimited-time passes appeared first on Secret NYC ."
   },
   {
-   "title": "For just $70, this legendary 959-mile overnight train lets you fall asleep in Manhattan and wake up on the Great Lakes — winding past frozen Hudson cliffs, snow-dusted lighthouses, & icy river coves",
-   "url": "https://secretnyc.co/scenic-winter-train-nyc-to-chicago-amtrak-lake-shore-limited/",
-   "source": "Secret NYC",
-   "date": "Sun Dec 20",
-   "blurb": "959 miles of frozen Hudson cliffs, the Erie Canal, and Great Lakes views Daily 3:40 pm departures, wide seats, and cozy private cabins Pro tip: Because the lowest ~$70 coach fares and private roomettes sell out fastest…"
-  },
-  {
-   "title": "And now, dumplings at Ray's Candy Store",
-   "url": "http://evgrieve.com/2026/12/and-now-dumplings-at-rays-candy-store.html",
+   "title": "Saturday's parting shots",
+   "url": "http://evgrieve.com/2026/12/saturdays-parting-shots.html",
    "source": "EV Grieve",
-   "date": "Sat Dec 19",
-   "blurb": "EVG reader Peter Brownscombe reports that Ray's Candy Store, 113 Avenue A near Seventh Street, has added dumplings to its menu. Both meat and vegetable varieties are available (ideal, Peter notes, after a few beers).…"
+   "date": "Sat Dec 26",
+   "blurb": "Photos by Stacie Joy A holiday look at one of our favorite stoops... leading up to Search & Destroy, the punk-vintage emporium that opened in 1992 at 25 St. Mark's Place between Second Avenue and Third Avenue..."
   },
   {
-   "title": "Saturday's opening shot",
-   "url": "http://evgrieve.com/2026/12/saturdays-opening-shot_0606735571.html",
+   "title": "Details on Mulchfest 2027: The fir is about to fly",
+   "url": "http://evgrieve.com/2026/12/details-on-mulchfest-2027-fir-is-about.html",
    "source": "EV Grieve",
-   "date": "Sat Dec 19",
-   "blurb": "Photo by Stacie Joy A holiday scene on Fifth Street between First and Second Avenues. And if you want to see it in action... Beautiful little air-conditioner-topped animated Christmas scene on 5th Street in the East…"
+   "date": "Sat Dec 26",
+   "blurb": "Having fulfilled their seasonal obligations, Christmas trees across the city are now facing their next career move: mulch. The annual NYC Parks Mulchfest begins today ( Dec. 26! ) and continues through Jan. 10. You can…"
   },
   {
-   "title": "Ayat is Fighting to Stay at Its East Village Location",
-   "url": "http://www.curbed.com/article/ayat-suing-east-village-landlord.html?utm_source=rss&utm_medium=social_acct&utm_campaign=feed-part",
+   "title": "It Was a Good Year for Tenants",
+   "url": "http://www.curbed.com/article/tenant-mamdani-2026-rent-freeze-ripoff-heat-buyback.html?utm_source=rss&utm_medium=social_acct&utm_campaign=feed-part",
    "source": "Curbed NY",
-   "date": "Fri Dec 18",
-   "blurb": "The Palestinian restaurant chain says its landlord is asking for double the rent to put up some tables and chairs."
+   "date": "Thu Dec 24",
+   "blurb": "And it wasn’t just the rent freeze."
   },
   {
-   "title": "The Millionaire’s Holdout on Billionaires’ Row",
-   "url": "http://www.curbed.com/article/vanderbilt-house-billionaires-row-preservation-demolition-holdout.html?utm_source=rss&utm_medium=social_acct&utm_campaign=feed-part",
+   "title": "Curbed’s 10 Most-Read Listing Stories of 2026",
+   "url": "http://www.curbed.com/article/curbed-top-10-most-read-listings-east-village-cottage-brooklyn-artists-compound-soho-cd-loft.html?utm_source=rss&utm_medium=social_acct&utm_campaign=feed-part",
    "source": "Curbed NY",
-   "date": "Fri Dec 18",
-   "blurb": "An 1891 mansion built for a Vanderbilt heir is, most likely, in its last days."
+   "date": "Thu Dec 24",
+   "blurb": "Including a rooftop cottage in the East Village, a tenement stuffed with Victorian flourishes, and a Manhattan Beach château built like a bunker."
   },
   {
-   "title": "A Week of Way Too Many Good Windows",
-   "url": "http://www.curbed.com/article/best-nyc-apartments-for-rent-december-17-2026.html?utm_source=rss&utm_medium=social_acct&utm_campaign=feed-part",
+   "title": "The Look Book Goes to Marina Abramovic’s 80th-Birthday Party",
+   "url": "http://www.curbed.com/article/marina-abramovic-80th-birthday-photos.html?utm_source=rss&utm_medium=social_acct&utm_campaign=feed-part",
    "source": "Curbed NY",
-   "date": "Fri Dec 18",
-   "blurb": "This week’s worth-it New York City apartment listings."
+   "date": "Wed Dec 23",
+   "blurb": "The dress code was “Balkan chic with a personal touch” as dinner guests toasted the artist’s eight decades at the Park Avenue Armory."
   }
  ]
 }
