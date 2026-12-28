@@ -1,57 +1,50 @@
 {
- "built": "2026-12-27",
+ "built": "2026-12-28",
  "sources_ok": [
   "EV Grieve",
   "The Lo-Down",
   "The Village Sun",
-  "Secret NYC",
   "Curbed NY"
  ],
  "sources_failed": [
+  "Secret NYC",
   "ILoveTheLES"
  ],
  "news": [
   {
-   "title": "Bushwick locals line up for soup at The Little Bookshop",
-   "url": "https://secretnyc.co/bushwick-locals-line-up-for-soup-at-the-little-bookshop/",
-   "source": "Secret NYC",
-   "date": "Sun Dec 27",
-   "blurb": "The post Bushwick locals line up for soup at The Little Bookshop appeared first on Secret NYC ."
+   "title": "‘We Didn’t Bring Enough Stickers!’",
+   "url": "http://www.curbed.com/article/alternate-side-parking-violators-stickers.html?utm_source=rss&utm_medium=social_acct&utm_campaign=feed-part",
+   "source": "Curbed NY",
+   "date": "Mon Dec 28",
+   "blurb": "After a decade-plus-long hiatus, the neon stickers are back and alternate-side-parking offenders are afraid once again."
   },
   {
-   "title": "EV Grieve's East Village Week in Review",
-   "url": "http://evgrieve.com/2026/12/ev-grieves-east-village-week-in-review_01887385193.html",
+   "title": "The Grandest of the Grand Mansions on Albemarle Road",
+   "url": "http://www.curbed.com/article/truly-terrific-albemarle-road-prospect-park-south-gale-house.html?utm_source=rss&utm_medium=social_acct&utm_campaign=feed-part",
+   "source": "Curbed NY",
+   "date": "Mon Dec 28",
+   "blurb": "A meticulously restored 1905 Colonial Revival that has played a kingly lair and the site of an explosive spy op lists for $11.75 million."
+  },
+  {
+   "title": "At Slow Dials, making time to do a little of everything (or nothing) on 2nd Street",
+   "url": "http://evgrieve.com/2026/12/at-slow-dials-making-time-to-do-little.html",
    "source": "EV Grieve",
-   "date": "Sun Dec 27",
-   "blurb": "Posts from this past holiday week included (with a mural by @inkman00 in Freemans Alley)... • Restoring the former P.S. 64: Aaron Sosnick on the realities of an ambitious undertaking ( Dec. 21 ) ... At the former P.S.…"
+   "date": "Mon Dec 28",
+   "blurb": "Photos and reporting by Stacie Joy What do you do when you have an hour to kill in the East Village and don't particularly want to spend it staring at your phone? That's part of the thinking behind Slow Dials , a new…"
   },
   {
-   "title": "This 3-hour Amtrak train from Manhattan takes you near New England’s largest winter festival from $18 one-way, with 150+ events, a chili cook-off, and Gilded Age mansions",
-   "url": "https://secretnyc.co/amtrak-nyc-newport-winter-festival-rhode-island-train/",
-   "source": "Secret NYC",
-   "date": "Sun Dec 27",
-   "blurb": "What is on the 2027 calendar Where to stay and what to pair with your weekend Don’t miss out! Follow us on Facebook, Instagram, and now on WhatsApp, too! See also: This direct Amtrak train from Manhattan takes you to…"
-  },
-  {
-   "title": "This sprawling ‘Thermal City’ sits at the foot of a mountain just 90 minutes from NYC — with steaming Icelandic-style baths, theatrical sauna rituals, & unlimited-time passes",
-   "url": "https://secretnyc.co/forena-cite-thermale-mont-saint-bruno-quebec-canada/",
-   "source": "Secret NYC",
-   "date": "Sun Dec 27",
-   "blurb": "The post This sprawling ‘Thermal City’ sits at the foot of a mountain just 90 minutes from NYC — with steaming Icelandic-style baths, theatrical sauna rituals, & unlimited-time passes appeared first on Secret NYC ."
-  },
-  {
-   "title": "Saturday's parting shots",
-   "url": "http://evgrieve.com/2026/12/saturdays-parting-shots.html",
+   "title": "Openings: Pookie Bakery on 1st Avenue",
+   "url": "http://evgrieve.com/2026/12/openings-pookie-bakery-on-1st-avenue.html",
    "source": "EV Grieve",
-   "date": "Sat Dec 26",
-   "blurb": "Photos by Stacie Joy A holiday look at one of our favorite stoops... leading up to Search & Destroy, the punk-vintage emporium that opened in 1992 at 25 St. Mark's Place between Second Avenue and Third Avenue..."
+   "date": "Mon Dec 28",
+   "blurb": "Photos by Stacie Joy Pookie Bakery is now open at 139 First Ave., between St. Mark's Place and Ninth Street. The shop, which debuted on Dec. 19 just in time to crush any New Year's Resolutions, specializes in oversized…"
   },
   {
-   "title": "Details on Mulchfest 2027: The fir is about to fly",
-   "url": "http://evgrieve.com/2026/12/details-on-mulchfest-2027-fir-is-about.html",
+   "title": "Signage alert: Frankies Espresso Bar on 7th Street",
+   "url": "http://evgrieve.com/2026/12/signage-alert-frankies-espresso-bar-on.html",
    "source": "EV Grieve",
-   "date": "Sat Dec 26",
-   "blurb": "Having fulfilled their seasonal obligations, Christmas trees across the city are now facing their next career move: mulch. The annual NYC Parks Mulchfest begins today ( Dec. 26! ) and continues through Jan. 10. You can…"
+   "date": "Mon Dec 28",
+   "blurb": "Photos by Stacie Joy Signage is up for Frankies Espresso Bar at 111 E. Seventh St. between Avenue A and First Avenue. The principal, Keri Rainone, received administrative approval from CB3 last month for a beer-and-wine…"
   },
   {
    "title": "It Was a Good Year for Tenants",
@@ -59,20 +52,6 @@
    "source": "Curbed NY",
    "date": "Thu Dec 24",
    "blurb": "And it wasn’t just the rent freeze."
-  },
-  {
-   "title": "Curbed’s 10 Most-Read Listing Stories of 2026",
-   "url": "http://www.curbed.com/article/curbed-top-10-most-read-listings-east-village-cottage-brooklyn-artists-compound-soho-cd-loft.html?utm_source=rss&utm_medium=social_acct&utm_campaign=feed-part",
-   "source": "Curbed NY",
-   "date": "Thu Dec 24",
-   "blurb": "Including a rooftop cottage in the East Village, a tenement stuffed with Victorian flourishes, and a Manhattan Beach château built like a bunker."
-  },
-  {
-   "title": "The Look Book Goes to Marina Abramovic’s 80th-Birthday Party",
-   "url": "http://www.curbed.com/article/marina-abramovic-80th-birthday-photos.html?utm_source=rss&utm_medium=social_acct&utm_campaign=feed-part",
-   "source": "Curbed NY",
-   "date": "Wed Dec 23",
-   "blurb": "The dress code was “Balkan chic with a personal touch” as dinner guests toasted the artist’s eight decades at the Park Avenue Armory."
   }
  ]
 }
