@@ -1,57 +1,78 @@
 {
- "built": "2026-12-28",
+ "built": "2026-12-29",
  "sources_ok": [
   "EV Grieve",
   "The Lo-Down",
   "The Village Sun",
+  "Secret NYC",
   "Curbed NY"
  ],
  "sources_failed": [
-  "Secret NYC",
   "ILoveTheLES"
  ],
  "news": [
+  {
+   "title": "Dick Clark’s New Year’s Rockin’ Eve 2027 schedule: when Lainey Wilson, Carly Rae Jepsen, and Train take the Times Square stage on December 31—and how to watch live",
+   "url": "https://secretnyc.co/dick-clark-new-year-rockin-eve-2027/",
+   "source": "Secret NYC",
+   "date": "Tue Dec 29",
+   "blurb": "Times Square set times for the Rockin’ Eve acts Other musical festivities in Times Square The rest of the nationwide lineup The post Dick Clark’s New Year’s Rockin’ Eve 2027 schedule: when Lainey Wilson, Carly Rae…"
+  },
+  {
+   "title": "Just 90 minutes from NYC, this 1869 Victorian castle has an open-air cliffside skating rink — with a 39-foot stone fireplace, $35 weekday passes, & scenic Amtrak access",
+   "url": "https://secretnyc.co/mohonk-mountain-house-cliffside-ice-skating-rink/",
+   "source": "Secret NYC",
+   "date": "Tue Dec 29",
+   "blurb": "A 9,375-square-foot cliffside rink and a 39-foot stone fireplace Built for both first-timers and seasoned skaters, Mohonk’s refrigerated open-air pavilion spans 9,375 square feet, framing every lap with views of Lake…"
+  },
+  {
+   "title": "Times Square NYE 2027 confetti test run",
+   "url": "https://secretnyc.co/times-square-nye-2027-confetti-test-run/",
+   "source": "Secret NYC",
+   "date": "Tue Dec 29",
+   "blurb": "The post Times Square NYE 2027 confetti test run appeared first on Secret NYC ."
+  },
+  {
+   "title": "A $70 Million Mansion, a $400 Million Beauty-Shop Lease, and Other 2026 Records",
+   "url": "http://www.curbed.com/article/most-expensive-townhouse-rental-apartment-new-york-2026.html?utm_source=rss&utm_medium=social_acct&utm_campaign=feed-part",
+   "source": "Curbed NY",
+   "date": "Tue Dec 29",
+   "blurb": "Whether you were looking for a storefront, a penthouse, or a workaday two-bedroom, New York’s real-estate market was more frenzied than ever."
+  },
+  {
+   "title": "Wendy Goodman’s Most-Read ‘Great Rooms’ of 2026",
+   "url": "http://www.curbed.com/article/wendy-goodman-most-read-stories-great-rooms-2026.html?utm_source=rss&utm_medium=social_acct&utm_campaign=feed-part",
+   "source": "Curbed NY",
+   "date": "Tue Dec 29",
+   "blurb": "The homes you loved, from a former boardinghouse in Park Slope to a Hamptons cottage with a literary past."
+  },
+  {
+   "title": "After 50 years, a new chapter for Ibiza on 9th Street",
+   "url": "http://evgrieve.com/2026/12/after-50-years-new-chapter-for-ibiza-on.html",
+   "source": "EV Grieve",
+   "date": "Tue Dec 29",
+   "blurb": "Photos and story by Steven After 50 years in the independent clothing business, including the past eight at 321 E. Ninth St. between First Avenue and Second Avenue, Ibiza NYC owners Chrys Hordijenko and John Husiak are…"
+  },
+  {
+   "title": "The smoke-shop beat goes on",
+   "url": "http://evgrieve.com/2026/12/the-smoke-shop-beat-goes-on.html",
+   "source": "EV Grieve",
+   "date": "Tue Dec 29",
+   "blurb": "Keeping you abreast of the latest developments on the neighborhood smoke-shop front... First up: The Marks Mart is now open on St. Mark's Place between Avenue A and First Avenue, where you'll find the usual assortment…"
+  },
+  {
+   "title": "Monday's parting shot",
+   "url": "http://evgrieve.com/2026/12/mondays-parting-shot_01871218601.html",
+   "source": "EV Grieve",
+   "date": "Mon Dec 28",
+   "blurb": "Today in Tompkins Square Park when it was raining but not pouring..."
+  },
   {
    "title": "‘We Didn’t Bring Enough Stickers!’",
    "url": "http://www.curbed.com/article/alternate-side-parking-violators-stickers.html?utm_source=rss&utm_medium=social_acct&utm_campaign=feed-part",
    "source": "Curbed NY",
    "date": "Mon Dec 28",
    "blurb": "After a decade-plus-long hiatus, the neon stickers are back and alternate-side-parking offenders are afraid once again."
-  },
-  {
-   "title": "The Grandest of the Grand Mansions on Albemarle Road",
-   "url": "http://www.curbed.com/article/truly-terrific-albemarle-road-prospect-park-south-gale-house.html?utm_source=rss&utm_medium=social_acct&utm_campaign=feed-part",
-   "source": "Curbed NY",
-   "date": "Mon Dec 28",
-   "blurb": "A meticulously restored 1905 Colonial Revival that has played a kingly lair and the site of an explosive spy op lists for $11.75 million."
-  },
-  {
-   "title": "At Slow Dials, making time to do a little of everything (or nothing) on 2nd Street",
-   "url": "http://evgrieve.com/2026/12/at-slow-dials-making-time-to-do-little.html",
-   "source": "EV Grieve",
-   "date": "Mon Dec 28",
-   "blurb": "Photos and reporting by Stacie Joy What do you do when you have an hour to kill in the East Village and don't particularly want to spend it staring at your phone? That's part of the thinking behind Slow Dials , a new…"
-  },
-  {
-   "title": "Openings: Pookie Bakery on 1st Avenue",
-   "url": "http://evgrieve.com/2026/12/openings-pookie-bakery-on-1st-avenue.html",
-   "source": "EV Grieve",
-   "date": "Mon Dec 28",
-   "blurb": "Photos by Stacie Joy Pookie Bakery is now open at 139 First Ave., between St. Mark's Place and Ninth Street. The shop, which debuted on Dec. 19 just in time to crush any New Year's Resolutions, specializes in oversized…"
-  },
-  {
-   "title": "Signage alert: Frankies Espresso Bar on 7th Street",
-   "url": "http://evgrieve.com/2026/12/signage-alert-frankies-espresso-bar-on.html",
-   "source": "EV Grieve",
-   "date": "Mon Dec 28",
-   "blurb": "Photos by Stacie Joy Signage is up for Frankies Espresso Bar at 111 E. Seventh St. between Avenue A and First Avenue. The principal, Keri Rainone, received administrative approval from CB3 last month for a beer-and-wine…"
-  },
-  {
-   "title": "It Was a Good Year for Tenants",
-   "url": "http://www.curbed.com/article/tenant-mamdani-2026-rent-freeze-ripoff-heat-buyback.html?utm_source=rss&utm_medium=social_acct&utm_campaign=feed-part",
-   "source": "Curbed NY",
-   "date": "Thu Dec 24",
-   "blurb": "And it wasn’t just the rent freeze."
   }
  ]
 }
